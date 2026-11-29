@@ -27,6 +27,7 @@
 #                    photo_crop: [left, top, size] of a square in the original. home_also: a second home link
 #   byline           replaces the author line on the card and page (organisation or joint credit)
 #   cite_as          short name in "cited on Jaswal, p. 12" lists; default the last word of author.name
+#   group_name       the author's name on a Sernau group page's guide list ("Nelson · GRH via exercises"); default the last word of author.name
 #   title, guide_title   guide_title: the guide's own title where the page's differs
 #   url, posted_at   url: the page that was opened. posted_at {url, date}: where and when first posted; date may be a
 #                    mapping {value, unconfirmed: true}. The posting date is not shown, only the host ("Originally posted at")
@@ -1873,6 +1874,7 @@ hub_guides:
     readable_files:
       unit: a link from the complete PDF to the file in the readable edition
     slug: grh-lean-handbook
+    group_name: Nguyen Duc
     page: true
     edition: readable
     author: {name: Tam Nguyen Duc, home: "https://github.com/tamnd"}
@@ -1992,6 +1994,7 @@ hub_guides:
     readable_files:
       unit: a mention of the file in the author's Lean correspondence document (the PDF itself names no files)
     slug: ye-yu
+    group_name: Ye Yu
     page: true
     edition: readable
     author:

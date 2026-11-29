@@ -740,6 +740,8 @@ def gnorm(g, i):
             'licence': g.get('licence') or g.get('license') or 'none stated', 'host_copy': bool(g.get('host_copy')), 'versions': vers,
             'status': st, 'quote': g.get('status_quote'), 'order': g.get('order'),
             # cite_as: the short name in "cited on Jaswal, p. 12" (N3); default the last word of the author's name
+            # group_name: the author's name on a group page's guide list; default the last word of the author's name
+            'group_name': str(g.get('group_name') or (name.split()[-1] if name and aok else title.split(':')[0][:30])),
             'cite_as': str(g.get('cite_as') or (name.split()[-1] if name and aok else title.split(':')[0][:30])),
             'role': (a.get('order_group') if isinstance(a, dict) else None) or g.get('role'),
             'photo_crop': a.get('photo_crop') if isinstance(a, dict) else None,
@@ -3523,7 +3525,8 @@ def render_readable(path, title, desc, kind, body, md=None, noindex=False):
 build_sernau_pages(sernau_data, render_readable, share_slot=SHARE_SLOT,
                    group_guides={group: {g['slug']: (GPATH[g['slug']], GUIDE_TITLES[g['slug']]) for g, _ in rows}
                                  for group, rows in GROUP_GUIDES.items()},
-                   group_cites={group: {g['slug']: n for g, n in rows} for group, rows in GROUP_GUIDES.items()})
+                   group_cites={group: {g['slug']: n for g, n in rows} for group, rows in GROUP_GUIDES.items()},
+                   group_shorts={group: {g['slug']: g['group_name'] for g, _ in rows} for group, rows in GROUP_GUIDES.items()})
 
 # Embed shells are static. The selected view and filters live in the query string.
 for normal, embed_path in EMBED_PATHS.items():
