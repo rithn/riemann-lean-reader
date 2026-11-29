@@ -47,10 +47,12 @@ Map links and node counts refer to the original archive. The counts show where g
 
 {{guides}}
 
-## Other tools
+## Other tools {#other-tools}
 
 - **riemann.world.** [riemann.world](https://riemann.world/) is a zoomable map of Alpöge’s original Lean files, with their declarations and source.
 - **GRH proof explorer (draft).** [GRH proof explorer](https://math.mit.edu/~drew/grhexplorer/) by Andrew Sutherland is a map, dependency graph and search for both editions of Sernau’s shorter proof. The page marks itself as a draft.
+- **Zero to Riemann Zeros.** [Zero to Riemann Zeros](https://academy.functorial.inc/courses/riemann) is a free Functorial Academy course of 18 units and 223 exercises that takes a reader with no Lean to the final steps of Sernau’s compact edition. Exercises need an email sign-in. We have not worked through them.
+- **Riemann proof map.** [Riemann proof map](https://riemannmap.mireklzicar.com/) by Miroslav Lžičař is a map of Alpöge’s original archive at `40e56bab`, with the declarations each endpoint reaches and the dominator tree of that graph, for the Riemann hypothesis and for Dirichlet GRH. The labels written for it by the author, other than Naskręcki’s blueprint ones, are drafts, in the author’s words.
 
 ## Suggest a guide
 
@@ -64,3 +66,4 @@ Post to [@SomTheBuilder](https://x.com/SomTheBuilder) on X with the link. We lis
 - **27 Nov 2026.** Added Nelson’s exercise sheets and Bolan’s manuscript; recorded Hexagon v2 for Zhang’s note; listed Sutherland’s GRH proof explorer under Other tools.
 - **29 Nov 2026.** Added the original-archive roadmap organized by Jizhou Guo, Ye Yu’s readable-edition exposition, Jin’s compact-edition manuscript, Rubinstein’s outline and Adriazola’s readable-edition reconstruction. Updated the Tam handbook to v1.0.1, Naskręcki’s write-up to edition 33 and Nelson’s exercise sheets to the 28 November snapshot.
 - **29 Nov 2026, later.** Every guide now shows one date, for example "Version of 28 Nov 2026": the date of the version we read. A "Version read" line appears only where the author numbers the version. Every guide has a Licence line, "Licence: none stated" where the author gives none.
+- **29 Nov 2026, evening.** Added Vincent Liu’s 497-page exposition *The Rhythm of Primes* and Yutian Li’s 660-page exposition, both written from Sernau’s readable edition and listed on every readable group page they link to, and Nihar Gargava’s two-page summary of the proof (snapshot of 29 November). Updated Rubinstein’s outline to version 1.5.1 (with his longer statement on AI use), Naskręcki’s write-up to edition 34, Nelson’s exercise sheets to the 29 November snapshot and the Guo roadmap to the repository’s v46 (1,687 pages; the Zenodo record is still v45). Added Adriazola’s 73-page manuscript as a companion to his readable-edition guide, and Zero to Riemann Zeros and the Riemann proof map under Other tools. Every list of guides now shows the latest version first.

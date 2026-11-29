@@ -2755,8 +2755,11 @@ for item in GUIDE_CATALOGUE.get('hub_guides', []):
     g.update(edition=edition, initials=_initials(g['name']), detail=item['detail'], links=item.get('links', []), aliases=aliases)
     guide_sections[section].append(g)
     guide_readings.append((g, item['reading']))
-for entries in guide_sections.values():   # the original-edition hub items sit among the 'guides:' entries by tier and date, like the rest
-    entries.sort(key=_gkey)
+def _hkey(g):   # /guides/ sections (owner decision, 29 Nov 2026 evening): latest first by the date each card shows ("Version of"),
+    # ties in the order of _gkey (tier, then order). The map and cluster lists keep _gkey
+    return (-(g['vdate'] or g['newest']).toordinal(), *_gkey(g))
+for entries in guide_sections.values():   # the original-edition hub items sit among the 'guides:' entries by date, like the rest
+    entries.sort(key=_hkey)
 
 KNOWN_PATHS = set(CPATH.values()) | set(TPATH.values()) | {
     '/', '/learn/', '/route/', '/list/', '/changelog/', '/changelog/feed.xml', '/api/', AUTHOR_PHOTO,
@@ -3330,6 +3333,9 @@ for g, reading in guide_readings:
         acts.append(f'<a class="btn" href="{H(gmapq(omap))}">On the original map</a>')
     sources = ''.join(f'- [{link["title"]}]({link["url"]})\n' for link in g['links'])
     text = f'{g["detail"]}\n\n{reading.rstrip()}\n'
+    for c in [g['companion_reading']] if isinstance(g['companion_reading'], dict) else g['companion_reading'] or []:   # as on the guides: pages
+        assert c['url'].startswith('https://'), f'{g["id"]}: invalid companion URL'
+        text += f'\n**Companion reading.** [{c["title"]}]({c["url"]}). {c["description"]}\n'
     if sources:
         text += '\n## Source links\n\n' + sources
     bad = [url for url in re.findall(r'\]\((/[^)#\s]*)', text) if url not in KNOWN_PATHS]

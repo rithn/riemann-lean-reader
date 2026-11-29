@@ -64,6 +64,8 @@ overview:
   outsideReadings:
   - sonoda-readable
   - grh-lean-handbook
+  - liu-rhythm-of-primes
+  - yutian-li
 files:
   Main:
     group: Main

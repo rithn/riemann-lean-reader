@@ -93,6 +93,8 @@ overview:
   outsideReadings:
   - ye-yu
   - grh-lean-handbook
+  - liu-rhythm-of-primes
+  - yutian-li
 files:
   New.UpperBound.Divisibility.ChainDatumExpansion:
     group: New.UpperBound

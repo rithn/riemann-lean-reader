@@ -87,7 +87,9 @@ overview:
     importer: Main
     line: 2
   - module: Main
-  outsideReadings: []
+  outsideReadings:
+  - liu-rhythm-of-primes
+  - yutian-li
 files:
   Lib.Cyclotomic.Kolyvagin.DerivativeCocycles:
     group: Lib.Cyclotomic

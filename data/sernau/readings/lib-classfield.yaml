@@ -72,7 +72,9 @@ overview:
     importer: Main
     line: 2
   - module: Main
-  outsideReadings: []
+  outsideReadings:
+  - liu-rhythm-of-primes
+  - yutian-li
 files:
   Lib.ClassField.Avatar.HeckeBaseChange:
     group: Lib.ClassField

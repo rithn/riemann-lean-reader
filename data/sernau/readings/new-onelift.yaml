@@ -70,6 +70,8 @@ overview:
   outsideReadings:
   - ye-yu
   - grh-lean-handbook
+  - liu-rhythm-of-primes
+  - yutian-li
 files:
   New.OneLift.ComparisonOperator.DeterminantProducts:
     group: New.OneLift

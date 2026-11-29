@@ -4,6 +4,36 @@
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
 - date: 2026-11-29
+  title: Three new reading guides, four re-pins and two new tools
+  published_at: 2026-11-29T15:51:00Z
+  items:
+    - "Guides adds Vincent Liu’s 497-page exposition The Rhythm of Primes and Yutian Li’s 660-page exposition, both written from Sernau’s readable edition. Each is listed on every readable group page it links to. Both authors say AI helped with the drafting."
+    - "Guides adds Nihar Gargava’s two-page summary of the proof, a blog post he edits in place (snapshot of 29 November). He says he wrote it himself and uses AI to review his drafts."
+    - "Rubinstein’s outline moves to version 1.5.1, whose author now says Claude, Codex and Gemini models did most of the writing. The Hexagon deposit of 28 November is a fixed copy of version 1.5."
+    - "Naskręcki’s compact-edition write-up moves to edition 34 and Nelson’s exercise sheets to the 29 November snapshot. The Guo roadmap now reads the 1,687-page v46 on the author’s site; its 959 clusters are unchanged and its page links are redone."
+    - "Adriazola’s 117-page guide gains his 73-page manuscript as a companion, with his statement that it is conditional on its landmines and not independently verified. Other tools adds the Functorial Academy course Zero to Riemann Zeros and Lžičař’s Riemann proof map of the original archive."
+    - "Every list on Guides now shows the latest version first."
+  links:
+    - label: Liu, The Rhythm of Primes
+      url: /guides/#liu-rhythm-of-primes
+    - label: Yutian Li’s exposition
+      url: /guides/#li-dirichlet-grh
+    - label: Gargava’s summary
+      url: /guides/#gargava-summary
+    - label: Rubinstein’s outline
+      url: /guides/#rubinstein-outline
+    - label: Naskręcki’s compact-edition write-up
+      url: /guides/#naskrecki-compact-writeup
+    - label: Nelson’s exercise sheets
+      url: /guides/#nelson-grh-exercises
+    - label: Roadmap organized by Guo
+      url: /guides/rh-lean-roadmap/
+    - label: Adriazola’s readable-edition reconstruction
+      url: /guides/#adriazola-readable
+    - label: Other tools
+      url: /guides/#other-tools
+
+- date: 2026-11-29
   title: Community branch replay fix, more contributor re-checks and four new FAQ entries
   published_at: 2026-11-29T15:11:00Z
   items:

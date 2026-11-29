@@ -64,6 +64,8 @@ overview:
   - module: Main
   outsideReadings:
   - rubinstein-sernau
+  - liu-rhythm-of-primes
+  - yutian-li
 files:
   Lib.Analytic.DirichletTheta:
     group: Lib.Analytic
