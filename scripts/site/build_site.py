@@ -2876,11 +2876,12 @@ def ghub_tail(g):
         extra = [(f'{len(cov["groups"])} Sernau {"group" if len(cov["groups"]) == 1 else "groups"} on the map', GPATH[g['slug']] + '#groups')] if cov else \
                 [('No map placement', None)] if g['edition'] == 'compact' else []
         return [(g['source_label'], g['url']), *extra, *((link['title'], link['url']) for link in g['links'])]
+    if not g['page']:   # its nodes are not on the map (guides.yaml page: false), so the card gives no node count
+        return []
     n = gnodes(g)
     nn = f'{n} {"node" if n == 1 else "nodes"}'
-    tail = [(f'On the map: {nn}', gmapq(g) if g['page'] else None)] if n else [('0 nodes on the map', None)]
-    if g['page']:
-        tail.append(('Guide page ›', GPATH[g['slug']]))
+    tail = [(f'On the map: {nn}', gmapq(g))] if n else [('0 nodes on the map', None)]
+    tail.append(('Guide page ›', GPATH[g['slug']]))
     return tail
 
 def gentry_html(g):
