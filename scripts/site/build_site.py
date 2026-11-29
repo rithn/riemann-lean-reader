@@ -722,6 +722,8 @@ def gnorm(g, i):
     stamps = [_gdate(x) for x in [g.get('snapshot_date'), gfield(pa, 'date')[0] if pa.get('date') else gfield(g, 'date')[0],
                                   *(v.get('date') for v in vers)]]
     newest = max((d for d in stamps if d), default=datetime.date.min)
+    vdates = [d for d in [_gdate(g.get('snapshot_date')), *(_gdate(v.get('date')) for v in vers)] if d]   # the date of the version we read: the latest dated version or snapshot, else the posting date
+    vdate = max(vdates) if vdates else (_gdate(date) if dok else None)
     vlatest = max(enumerate(vers), key=lambda iv: (_gdate(iv[1].get('date')) or datetime.date.min, iv[0]))[1] if vers else None   # the version read last: the latest date, the later item on a tie
     return {'photo_also': ph2, 'photo_source_also': ph2src, 'home_also': a.get('home_also') if isinstance(a, dict) else None,'id': gid, 'i': i, 'slug': slug_, 'page': bool(g.get('page')) and bool(slug_),
             'name': name if name and aok else None, 'byline': g.get('byline'), 'home': home, 'photo': photo, 'photo_source': psrc,
@@ -738,7 +740,7 @@ def gnorm(g, i):
             'edition_citation': g.get('edition_citation'), 'source_label': g.get('source_label') or 'Read at source',
             'mapping_note': g.get('mapping_note'),
             'detail': g.get('hub_detail'), 'hub_status': g.get('hub_status'),
-            'ai': _gai(g), 'tier': tier, 'newest': newest, 'vlatest': vlatest,
+            'ai': _gai(g), 'tier': tier, 'newest': newest, 'vlatest': vlatest, 'vdate': vdate,
             'clusters': [k for k in (g.get('clusters') or []) if k in CL]}
 # A readable hub guide may also cite the original archive; add it to the original map
 # without creating a second hub card or standalone page.
@@ -2176,7 +2178,11 @@ def gauthor(g, link=True):
     return f'<a href="{H(g["home"])}">{H(g["name"])}</a>' if link and g['home'] else H(g['name'])
 def gposted(g):
     url = g['posted_url']
-    return (f'Originally posted at <a href="{H(url)}">{H(_host(url))}</a>' + (f' on {gdate(g["date"])}' if g['date'] else ''))
+    return f'Originally posted at <a href="{H(url)}">{H(_host(url))}</a>'
+def lc1(t):   # the first letter in lower case, for the Markdown lists that run on with ' · ' ("version of 28 Nov 2026")
+    return t[:1].lower() + t[1:]
+def gvdate(g):   # the main date of a guide (owner decision, 29 Nov 2026): the date of the version we read, not the first posting
+    return f'Version of {gdate(g["vdate"])}' if g['vdate'] else ''
 def gver_label(g):   # the number of the version we read, only where the author numbers versions (v1.5, 1.0.1, edition 33, a release tag); '' for a commit, 'head', a page or a post
     v = g['vlatest']
     if not v or v.get('version') is None:
@@ -2903,7 +2909,7 @@ def ghub_tail(g):
     return tail
 
 def gentry_html(g):
-    meta = ' · '.join(x for x in (gposted(g), H(gversion(g)), f'Licence: {H(g["licence"])}' if g['licence'] else '') if x)
+    meta = ' · '.join(x for x in (gposted(g), gvdate(g), H(gversion(g)), f'Licence: {H(g["licence"])}' if g['licence'] else '') if x)
     tail = ' · '.join(f'<a href="{H(url)}">{H(title)}</a>' if url else H(title) for title, url in ghub_tail(g))
     anchor = f' id="{H(g["id"])}"' if 'edition' in g or not g['page'] else ''
     # Match the card's fragment offset so its title clears the fixed header.
@@ -2918,8 +2924,8 @@ def gentry_html(g):
 
 def gentry_md(g):
     status = glabel(g)
-    bits = [g['byline'] or g['name'] or 'No author named on the page', f'originally posted at {_host(g["posted_url"])}' + (f' on {gdate(g["date"])}' if g['date'] else ''),
-            gversion(g).lower(), f'licence: {g["licence"]}' if g['licence'] else '', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
+    bits = [g['byline'] or g['name'] or 'No author named on the page', f'originally posted at {_host(g["posted_url"])}',
+            lc1(gvdate(g)), lc1(gversion(g)), f'licence: {g["licence"]}' if g['licence'] else '', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
             gai_md(g), g.get('detail')]
     bits.extend(f'[{title}]({url})' if url else title for title, url in ghub_tail(g))
     anchors = ''.join(f'<a id="{H(anchor)}"></a>' for anchor in [g['id'], *g.get('aliases', [])]) if 'edition' in g or not g['page'] else ''
@@ -3042,6 +3048,8 @@ for g in GD:
     if g['edition_citation']:
         meta = [MDIT.renderInline(g['edition_citation'])]
     else:
+        if gvdate(g):
+            meta.append(f'{H(gvdate(g))}.')
         if gversion(g):
             meta.append(f'{H(gversion(g))}.')
         if g['licence']:
@@ -3125,7 +3133,7 @@ for g in GD:
     original_label = 'First edition' if mapped_version else 'Original'
     md = (f'# {g["title"]}\n\nEdition covered: Alpöge original proof.\n\n{g["byline"] or name}' + (f' ({g["home"]})' if g['home'] and not g['byline'] else '') + f'. {original_label}: {g["posted_url"]}'
           + (f' · {g["edition_citation"]}' if g['edition_citation'] else
-             (f' · posted {gdate(g["date"])}' if g['date'] else '') + (f' · version read: {gver_label(g)}' if gver_label(g) else '')
+             (f' · {lc1(gvdate(g))}' if gvdate(g) else '') + (f' · version read: {gver_label(g)}' if gver_label(g) else '')
              + (f' · licence: {g["licence"]}' if g['licence'] else '')) + '\n\n'
           + glabel(g) + (f': "{" ".join(str(g["quote"]).split())}"' if g.get('quote') else '') + '\n\n'
           + (gai_md(g) + '\n\n' if g['ai'] else '')
@@ -3177,6 +3185,8 @@ def coverage_blocks(g):   # the readable guide page's groups (and cited files) b
 for g, reading in guide_readings:
     edition = G_EDITION[g['edition']]
     meta = [gposted(g) + '.']
+    if gvdate(g):
+        meta.append(f'{H(gvdate(g))}.')
     label = gversion(g)
     if label:
         meta.append(f'{H(label)}.')
@@ -3193,7 +3203,7 @@ for g, reading in guide_readings:
     bad = [url for url in re.findall(r'\]\((/[^)#\s]*)', text) if url not in KNOWN_PATHS]
     assert not bad, f'{g["id"]}: links to pages that do not exist: {bad}'
     md = md_abs(f'# {g["title"]}\n\n{g["name"]} · {edition} · {glabel(g)}'
-                + (f' · {gdate(g["date"])}' if g['date'] else '') + (f' · {label}' if label else '')
+                + (f' · {gvdate(g)}' if gvdate(g) else '') + (f' · {label}' if label else '')
                 + (f' · Licence: {g["licence"]}' if g['licence'] else '')
                 + f'\n\n[{g["source_label"]}]({g["url"]})\n\n'
                 + (gai_md(g).replace('(' + g['ai']['url'], '([source](' + g['ai']['url'] + ')', 1) + '\n\n' if g['ai'] else '')
