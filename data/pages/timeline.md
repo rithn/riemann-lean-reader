@@ -8,12 +8,12 @@ target_queries:
   - riemann hypothesis timeline
   - when was the riemann hypothesis proved
   - riemann hypothesis proof date
-as_of: "28 Nov 2026"
+as_of: "29 Nov 2026"
 ---
 
 # Timeline of the Riemann hypothesis
 
-*As of 28 Nov 2026. Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
+*As of 29 Nov 2026. Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
 
 **Riemann stated the hypothesis in 1859. Levent Alpöge released a Lean proof on 20 Nov 2026, and the Lean FRO and the Mathlib Initiative certified it on 21 Nov.**
 
@@ -57,6 +57,7 @@ For the current state, see [/status/](/status/).
 ## 22 Nov 2026: kernel checks {#nov-22}
 
 - **22 Nov.** A reader's post on dev.to confirms that a condition named `anyGeometry` is defined as `fun _ _ _ => True` in `OverIx.lean`, in response to a preprint on PhilArchive that calls the proof a tautology. It does not say whether the main route depends on it. ([Chu](https://dev.to/frankchu/grh-proofs-geometry-is-fun-true-in-24-files-2n2b))
+- **22 Nov, 11:58 UTC.** Scott D. Hughes submits the preprint “Sharp tails for arguments of Dirichlet *L*-functions” (arXiv:2611.29424, 35 pages). It is an unrefereed preprint that uses Alpöge’s result: its introduction says the only information on zeros it uses is Alpöge’s zero-location theorem, and it cites `Main.lean` at commit `40e56bab`. ([arXiv](https://arxiv.org/abs/2611.29424v1))
 - **22 Nov, 16:20 UTC.** Sutherland's page lists two runs still going: the Lean default and paranoid kernels on the export (running since 18:41 UTC on 20 Nov), and the end-to-end `lake comparator` run on Lean v4.36.0 (its statement comparison and axiom check have passed). ([Sutherland](https://math.mit.edu/~drew/grh/))
 - **22 Nov, 18:44 UTC.** Lean's default kernel accepts the full export, after 48 hours on one thread. ([Sutherland](https://math.mit.edu/~drew/grh/))
 
@@ -97,9 +98,14 @@ For the current state, see [/status/](/status/).
 - **26 Nov, 05:34 UTC.** Michael Rubinstein’s Waterloo team reports compiling and replaying all 794 compact-edition modules at `72fead10` and completing paranoid Comparator. Its cluster run disabled the sandbox. MIT’s separate run used a sandbox. [Waterloo report](https://mrubinst.github.io/grh-lean-compact-check/)
 - **26 Nov.** Sho Sonoda reports building the 803 readable and 794 compact modules at `72fead10` and running standard Comparator v4.35.0. Lean’s default kernel and nanoda accepted both. His report describes the sandbox setup and a seccomp wrapper. [Report and run details](https://shosonoda.github.io/lean-rh-alpoge/grh.html#grh-comparator)
 - **26 Nov, 17:23 and 19:51 UTC.** Andrew Sutherland reports paranoid Comparator passes first for a Lean equivalence between RH and Schoenfeld’s bound |ψ(x) − x| < √x log²x / (8π) for x ≥ 73.2, then for the bound itself using Sernau’s compact edition at `72fead10` and the equivalence repository at `0e52d7b1`. Both projects were compiled from source for the latter run; Mathlib came from its cache. The bound depends on the compact proof; the equivalence project was written by AI agents and has passed machine checks only. MIT’s report was updated 27 November at 14:04 UTC. [MIT report and run logs](https://math.mit.edu/~drew/shortgrh/#schoenfeld) · [Equivalence repository](https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1)
+- **26 Nov, 19:41 and 19:45 UTC.** Two contributors open issues in the community repository with their own re-checks: tsarihan re-ran the original archive with `con-ron --compare` (issue #8738), and Carlos Toledo checked both of Sernau’s editions at `72fead10` (issue #8747). Both are reports by the contributors; we have not rerun them. ([#8738](https://github.com/leanprover-community/riemann-hypothesis/issues/8738), [#8747](https://github.com/leanprover-community/riemann-hypothesis/issues/8747), [Dated details](/how-we-know/#who-ran-the-checks))
 
 ## 27 Nov 2026 · Coverage on X {#nov-27}
 
 - **27 Nov.** X covered the compact-edition checks in [Independent Checks Confirm AI-Assisted Riemann Hypothesis Proof in Lean](https://x.com/i/trending/2126251902145069527) (about 4,000 posts).
+
+## 28 Nov 2026 · Community `main` kernel-replay fix {#nov-28}
+
+- **28 Nov, 13:53 UTC.** PR #8358 merges into `main`, the community repository’s maintenance branch, and issue #7560 is closed. The issue, opened on 26 Nov at 12:54 UTC, reported that since PR #5768 a stock kernel replay of the export of `main` failed with “deep recursion detected”. Contributors report that after the fix stock `leanchecker`, nanoda, con-leche and con-ron accept the export of `main`; the latest such report in the issue is from 28 Nov at 19:59 UTC, and we have not rerun it. The failure never affected the original archive (`40e56bab`) or Sernau’s `72fead10`, which MIT and Waterloo checked. [PR #8358](https://github.com/leanprover-community/riemann-hypothesis/pull/8358) · [Issue #7560](https://github.com/leanprover-community/riemann-hypothesis/issues/7560) · [Replay report, 28 Nov 19:59 UTC](https://github.com/leanprover-community/riemann-hypothesis/issues/7560#issuecomment-7244957254)
 
 For coverage and expert reactions, see [press](/press/). For the numbers, see [the proof in numbers](/proof-in-numbers/).

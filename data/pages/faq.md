@@ -1,6 +1,6 @@
 ---
 title: "Riemann hypothesis proof FAQ: Claude, Lean, prize, crypto"
-description: "Short, sourced answers to 24 common questions on the Lean proof of the Riemann hypothesis: who, how it was checked, how long, the prize and cryptography."
+description: "Short, sourced answers to 32 common questions on the Lean proof of the Riemann hypothesis: who, how it was checked, how long, the prize and cryptography."
 h1: "Frequently asked questions about the Lean proof of the Riemann hypothesis"
 path: /faq/
 target_queries:
@@ -13,12 +13,12 @@ target_queries:
   - riemann hypothesis cryptography
   - generalized riemann hypothesis proof
 structured_data: FAQPage
-as_of: "28 Nov 2026"
+as_of: "29 Nov 2026"
 ---
 
 # Frequently asked questions about the Lean proof of the Riemann hypothesis
 
-*As of 28 Nov 2026. Each answer links to its source. For dates and the latest checks, see [status](/status/).*
+*As of 29 Nov 2026. Each answer links to its source. For dates and the latest checks, see [status](/status/).*
 
 ### Has the Riemann hypothesis been solved?
 
@@ -55,6 +55,12 @@ Source: [Alpöge's website](https://alpo.ge/)
 No. On 24 Nov at 03:01 UTC he wrote: "People seem to be reading this as me saying there’s something wrong with the proof. I’m pretty confused. No? It literally checked out days ago?" On 23 Nov he had said that the "250,000+ pages" figure was a joke and that the Lean code is "full of garbage" that still "compiles". Both posts are quoted on [status](/status/).
 
 Source: [24 Nov post](https://x.com/__alpoge__/status/2125062170207457583), [23 Nov post](https://x.com/__alpoge__/status/2124987173439209561)
+
+### Has Alpöge released the Claude transcript or prompts?
+
+No. As of 29 Nov 2026 we have found no release of the conversation, the prompts or any logs of his work with Claude. Alpöge’s website and his four-page note provide the Lean archive and the note itself. Neither includes a transcript or prompts, and the posts of his that we have read (23 and 24 Nov, quoted on [status](/status/)) do not release any. The note does include a dated timeline of 20 steps. He introduces it with: “So here is a rough timeline Claude provided after a thorough search.”
+
+Source: [Alpöge’s note](https://alpo.ge/remark.pdf) and [website](https://alpo.ge/)
 
 ### What is Lean?
 
@@ -99,6 +105,10 @@ They agree with the preprint that the code checks; they say this makes the theor
 
 Two repositories shared on 24 Nov are circulating. One claims a Lean "countermodel"; its own README says it "does not claim that Alpöge's theorem is false", and its `Disproof.lean` imports only Mathlib and the repository's own file, not the archive. ([repo](https://github.com/jackyreaps/X-files/tree/main/riemann-hypothesis)) The other reports that deleting the geometry field still builds; it says it did not rebuild upstream modules from source or replay the result, and we have not reproduced it. ([repo](https://github.com/mrnathanhumphrey-droid/levent-rh-proof-anygeometry-excision-test))
 
+#### Another audit, on Zenodo
+
+Richard Vigslist (Nuvira Technologies) posted “An Audit of the Claimed Lean Proof of the Riemann Hypothesis: Eight Findings, with Addresses” on Zenodo on 23 Nov, about the original archive. It says it “makes no claim that the formal derivation fails”; it argues that at the points it examined the argument the code’s names describe differs from the argument the code makes. It says its findings were cross-checked against a second, AI-assisted review. We have not reproduced its findings. ([Zenodo](https://zenodo.org/records/24489395))
+
 #### What remains open
 
 Whether the code checks is not in dispute: the preprint grants it. What is in dispute is what the code means. Toledo's audit says whether the inputs that feed the key inequalities "carry the argument, and what they mean, is a question for number theorists, not for a kernel". There is no human-readable proof yet, Alpöge calls the code garbage, and no refereed paper has been announced. One independent audit, Toledo's, also reports that its own `comparator` run was stopped for cost after 53 hours with no verdict; its `con-leche` comparison matched all five theorems.
@@ -123,6 +133,12 @@ Named people at several universities ran the checks, using independent checker p
 
 Source: [Sutherland's verification page](https://math.mit.edu/~drew/grh/)
 
+### Have proof checkers had soundness bugs?
+
+Yes, and a public list exists. D. J. Bernstein’s page “False computer-checked proofs” (version 20261125) links to reports of soundness bugs, which at least potentially let false statements pass, in several proof checkers. For Lean 3 and Lean 4 in default usage, excluding the nanoda checker and `native_decide`, it counts 23 reports, the latest dated 20 Sep 2026. Its counts for other systems include 20 for Isabelle and 111 for Coq/Rocq. The page advises that running a proof through several checkers can help, though “sometimes bugs are shared by multiple checkers”. It does not mention the Riemann hypothesis or this proof, and it lists reports of bugs, not false results that were published. The Lean proof here was accepted by several independently implemented kernels, and its statement was compared with Mathlib’s, not just compiled. See [how we know](/how-we-know/).
+
+Source: [Bernstein, “False computer-checked proofs”](https://cr.yp.to/proofs/falseccp.html)
+
 ### How long is the proof?
 
 The original archive has 175,187 Lean files and about 17.4 million physical lines. Sernau’s readable edition has about 477,000 physical lines, of which the release reports about 300,000 code lines. The compact edition has about 113,000 physical lines and about 76,000 code lines. These source totals exclude Mathlib. [Edition comparison](/shorter-riemann-hypothesis-proof/#size) · [Counting methods](/proof-in-numbers/#shorter-editions)
@@ -132,6 +148,36 @@ RH Shrink tracks the community cleanup of the original. Its figures use an impor
 ### Is there a human-readable version of the proof?
 
 Sernau’s readable Lean edition comes with a guide and comments. Its release says a full human read-through and accompanying paper are still outstanding. Alpöge released the original as Lean code with a four-page note, and Michael Rubinstein’s 265-page working draft for the zeta case (version 2, 22 Nov) traces inputs from that original. [Pinned readable guide](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md) · [Readable source route](/sernau/route/) · [Alpöge’s note](https://alpo.ge/remark.pdf) · [Rubinstein’s guide and versions](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
+
+### Which documents are the proof? {#which-documents}
+
+The proof is the Lean code. Only the original archive and Sernau’s two shorter Lean editions have been through the checks reported on [status](/status/). The long PDFs and web pages in circulation are third-party expositions that try to explain the Lean proof in ordinary mathematics. Jimmie Adriazola’s 117-page manuscript says he used Claude, GPT and Kimi, and he writes that he cannot guarantee that everything in his repository is correct. Ye Yu’s exposition was generated with Gemini and, its README says, has not been audited by a mathematician. Its first version named Alpöge and Claude as authors; that was corrected on 28 Nov. None of these is a journal paper or by Alpöge. The third-party expositions of the proof that we have read on Hexagon, a preprint repository, are labelled AI-generated or AI-assisted in their own provenance fields, and Hexagon says it does not perform peer review, so they are unrefereed. Thomas Bloom (University of Manchester) wrote on X that AI will “happily condense a proof as much as you like”, “often by missing steps completely”, and to take page-count claims “with a pinch of salt”. Only the Lean editions are checked. See [guides](/guides/) for what each guide says about itself.
+
+Source: [Adriazola’s README](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/c062bca17a28940ea2d203b3c629f784158457ed/README.md), [Ye Yu’s README](https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md), [Hexagon](https://hexagonmath.org/), [Bloom](https://x.com/thomasfbloom/status/2126606908500947431)
+
+### Has a human-written proof been published in response?
+
+Not as far as we have found. The written accounts of Alpöge’s proof that we list, such as Rubinstein’s 45-page outline and the long manuscripts by Adriazola, Jin and Ye Yu, explain the Lean proof. Several were written with AI models, and none is an independent proof. See [Which documents are the proof?](#which-documents). Alessandro Masullo’s human-written draft claiming the generalised Riemann hypothesis was posted on 20 Nov, the same day as Alpöge’s release, and is a separate claim. See [What about the Masullo proof?](#masullo).
+
+Source: [guides](/guides/), [Ravi Vakil’s blog](https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/)
+
+### If Lean only checks proofs, can it prove the wrong statement?
+
+In general, yes. Lean checks that a proof proves the statement written in the code, not that the statement says what a mathematician means. That is why the statement was checked separately. The main theorem, `riemannHypothesis`, is stated with Mathlib’s own definition of the Riemann hypothesis, which the joint statement says "has been carefully vetted by experts in Lean and number theory." Two independent tools, Comparator and `con-leche --compare`, confirmed that the theorem proved in the archive is the statement in a file that imports only Mathlib, and Sutherland reports the same from `con-ron --compare`. All five theorems matched. Whether Mathlib’s definition is the right one is what the experts’ vetting covers. See [Do mathematicians still need to confirm that the Lean code proves the real Riemann hypothesis?](#real-riemann-hypothesis) and [How we know](/how-we-know/#statement-match).
+
+Source: [Joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), [Sutherland](https://math.mit.edu/~drew/grh/)
+
+### Does Lean think 1/0 = 0?
+
+Yes. In Lean and Mathlib, division by zero is defined to give 0, and Mathlib has the theorem `inv_zero : 0⁻¹ = 0`. Kevin Buzzard explained in 2020 that this "just means that Lean’s / symbol doesn’t mean mathematical division", that it leads to no contradictions, and that mathematicians do not notice it because they never divide by 0. Lemmas about cancelling a division, such as `mul_inv_cancel₀`, require the divisor to be nonzero. A similar convention applies to the zeta function at its pole: Mathlib gives it a conventional value there, and the statement of the Riemann hypothesis excludes `s = 1` for that reason.
+
+Source: [Xena Project, "Division by zero in type theory: a FAQ"](https://xenaproject.wordpress.com/2020/07/05/division-by-zero-in-type-theory-a-faq/), [Mathlib `inv_zero` and `mul_inv_cancel₀`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GroupWithZero/Defs.html), [Sutherland](https://math.mit.edu/~drew/grh/)
+
+### Is the Lean proof a proof in ZFC?
+
+Not literally. Lean’s logic is a different theory from ZFC, and it is somewhat stronger. Mario Carneiro’s analysis of Lean’s type theory shows it consistent relative to ZFC plus the existence of n inaccessible cardinals for every n, which he calls "a relatively weak large cardinal assumption". He notes that Lean supports models of ZFC with n inaccessible cardinals, so this is optimal. The con-leche checker’s own correctness proof uses a model in set theory: ZF without infinity and choice, plus an ω-chain of Grothendieck universes. So "Lean accepted it" does not by itself show that the argument can be carried out in ZFC. The Riemann hypothesis is equivalent to a sequence of elementary inequalities about whole numbers (Lagarias, 2002), which makes it a statement of arithmetic. We have not seen an analysis of whether this particular proof can be carried out in ZFC, and we make no such claim for the Dirichlet statements.
+
+Source: [Carneiro, *The Type Theory of Lean*](https://github.com/digama0/lean-type-theory/releases/download/v1.0/main.pdf), [con-leche README, "Set theory assumption"](https://github.com/leanprover/con-leche#set-theory-assumption), [Lagarias, *An elementary problem equivalent to the Riemann hypothesis*](https://arxiv.org/abs/math/0008177)
 
 ### Is there a prize?
 
@@ -157,11 +203,17 @@ OpenAI's October 2026 result, the quasi-Riemann hypothesis, places all zeros in 
 
 Source: [Quanta Magazine, 19 Oct 2026](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/)
 
-### What about the Masullo proof?
+### What about the Masullo proof? {#masullo}
 
 Alessandro Masullo's draft is a human-written claim of the generalised Riemann hypothesis, posted by Ravi Vakil on 20 Nov. About eight hours later Vakil added that several people had reported problems, found with the help of AI models. The draft is a separate claim from Alpöge's Lean proof.
 
 Source: [Ravi Vakil's blog](https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/)
+
+### What is Tau Ceti? {#tau-ceti}
+
+Tau Ceti is a Lean library downstream of Mathlib, incubated by the Lean FRO and the Mathlib Initiative. Its README says humans own and review its roadmaps, while AI contributors write and review the code. One roadmap, ShortGRH, rebuilds the shorter proof of the generalised Riemann hypothesis; its status file for commit `dde09e0` (27 Nov) says “The end theorems are not reached”. Contributors say they intend Tau Ceti as the home for the full GRH proof: Chris Birkbeck wrote on the Lean Zulip on 28 Nov (22:52 UTC) that “we definitely want the GRH proof in Tau Ceri” [sic], with no timeline. One caveat: its nightly verification failed, as its status bot reported on 28 and 29 Nov. The bot said “The from-source build FAILED with cached build outputs not restored. Treat the published Lake cache as suspect until this is explained.” Nothing here changes the checked editions: the checks reported on [status](/status/) are of the original archive and of Sernau’s `grh-lean`.
+
+Source: [Tau Ceti README](https://github.com/TauCetiProject/TauCeti), [ShortGRH status file](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ShortGRH/STATUS.md), [nightly verification runs](https://github.com/TauCetiProject/TauCeti/actions/workflows/nightly-verify-schedule.yml), [Lean Zulip, Tau Ceti channel](https://leanprover.zulipchat.com/#narrow/channel/610393-Tau-Ceti)
 
 ### Can I check the proof myself?
 
