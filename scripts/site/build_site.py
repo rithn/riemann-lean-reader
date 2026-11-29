@@ -730,7 +730,7 @@ def gnorm(g, i):
             'title': title + ('' if tok else ' (title not confirmed)'), 'url': mapped['url'] if mapped else url,
             'posted_url': url, 'mapped_version': mapped_version, 'date': _gdate(date) if dok else None,
             'type': gfield(g, 'type')[0] if gfield(g, 'type')[1] else None, 'format': g.get('format'),
-            'licence': g.get('licence') or g.get('license'), 'host_copy': bool(g.get('host_copy')), 'versions': vers,
+            'licence': g.get('licence') or g.get('license') or 'none stated', 'host_copy': bool(g.get('host_copy')), 'versions': vers,
             'status': st, 'quote': g.get('status_quote'), 'order': g.get('order'),
             # cite_as: the short name in "cited on Jaswal, p. 12" (N3); default the last word of the author's name
             'cite_as': str(g.get('cite_as') or (name.split()[-1] if name and aok else title.split(':')[0][:30])),
@@ -2909,7 +2909,7 @@ def ghub_tail(g):
     return tail
 
 def gentry_html(g):
-    meta = ' · '.join(x for x in (gposted(g), gvdate(g), H(gversion(g)), f'Licence: {H(g["licence"])}' if g['licence'] else '') if x)
+    meta = ' · '.join(x for x in (gposted(g), gvdate(g), H(gversion(g)), f'Licence: {H(g["licence"])}') if x)
     tail = ' · '.join(f'<a href="{H(url)}">{H(title)}</a>' if url else H(title) for title, url in ghub_tail(g))
     anchor = f' id="{H(g["id"])}"' if 'edition' in g or not g['page'] else ''
     # Match the card's fragment offset so its title clears the fixed header.
@@ -2925,7 +2925,7 @@ def gentry_html(g):
 def gentry_md(g):
     status = glabel(g)
     bits = [g['byline'] or g['name'] or 'No author named on the page', f'originally posted at {_host(g["posted_url"])}',
-            lc1(gvdate(g)), lc1(gversion(g)), f'licence: {g["licence"]}' if g['licence'] else '', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
+            lc1(gvdate(g)), lc1(gversion(g)), f'licence: {g["licence"]}', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
             gai_md(g), g.get('detail')]
     bits.extend(f'[{title}]({url})' if url else title for title, url in ghub_tail(g))
     anchors = ''.join(f'<a id="{H(anchor)}"></a>' for anchor in [g['id'], *g.get('aliases', [])]) if 'edition' in g or not g['page'] else ''
@@ -3008,7 +3008,7 @@ def guide_page(g, edition, desc, meta, acts, content, md, *, notice=''):
             + explore(('/guides/', 'All guides')) + '</div>')
     about = {'@type': 'CreativeWork', 'name': g['title'], 'url': g['url'],
              **({('contributor' if g['byline'] else 'author'): {'@type': 'Person', 'name': g['name'], **({'url': g['home']} if g['home'] else {})}} if g['name'] else {}),
-             **({'datePublished': g['date'].isoformat()} if g['date'] else {}), **({'license': g['licence']} if g['licence'] else {})}
+             **({'datePublished': g['date'].isoformat()} if g['date'] else {}), **({'license': g['licence']} if not g['licence'].startswith('none stated') else {})}
     page(path, title, desc, 'page', body,
          [{'@type': 'WebPage', '@id': SITE + path, 'url': SITE + path, 'name': title, 'about': about, 'isPartOf': {'@id': SITE_ID}},
           crumbs_ld(*trail), ORG], .5, md=md)
@@ -3052,8 +3052,7 @@ for g in GD:
             meta.append(f'{H(gvdate(g))}.')
         if gversion(g):
             meta.append(f'{H(gversion(g))}.')
-        if g['licence']:
-            meta.append(f'Licence: {H(g["licence"])}.')
+        meta.append(f'Licence: {H(g["licence"])}.')
     mapped_version = g['mapped_version']
     if mapped_version:
         mapped_label = f'Mapped edition ({mapped_version}) on {_host(g["url"])}'
@@ -3134,7 +3133,7 @@ for g in GD:
     md = (f'# {g["title"]}\n\nEdition covered: Alpöge original proof.\n\n{g["byline"] or name}' + (f' ({g["home"]})' if g['home'] and not g['byline'] else '') + f'. {original_label}: {g["posted_url"]}'
           + (f' · {g["edition_citation"]}' if g['edition_citation'] else
              (f' · {lc1(gvdate(g))}' if gvdate(g) else '') + (f' · version read: {gver_label(g)}' if gver_label(g) else '')
-             + (f' · licence: {g["licence"]}' if g['licence'] else '')) + '\n\n'
+             + f' · licence: {g["licence"]}') + '\n\n'
           + glabel(g) + (f': "{" ".join(str(g["quote"]).split())}"' if g.get('quote') else '') + '\n\n'
           + (gai_md(g) + '\n\n' if g['ai'] else '')
           + mapped_md + (f'Our copy: {SITE}{copy[0]}\n\n' if copy else '') + (f'On the map: {SITE}{gmapq(g)}\n\n' if nrow else f'{G_ZERO}\n\n')
@@ -3190,8 +3189,7 @@ for g, reading in guide_readings:
     label = gversion(g)
     if label:
         meta.append(f'{H(label)}.')
-    if g['licence']:
-        meta.append(f'Licence: {H(g["licence"])}.')
+    meta.append(f'Licence: {H(g["licence"])}.')
     cov = g['coverage']
     acts = [f'<a class="btn{"" if cov else " primary"}" href="{H(g["url"])}">{H(g["source_label"])}</a>']
     if cov:   # one group: the map opens on it; several: the whole map (see the note above readable_coverage)
@@ -3204,7 +3202,7 @@ for g, reading in guide_readings:
     assert not bad, f'{g["id"]}: links to pages that do not exist: {bad}'
     md = md_abs(f'# {g["title"]}\n\n{g["name"]} · {edition} · {glabel(g)}'
                 + (f' · {gvdate(g)}' if gvdate(g) else '') + (f' · {label}' if label else '')
-                + (f' · Licence: {g["licence"]}' if g['licence'] else '')
+                + f' · Licence: {g["licence"]}'
                 + f'\n\n[{g["source_label"]}]({g["url"]})\n\n'
                 + (gai_md(g).replace('(' + g['ai']['url'], '([source](' + g['ai']['url'] + ')', 1) + '\n\n' if g['ai'] else '')
                 + f'{text}\n[All guides](/guides/)\n')
