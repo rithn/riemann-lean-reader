@@ -841,15 +841,17 @@ guides:
     status_quote: The full original Lean development has not been independently verified by the author.
     status_quote_url: https://hexagonmath.org/2611.01087v1 (Provenance statement)
     status_note: The paper explains the proof and describes a small Lean project that checks a conditional reduction. It says 'Code-checked' means checked by AI agents, not by a human and not by Lean (PDF page 30).
-    hub_detail: An illustrated, AI-assisted exposition using elementary examples to explain divisibility, amplification and cost control. Its appendix describes a conditional Lean reduction.
+    hub_detail: An illustrated exposition using elementary examples to explain divisibility, amplification and cost control. Its appendix describes a conditional Lean reduction.
     ai_statement:
-      kind: assisted
-      quote: This expository paper was produced with extensive assistance from AI tools, primarily Anthropic’s Claude (Fable 5.2 and Opus 5.5) through Claude Code, with additional critical review and editorial feedback from OpenAI’s ChatGPT.
-      url: https://hexagonmath.org/2611.01087v1 (Provenance statement)
+      kind: written
+      quote: Primarily AI-generated text
+      url: https://hexagonmath.org/2611.01087v1 (Hexagon tag on the record page)
       also:
+      - quote: This expository paper was produced with extensive assistance from AI tools, primarily Anthropic’s Claude (Fable 5.2 and Opus 5.5) through Claude Code, with additional critical review and editorial feedback from OpenAI’s ChatGPT.
+        url: https://hexagonmath.org/2611.01087v1 (Provenance statement)
       - quote: This AI-assisted exposition aims at mathematical understanding rather than completeness or independent verification.
         url: https://hexagonmath.org/2611.01087v1 (Abstract)
-    ai_note: Read on saved copies of the Hexagon record page and the 34-page v1 PDF fetched on 26 Nov 2026 (/private/tmp/riemann-approved-2-4-sources/eto.html, eto.pdf; md5 208cfd1c724833503ee0bf8143c44685 and 0c9b69937f4bfc0f525a9a41f8044a4e), not yet in research/guides/sources/. The record page also carries a Hexagon tag, 'Primarily AI-generated text'. The PDF section 9 says the drafting was 'carried out with AI agents'. Classified as assisted because the author says AI tools assisted and that he directed, reviewed and edited the text.
+    ai_note: Read on saved copies of the Hexagon record page and the 34-page v1 PDF fetched on 26 Nov 2026 (/private/tmp/riemann-approved-2-4-sources/eto.html, eto.pdf; md5 208cfd1c724833503ee0bf8143c44685 and 0c9b69937f4bfc0f525a9a41f8044a4e), not yet in research/guides/sources/. The record page also carries a Hexagon tag, 'Primarily AI-generated text'. The PDF section 9 says the drafting was 'carried out with AI agents'. Kind written on the owner's decision of 29 Nov 2026, the deciding words being Hexagon's own tag 'Primarily AI-generated text' (saved record page, research/guides/sources/tmp-approved-2-4-2026-11-26/eto.html). The author's provenance statement, which says AI tools assisted and that he directed, reviewed and edited the text, stays as an also quote.
     licence: CC BY 4.0
     licence_note: "Hexagon record header: 'Version 1 / Nov 26, 2026 / CC BY 4.0' (saved copy of 26 Nov 2026)."
     host_copy: false
@@ -911,14 +913,15 @@ guides:
     status_quote_url: https://github.com/arhamzahid235711/alpoge-rh-exposition (PDF abstract, page 1)
     status_note: 'README: ''It has not been refereed.'' PDF page 6: ''No check of the mathematics of either part by a human reader is recorded''.'
     ai_statement:
-      kind: assisted
-      quote: The text was prepared with extensive use of an AI system, Claude (Anthropic), run in the Claude Code environment, with many instances working in parallel.
-      url: 'https://github.com/arhamzahid235711/alpoge-rh-exposition (PDF page 6, "How this paper was prepared"; the README says the same: "It was prepared with extensive use of Claude (Anthropic)")'
+      kind: written
+      quote: Part II was drafted by Claude from the Lean source of the development, at the commit cited in §1.5
+      url: 'https://github.com/arhamzahid235711/alpoge-rh-exposition (PDF page 6, "How this paper was prepared")'
       also:
-      - quote: Part II was drafted by Claude from the Lean source of the development, at the commit cited in §1.5
-        url: PDF page 6
+      - quote: The text was prepared with extensive use of an AI system, Claude (Anthropic), run in the Claude Code environment, with many instances working in parallel.
+        url: 'https://github.com/arhamzahid235711/alpoge-rh-exposition (PDF page 6; the README says the same: "It was prepared with extensive use of Claude (Anthropic)")'
       - quote: No AI system is an author of this paper.
         url: PDF page 6
+    ai_note: Kind written on the owner's decision of 29 Nov 2026. Deciding words are Part II "was drafted by Claude" (PDF page 6, checked in the saved PDF, research/guides/sources/zahid/).
     retrieved: '2026-11-24'
   - id: chu-geometry-true
     trust_tier: 2
@@ -1403,12 +1406,13 @@ guides:
     status_quote_url: https://github.com/dial481/riemann-hypothesis-rosetta
     status_note: 'Same README: ''Descriptions here follow declaration and file names, which are not evidence of mathematical content.'' He ran no compile (''source-only''); a kernel check of anyGeometry is separate (results/anygeometry.md).'
     ai_statement:
-      kind: assisted
-      quote: The analysis pipeline, reader notes and this README were written with AI assistance. The structural results are mechanical and reproducible; the reader notes are starting points for expert review.
-      url: https://github.com/dial481/riemann-hypothesis-rosetta
+      kind: written
+      quote: The reader notes in SPINE.md and `analysis/reader-notes.tsv` were generated by an AI inspecting source code without compiling it.
+      url: https://github.com/dial481/riemann-hypothesis-rosetta/blob/main/results/NOTICE.md
       also:
-      - quote: The reader notes in SPINE.md and `analysis/reader-notes.tsv` were generated by an AI inspecting source code without compiling it.
-        url: https://github.com/dial481/riemann-hypothesis-rosetta/blob/main/results/NOTICE.md
+      - quote: The analysis pipeline, reader notes and this README were written with AI assistance. The structural results are mechanical and reproducible; the reader notes are starting points for expert review.
+        url: https://github.com/dial481/riemann-hypothesis-rosetta
+    ai_note: Kind written on the owner's decision of 29 Nov 2026. Deciding words are the reader notes "generated by an AI" (results/NOTICE.md, checked in the saved copy, research/guides/sources/dial481/repo-5f0eda0/).
     retrieved: '2026-11-24'
   - id: qui-vincit-fable-account
     trust_tier: 3
@@ -1961,7 +1965,7 @@ hub_guides:
       also:
         - quote: "Author & Maintainer (Unofficial Exposition): Ye Yu (yeyu.space), using Gemini in Antigravity"
           url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md (header)"
-    ai_note: "README says the text was generated by LLMs (Gemini in Antigravity) and has not been reviewed by the maintainer. The build only offers the AI-assisted pill; the AI-written wording is in detail."
+    ai_note: "README says the text was generated by LLMs (Gemini in Antigravity) and has not been reviewed by the maintainer. Kind written (owner decision of 29 Nov 2026)."
     detail: >-
       An unofficial exposition of Sernau’s readable edition, generated with Gemini and compiled by Ye Yu: a 43-page natural-language proof in English and Chinese, with a separate Lean correspondence.
       The first version named Alpöge and Claude; corrected on 28 Nov.
