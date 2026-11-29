@@ -80,6 +80,12 @@
 #   readable_files   (readable edition) {unit, note}: the guide cites Lean files of the readable edition, counted in
 #                    data/sernau/guide-files/<slug>.tsv (module, count). `unit` says what a count counts. The page then
 #                    shows its groups (readable_group_guides plus the files' groups), the files and an "On the map" link
+#   compact_files    (compact edition) {unit, note}: the guide cites Lean files of the compact edition, listed in
+#                    data/sernau/compact-files/<slug>.tsv (module, count, basis; basis link, path or declaration, derived by
+#                    research/plans/guides-mechanical/r6/build_compact_files.py). The module list is data/sernau/modules-compact.tsv.
+#                    `unit` says what a count counts, `note` is added after the counts. The page then shows "Files cited": its compact
+#                    groups and files, with links to the pinned compact source on GitHub (the site has no compact pages or map).
+#                    A compact guide without compact_files names no compact file and shows "No map placement".
 #   The other fields are as in guides:.
 #
 # related_guides:        {slug: {other slug: label}}, the "Related reading" links on a guide page. A card without a page
@@ -1899,6 +1905,9 @@ hub_guides:
 
   - id: chojecki-complete-guide
     trust_tier: 2
+    compact_files:
+      unit: a mention of the file's exact path in the text
+      note: The paths are in the Appendix A tables (PDF pages 285 to 287), with one more in the body text (page 90). A file named only by an exact declaration name counts one citation per mention.
     slug: chojecki-sernau
     page: true
     edition: compact
@@ -1933,6 +1942,9 @@ hub_guides:
 
   - id: naskrecki-compact-writeup
     trust_tier: 1
+    compact_files:
+      unit: a hyperlink from the handout to the file in the pinned compact source
+      note: A file the handout does not link, but whose exact declaration name appears in its text, counts one citation per mention. A name can sit inside a quoted statement, so those rows are weaker than a link.
     slug: naskrecki-sernau
     page: true
     edition: compact

@@ -2764,7 +2764,7 @@ READABLE_GROUP_GUIDES = GUIDE_CATALOGUE.get('readable_group_guides', {})
 # ---------- readable guides on the Sernau map. Groups: readable_group_guides (the list that also puts a guide on its group
 # pages), plus the groups of any files the guide is known to cite. Files: data/sernau/guide-files/<slug>.tsv (module, count; '#'
 # lines are comments), declared on the hub_guides item as readable_files: {unit: what a count counts, note: optional}. Compact-edition
-# guides have no mapping. The Sernau map selects one group at a time: there is no multi-group filter like the original map's
+# guides have no group or map placement (their file lists are compact_files, below). The Sernau map selects one group at a time: there is no multi-group filter like the original map's
 # ?guide=, so a guide with several groups links the map as a whole and each row opens its own group.
 GUIDE_FILES_D = os.path.join(REPO, 'data', 'sernau', 'guide-files')
 def readable_coverage(g, item):   # -> None, or {'groups': [(id, files, cites)], 'files': [(module, cites)], 'unit', 'note'}
@@ -2792,6 +2792,44 @@ HUB_ITEMS = {i['id']: i for i in GUIDE_CATALOGUE.get('hub_guides', [])}
 for g, _ in guide_readings:
     g['coverage'] = readable_coverage(g, HUB_ITEMS[g['id']]) if g['edition'] == 'readable' else None
     assert g['edition'] == 'readable' or not HUB_ITEMS[g['id']].get('readable_files'), f'{g["id"]}: only readable guides have readable_files'
+# ---------- compact guides: the compact files and groups a guide cites (owner decision 29 Nov 2026, item 23). The compact module list is
+# data/sernau/modules-compact.tsv (groups by the readable edition's rule); a guide's list is data/sernau/compact-files/<slug>.tsv
+# (module, count, basis), declared on the hub item as compact_files: {unit, note}. There are no compact group pages or compact map yet,
+# so files link to the pinned compact source on GitHub and groups are plain labels.
+COMPACT_FILES_D = os.path.join(REPO, 'data', 'sernau', 'compact-files')
+COMPACT_MODULES = {}
+for line in open(os.path.join(REPO, 'data', 'sernau', 'modules-compact.tsv'), encoding='utf-8'):
+    if line.startswith('#') or line.startswith('module\t'):
+        continue
+    module, group, path, *_ = line.rstrip('\n').split('\t')
+    assert module not in COMPACT_MODULES
+    COMPACT_MODULES[module] = {'group': group, 'path': path}
+assert len(COMPACT_MODULES) == sernau_data['edition']['compact']['modules'], 'modules-compact.tsv and edition.json disagree on the compact module count'
+COMPACT_SOURCE = f'https://github.com/lsernau/grh-lean/blob/{sernau_data["edition"]["revision"]}/'
+COMPACT_BASIS = {'link': 'hyperlink', 'path': 'exact path', 'declaration': 'declaration name'}
+def compact_coverage(g, item):   # -> None, or {'groups': [(group, files, cites)], 'files': [(module, cites, basis)], 'bases': {basis: files}, 'unit', 'note'}
+    spec, path = item.get('compact_files'), os.path.join(COMPACT_FILES_D, f'{g["slug"]}.tsv')
+    assert bool(spec) == os.path.exists(path), f'{g["id"]}: compact_files and data/sernau/compact-files/{g["slug"]}.tsv go together'
+    assert g['edition'] == 'compact' or not spec, f'{g["id"]}: only compact guides have compact_files'
+    if not spec:
+        return None
+    files = {}
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or line.startswith('module\t'):
+            continue
+        module, n, basis = line.rstrip('\n').split('\t')
+        assert module in COMPACT_MODULES and int(n) > 0 and module not in files and basis in COMPACT_BASIS, f'{g["id"]}: bad row {line!r} in {path}'
+        files[module] = (int(n), basis)
+    per = collections.defaultdict(lambda: [0, 0])
+    for module, (n, _) in files.items():
+        per[COMPACT_MODULES[module]['group']][0] += 1
+        per[COMPACT_MODULES[module]['group']][1] += n
+    ids = sorted(per, key=lambda gr: (-per[gr][1], gr))
+    return {'groups': [(gr, *per[gr]) for gr in ids], 'unit': spec['unit'], 'note': spec.get('note', ''),
+            'bases': dict(collections.Counter(b for _, b in files.values())),
+            'files': sorted(((m, n, b) for m, (n, b) in files.items()), key=lambda r: (ids.index(COMPACT_MODULES[r[0]]['group']), -r[1], r[0]))}
+for g, _ in guide_readings:
+    g['compact'] = compact_coverage(g, HUB_ITEMS[g['id']])
 # Group pages (owner decision 29 Nov 2026): a readable group page lists every readable guide that cites at least one of the group's
 # files, derived from the same per-guide file lists as the guide pages (g['coverage']). Order: trust tier, then how many of the group's
 # files the guide cites (most first), then the hub order. A guide with no file list (Sonoda: groups only) stays on the groups
@@ -2928,7 +2966,9 @@ def gmapq(g):
 def ghub_tail(g):
     if 'edition' in g:
         cov = g.get('coverage')
+        cc = g.get('compact')
         extra = [(f'{len(cov["groups"])} Sernau {"group" if len(cov["groups"]) == 1 else "groups"} on the map', GPATH[g['slug']] + '#groups')] if cov else \
+                [(f'{len(cc["files"]):,} compact files in {len(cc["groups"])} groups cited', GPATH[g['slug']] + '#files')] if cc else \
                 [('No map placement', None)] if g['edition'] == 'compact' else []
         omap = next((m for m in GD if m['id'] == g['id'] and m.get('map_only')), None)
         if omap and gnodes(omap):
@@ -3199,7 +3239,30 @@ for g in GD:
     guide_page(g, 'Alpöge original proof', desc, meta, acts, content, md)
 
 G_EDITION = {'original': 'Alpöge original proof', 'readable': 'Sernau readable edition', 'compact': 'Sernau compact edition'}
-G_NO_MAP = 'This guide follows the compact edition, which has no placement on the map here: the Sernau map covers the readable edition only.'
+G_NO_FILES = ('This guide names no file or declaration of the compact edition, so it has no list of files cited and no placement on the map '
+              '(the Sernau map covers the readable edition only).')
+G_COMPACT_NOTE = 'The site has no pages or map for the compact edition yet. Each file links to the pinned compact source on GitHub; the groups are labels only.'
+def compact_blocks(g):   # the compact guide page's "Files cited" block -> (html, markdown)
+    cov = g['compact']
+    groups, files, bases = cov['groups'], cov['files'], cov['bases']
+    nfile, ncite = len(files), sum(n for _, n, _ in files)
+    kinds = ', '.join(f'{k:,} by {COMPACT_BASIS[b]}' for b, k in sorted(bases.items(), key=lambda kv: -kv[1]))
+    lead = (f'The files of the compact edition at revision {sernau_data["edition"]["revision"][:8]} that this guide cites, in the groups of that edition '
+            f'(the first two parts of the module name, as for the readable edition). A citation here is {cov["unit"]}. '
+            f'{_plural(nfile, "file")} in {_plural(len(groups), "group")}, {_plural(ncite, "citation")}: {kinds}. {cov["note"]} {G_COMPACT_NOTE}')
+    rows = ''.join(f'<tr><td>{H(gr)}</td><td>{nf:,}</td><td>{nc:,}</td></tr>' for gr, nf, nc in groups)
+    table = ('<div class="tablewrap"><table class="gnodes"><thead><tr><th class="gcn">Group</th><th class="gcd">Files cited</th>'
+             f'<th class="gcp">Citations</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    frows = ''.join(f'<tr><td><a href="{H(COMPACT_SOURCE + COMPACT_MODULES[m]["path"])}">{H(m)}</a></td><td>{n:,}</td>'
+                    f'<td>{H(COMPACT_MODULES[m]["group"])}</td><td>{H(COMPACT_BASIS[b])}</td></tr>' for m, n, b in files)
+    table += (f'<details class="refs" id="file-list" style="scroll-margin-top:84px"><summary>Files cited ({nfile:,})</summary><div class="tablewrap"><table class="gnodes"><thead><tr>'
+              f'<th class="gcn">File</th><th class="gcd">Citations</th><th class="gcp">Group</th><th class="gcb">Matched by</th></tr></thead><tbody>{frows}</tbody></table></div></details>')
+    html = f'<h2 id="files" style="scroll-margin-top:84px">Files cited <span class="n">{nfile:,}</span></h2><p>{H(lead)}</p>{table}'
+    md = (f'\n## Files cited ({nfile:,})\n\n{lead}\n\n| Group | Files cited | Citations |\n|---|---|---|\n'
+          + ''.join(f'| {gr} | {nf:,} | {nc:,} |\n' for gr, nf, nc in groups)
+          + '\n| File | Citations | Group | Matched by |\n|---|---|---|---|\n'
+          + ''.join(f'| [{m}]({COMPACT_SOURCE + COMPACT_MODULES[m]["path"]}) | {n:,} | {COMPACT_MODULES[m]["group"]} | {COMPACT_BASIS[b]} |\n' for m, n, b in files))
+    return html, md_abs(md)
 def gmap_one(group):   # the Sernau map with one group selected
     return f'{SERNAU_MAP}?group={READABLE_GROUPS[group]["slug"]}'
 def coverage_blocks(g):   # the readable guide page's groups (and cited files) block -> (html, markdown)
@@ -3275,9 +3338,13 @@ for g, reading in guide_readings:
                     f'<p>Authors can correct this: post to <a href="{X_FEEDBACK}">@SomTheBuilder</a> on X.</p>')
         md += (f'\n## Nodes in this guide ({onrow})\n\n{olead}\n\n| Node | Steps from main theorem | Location | Matched by |\n|---|---|---|---|\n'
                + gnode_rows_md(omap, orows) + f'\n## How we mapped it\n\n{ohow}\n\nAuthors can correct this: post to @SomTheBuilder on X ({X_FEEDBACK}).\n')
+    elif g['compact']:
+        html_, md_ = compact_blocks(g)
+        content += html_
+        md += md_
     elif g['edition'] == 'compact':
-        content += f'<p class="meta gzero">{H(G_NO_MAP)}</p>'
-        md += f'\n{G_NO_MAP}\n'
+        content += f'<p class="meta gzero">{H(G_NO_FILES)}</p>'
+        md += f'\n{G_NO_FILES}\n'
     if g['own_photo'] and g['photo_source'] and g['ph96']:
         content += f'<p class="meta gcredit">Photo: <a href="{H(g["photo_source"])}">{H(_host(g["photo_source"]))}</a></p>'
         md += f'\nPhoto: {g["photo_source"]}\n'
