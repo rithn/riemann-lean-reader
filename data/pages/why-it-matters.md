@@ -11,12 +11,12 @@ target_queries:
   - what if the riemann hypothesis was solved
   - what is the riemann hypothesis used for
   - riemann hypothesis solved what does it mean
-as_of: "28 Nov 2026"
+as_of: "29 Nov 2026"
 ---
 
 # Why does the Riemann hypothesis matter?
 
-*As of 28 Nov 2026. The proof's status is on the [status page](/status/).*
+*As of 29 Nov 2026. The proof's status is on the [status page](/status/).*
 
 **With the proof certified in Lean, the Riemann hypothesis is a theorem. Results that were stated "assuming the Riemann hypothesis" no longer need the assumption.**
 
@@ -38,6 +38,10 @@ With the proof, each of these stands on its own for the cases the proof covers.
 **Expert level.** The conditional results that become unconditional are those that assume RH or GRH for Dirichlet L-functions. Alpöge expects the Extended Riemann Hypothesis to follow "with more time". ([Sutherland](https://math.mit.edu/~drew/grh/), [Alpöge](https://alpo.ge/remark.pdf))
 
 One concrete example from the checks: Sutherland combined the proof with an independent formalisation of Robin's work. The combination gives Robin's inequality for the divisor sum for n > 5040, and Lagarias's inequality for n > 0, as theorems with no hypotheses. This is Sutherland's addition to the release. ([Sutherland](https://math.mit.edu/~drew/grh/))
+
+**What the proof does not give.** On 28 Nov, answering a question on the G.R.H. Polymath forum about estimates for Weyl sums, Will Sawin wrote that the proof derives estimates on primes from automorphic input and then GRH from these, and that he thinks the same estimates on primes follow from GRH. He concluded that "it is unlikely to be possible to derive any non-automorphic analytic facts from the proof except those that follow directly from GRH." This is one expert's view in a forum thread, not a theorem. ([Polymath thread](https://rh-polymath.zulipchat.com/#narrow/channel/657831-general/topic/Consequences.20of.20the.20proof))
+
+On 27 Nov Terence Tao asked there whether the Lean proof would shorten if one sought only RH, not GRH. Sawin replied that he does not think "removing the classical analytic number theory step simplifies the informal proof much because that step was already essentially separated from the rest of the argument", but that restricting to RH does simplify the notation of the informal argument, as in Rubinstein's write-up. ([Polymath thread](https://rh-polymath.zulipchat.com/#narrow/channel/657831-general/topic/Specializing.20to.20upper.20bound.20RH))
 
 ## What the proof may teach
 
