@@ -159,8 +159,11 @@ guides:
       date: '2026-11-22'
       url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf
       pages: 265
-      note: 'Title page: ''Version 2. Working draft, 22 November 2026''. The file was rebuilt on 23 Nov 2026 (PDF creation date 23 Nov 05:10 GMT) with no change of version label.'
-    changed_since_2026-11-23: The v2 PDF carries a 23 Nov 2026 build date (file last-modified 23 Nov 05:10 GMT) under the same 'Version 2, 22 November' label. The landing page was last modified 23 Nov 13:08 GMT. Page text read on 24 Nov matches the 23 Nov entry. Re-pin the PDF by hash.
+      md5: f543a55c2e97618a88065ba569dc98d8
+      sha256: b49de5037af55c6df66843db710332a358c4eb1d2799581c673cd2ea17e8ea40
+      local: research/guides/sources/rubinstein-zeta-guide/zeta-paper_v2.pdf
+      note: 'Title page: ''Version 2. Working draft, 22 November 2026''. The file was rebuilt on 23 Nov 2026 (PDF creation date 23 Nov 05:10 GMT) with no change of version label. Pinned by hash 29 Nov 2026: the file fetched again from this URL is byte-identical to the 24 Nov copy the page rows were made from (server Last-Modified 23 Nov 05:10 GMT, 2,426,599 bytes, 265 pages, copies in research/guides/sources/rubinstein-zeta-r7/). A 10-row sample (seed 1129) lands on the right page, 10 of 10.'
+    changed_since_2026-11-23: The v2 PDF carries a 23 Nov 2026 build date (file last-modified 23 Nov 05:10 GMT) under the same 'Version 2, 22 November' label. The landing page was last modified 23 Nov 13:08 GMT. Page text read on 24 Nov matches the 23 Nov entry. Pinned by hash on 29 Nov (see version 2).
 
   - id: sutherland-grh-verification
     trust_tier: 1
@@ -461,22 +464,26 @@ guides:
       note: First commit 2026-11-21 00:42 UTC. The site prints only 'Record of 2026-11-20 23:51 UTC' and 'imported here on 2026-11-21 00:17 UTC'.
     format: web
     format_note: Site and repository with PDFs (guide, notes, book).
+    mapping_note: "Row links point at the author's repository at commit 6ccea03b, the state the rows were read from, not at the live site, which has since changed. An atlas entry links to its record in data/model.json, the atlas itself to its HTML source, and a book page to the Markdown source that the site builds into it. A PDF page links to the file at that commit; GitHub's viewer does not open a given page, so use the page number shown. The guide's PDF links open our copy, which is that file."
     licence: 0BSD
     licence_note: 'LICENSE file (BSD Zero Clause) and the site: ''Everything original on this site may be used for any purpose''. ''The announcement and the Lean archive belong to their author.'''
     host_copy: true
     versions:
     - version: commit e9bdf8f4
+      commit: e9bdf8f4177403b66426f84b0ccbac15a4ad152a
       date: '2026-11-22'
-      url: https://github.com/nasqret/riemann-rev/tree/e9bdf8f4
-      note: The commit the cluster list was mapped from (data/model.json).
-    - version: commit 6ccea03b (head)
+      url: https://github.com/nasqret/riemann-rev/tree/e9bdf8f4177403b66426f84b0ccbac15a4ad152a
+      note: The commit the cluster list was first mapped from (data/model.json, unchanged to 6ccea03b). Its two digest PDFs (tower-bound, local-nilpotence) are older than the ones the page rows cite, and layer-descent is not yet in it; rows were not pinned here (round 7 check, research/guides/sources/naskrecki-r7).
+    - version: commit 6ccea03b
+      commit: 6ccea03b21e96b70356c07afb85a88d581b61e86
       date: '2026-11-24'
-      url: https://github.com/nasqret/riemann-rev/tree/6ccea03b
+      url: https://github.com/nasqret/riemann-rev/tree/6ccea03b21e96b70356c07afb85a88d581b61e86
+      file_url: https://github.com/nasqret/riemann-rev/blob/6ccea03b21e96b70356c07afb85a88d581b61e86/guide/proof-guide.pdf
       local: research/guides/sources/naskrecki-riemann-rev/repo/guide/proof-guide.pdf
       md5: b19e6bfb57ee72884b932df1fb533428
-      note: Committed 2026-11-24 05:14 UTC.
+      note: "Committed 2026-11-24 05:14 UTC (head at the time; the repository is now at edition 34, 9b3e7d16, 28 Nov). Every page row is pinned to this commit: its PDF page numbers match here (326 of 326 rows checked) and not at e9bdf8f4 for the digests."
     changed_since_2026-11-23: 'The site and repository grew after the mapped commit: a third deformalization note (Descent to a layer of the cyclotomic tower, 70 Lean declarations, commit ae05a37f, 24 Nov), a 17-chapter book, a link to a separate proof atlas (https://nasqret.github.io/riemann-proof-atlas/), and fixes to notes 1 and 2. The status_quote is still on the page. The 11-page guide is unchanged in description.'
-    changed_since_2026-11-28: 'The author’s README now lists the atlas, the guide, the 25 November condensed-proof note, the book and the blueprint as "Earlier materials, made for the original announcement and superseded by the write-up" (README at commit 94466c30, 28 Nov). The map rows here are still those of commit e9bdf8f4 and are unchanged.'
+    changed_since_2026-11-28: 'The author’s README now lists the atlas, the guide, the 25 November condensed-proof note, the book and the blueprint as "Earlier materials, made for the original announcement and superseded by the write-up" (README at commit 94466c30, 28 Nov). The map rows here are still those read at commit 6ccea03b (24 Nov; the cluster list was first mapped from e9bdf8f4) and are unchanged.'
     superseded:   # owner decision 29 Nov 2026 (item 22): the nodes stay; each place they show says they are from editions the author has since superseded
       by: naskrecki-sernau
       quote: Earlier materials, made for the original announcement and superseded by the write-up
@@ -526,14 +533,18 @@ guides:
       note: Repository created 2026-11-21 15:15 UTC. The README prints no date.
     format: repo
     format_note: Blueprint site at https://riemann.fuxi.merten.dev built from the repository.
+    live_url: https://riemann.fuxi.merten.dev
+    live_label: Read the live blueprint site
+    mapping_note: "Row links point at the repository at commit 137d9760, which is the head, not at the live blueprint site: the site is built from the repository's Markdown files, one per object (an object with sub-objects is the _section.md in its folder), and all 751 object names resolve to a file there. The live site is linked at the top."
     licence: none stated
     licence_note: No LICENSE file; the GitHub API reports no licence.
     host_copy: false
     versions:
     - version: commit 137d9760
       date: '2026-11-21'
-      url: https://github.com/chrisflav/riemann-blueprint/tree/137d9760
-      note: Head and last push, 2026-11-21 21:18 UTC. The clusters were mapped from this commit.
+      url: https://github.com/chrisflav/riemann-blueprint/tree/137d97602647e450901981a7decfb86ab3024a48
+      commit: 137d97602647e450901981a7decfb86ab3024a48
+      note: Head and last push, 2026-11-21 21:18 UTC (still the head on 29 Nov). The clusters were mapped from this commit.
     changed_since_2026-11-23: Repository unchanged since 21 Nov 21:18 UTC. The README still says 461 statements in four chapters; the live blueprint site (rendered on 24 Nov) lists ten chapters and 2,816 objects, and the last commits say 'nine chapters'. Re-check counts before quoting them.
     clusters: [k0029, k0030, k0032, k0040, k0105, k0107, k0131, k0155, k0162, k0164, k0172,
       k0173, k0174, k0194, k0203, k0210, k0218, k0223, k0226, k0233, k0240, k0241, k0250, k0251,

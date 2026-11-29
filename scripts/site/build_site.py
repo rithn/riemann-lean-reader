@@ -748,6 +748,7 @@ def gnorm(g, i):
             'companion_reading': g.get('companion_reading'),
             'edition_citation': g.get('edition_citation'), 'source_label': g.get('source_label') or 'Read at source',
             'mapping_note': g.get('mapping_note'),
+            'live_url': g.get('live_url'), 'live_label': g.get('live_label') or 'Read the live site',   # a live site whose page rows are pinned to a commit
             'detail': g.get('hub_detail'), 'hub_status': g.get('hub_status'), 'reading': g.get('reading'),
             'superseded': _gsup(g), 'ai': _gai(g), 'tier': tier, 'newest': newest, 'vlatest': vlatest, 'vdate': vdate,
             'clusters': [k for k in (g.get('clusters') or []) if k in CL]}
@@ -3175,6 +3176,10 @@ for g in GD:
     else:
         acts = [f'<a class="btn" href="{H(g["url"])}">Read the original</a>']
         mapped_md = ''
+    if g['live_url']:
+        assert g['live_url'].startswith('https://'), f'guide {s}: invalid live_url'
+        acts.append(f'<a class="btn" href="{H(g["live_url"])}">{H(g["live_label"])}</a>')
+        mapped_md += f'[{g["live_label"]}]({g["live_url"]})\n\n'
     if copy:
         copy_label = f'Read our copy ({mapped_version} PDF)' if mapped_version else 'Read our copy'
         copy_act = f'<a class="btn" href="{copy[0]}">{H(copy_label)}</a>'
