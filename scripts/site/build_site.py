@@ -3052,9 +3052,12 @@ for g in GD:
     tbl = ('<div class="tablewrap"><table class="gnodes"><thead><tr><th class="gcn">Node</th><th class="gcd">Steps from main theorem</th><th class="gcp">Pages</th><th class="gcb">Matched by</th></tr></thead><tbody>'
            + ''.join(f'<tr><td><a href="{CPATH[k]}">{H(ctitle(k))}</a></td><td>{dist_txt(k)}</td><td>{grefs_html(g, page_groups(ps), g["notes"].get(k, [])) or "–"}</td><td>{H(gbasis(g, k))}</td></tr>' for k, ps in rows)
            + '</tbody></table></div>') if rows else '<p class="meta">0 nodes on the map.</p>'
+    # a node whose rows all rest on the agent short-name pass (guide-refs basis 'agent'): counted from the basis column, not typed
+    agent_only = sum(1 for k, _ in rows if g['basis'].get(k) and all(b == 'agent' for b in g['basis'][k]))
     if g['from_refs']:
         how = ('Each node is a cluster of the map holding a Lean declaration or file that the guide names on that page, found by '
-               'exact match of full names and file paths.')
+               + (f'exact match of full names and file paths for {_plural(nrow - agent_only, "node")}, and by a reviewed short-name match alone for {agent_only}.'
+                  if agent_only else 'exact match of full names and file paths.'))
     else:
         how = 'Each node is a cluster holding a Lean file or declaration the guide names. Pages are not mapped yet.'
     if g['from_refs'] and any('agent' in bs for bs in g['basis'].values()):
