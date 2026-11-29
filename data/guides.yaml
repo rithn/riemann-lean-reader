@@ -42,9 +42,11 @@
 #   hub_status       the label shown for the status, on the card and on the guide page, where the plain "Checked the
 #                    proof" or "Explains the proof" would say too much or too little
 #   hub_detail       one sentence on the card
-#   ai_statement     {quote, url, also: [{quote, url}], source}: the author's own verbatim words about AI use, with where
-#                    they are (url may carry a location note, e.g. '(page 2)'). Shown as "AI-assisted (author's
-#                    statement)". source: repository-history marks the one label that rests on commit trailers.
+#   ai_statement     {kind, quote, url, also: [{quote, url}], source}: the author's own verbatim words about AI use, with where
+#                    they are (url may carry a location note, e.g. '(page 2)'). kind (required): written when those words say AI
+#                    wrote or generated the text, shown as "AI-written (author's statement)"; assisted when AI only helped,
+#                    shown as "AI-assisted (author's statement)". source: repository-history marks the one label that rests
+#                    on commit trailers ("AI-assisted (repository history)", kind assisted).
 #                    null: searched, nothing found. Absent: not recorded. ai_note says what was searched (not shown)
 #   companion_reading   {title, url, description}, or a list of them: shown on the page above the node table
 #   edition_citation    markdown that replaces the facts lines of the page (posted, versions, licence)
@@ -114,6 +116,7 @@ guides:
     hub_detail: The 265-page v2 working draft covers the zeta-function case. It takes the main inequality from Lean. Rubinstein reports his separate machine checks of the original archive on the same site.
     status_note: "The guide itself only explains ('A working guide to the proof, specialised to the Riemann zeta function'; '(M) itself is not proved there'). The verification is the author's own checks, listed on the same page."
     ai_statement:
+      kind: assisted
       quote: written with Claude, Codex and Gemini as an aid to studying it
       url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ (The proof explained for the Riemann zeta function)
     posted_at:
@@ -167,6 +170,7 @@ guides:
     status_note: The 25 November 2026 MIT update reports that all original-archive checks finished, including the default and paranoid kernels and the v4.36.0 Comparator run from exports against the canonical challenge.
     hub_detail: The MIT log reports that Comparator v4.36.0 passed on the original archive on 25 November, using exported proof data and the canonical challenge export. Sutherland ran the checks with Claude Code.
     ai_statement:
+      kind: assisted
       quote: checks run with Claude Code
       url: https://math.mit.edu/~drew/grh/ (the page byline)
     ai_note: The saved page of 24 Nov 2026 has the byline 'Andrew Sutherland (MIT), checks run with Claude Code.' It says Claude Code ran the checks. It does not say who wrote the page text.
@@ -271,6 +275,7 @@ guides:
     status_quote: "The theorems and their proofs are Alpöge's, and the guide is a reading of his archive."
     status_note: "The guide relays Sutherland's check ('A. Sutherland has compiled the archive and reports that Lean's kernel and two independent kernels accept it'); it ran none itself."
     ai_statement:
+      kind: assisted
       quote: This guide was researched and written with Anthropic’s Claude Opus 5.5 in Claude Code and OpenAI’s GPT-6.2 Astra in Codex. The author takes full responsibility for its contents.
       url: https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf (section 5.3 "Use of AI", PDF page 51 of v2)
     ai_note: Found in the saved v2 PDF (research/guides/sources/jaswal-zenodo-guide/v2.pdf, md5 3024933685553636c1f9b8e93af708a5). The Zenodo record page has no AI wording.
@@ -330,6 +335,7 @@ guides:
     status_quote: "The correspondence between the manuscript and the archive remains partial."
     status_note: The author reports ten local companion deductions. Two archive-dependent files await a build against the full original archive.
     ai_statement:
+      kind: assisted
       quote: I used Claude, GPT and Kimi in the reconstruction and manuscript preparation.
       url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/9eefc08b0819728d4dd2ef0568b49a61251af111/README.md#the-argument-and-its-reconstruction
     companion_reading:
@@ -422,6 +428,7 @@ guides:
     status_quote: "It is not a proof, not a referee report and not an endorsement, and it is not an official companion to the announcement."
     status_note: "It does one small check of its own: the README says 'The logical skeleton of the argument compiles in Lean 4.35.0 with no axioms (10 axiom-free declarations)'. It runs no check of the archive; it reports checks by others."
     ai_statement:
+      kind: assisted
       quote: The texts, figures and scripts were produced with an AI assistant (Claude) working under the direction of the repository owner; the reading project that supplies the records is likewise AI-assisted.
       url: https://github.com/nasqret/riemann-rev/blob/6ccea03b21e96b70356c07afb85a88d581b61e86/README.md ("How it was made")
     ai_note: Found in the README of the pinned commit 6ccea03b (local clone research/guides/sources/naskrecki-riemann-rev/repo, checked with git show).
@@ -568,6 +575,7 @@ guides:
     status_quote: "All 175,187 modules compile with no errors"
     status_note: "Also: 'The checks are run by Claude Code (an AI agent) on the account owner's university compute allocation; every result here comes from our own runs.'"
     ai_statement:
+      kind: assisted
       quote: The checks are run by Claude Code (an AI agent) on the account owner's university compute allocation; every result here comes from our own runs.
       url: https://mrubinst.github.io/grh-lean-verification/ (log, entry of 2026-11-20 20:20 UTC)
     ai_note: Found on the saved page of 24 Nov 2026 (research/guides/sources/rubinstein-grh-lean-verification). It says Claude Code ran the checks. It does not say who wrote the page text.
@@ -711,6 +719,7 @@ guides:
     status_quote: "This site has not checked the claim yet."
     status_note: "Trust report on 23 Nov: compile, axioms and second-kernel checks 'not run'; whether the written steps match the Lean code: 'No person has checked them yet.' The candidates file notes this text predates the 21 Nov certification: re-read before describing it."
     ai_statement:
+      kind: assisted
       quote: The text is written by people, or drafted by a model and reviewed by a person.
       url: https://riemann.tamnd.com/about/ ("How the site is made")
     ai_note: Found on the saved About page of the 24 Nov crawl (research/guides/sources/tamnd-riemann-handbook, 300 pages searched; this is the only AI wording on the site).
@@ -786,6 +795,7 @@ guides:
     status_quote_url: https://www.ihes.fr/~rzhang/files/GRH%20note.pdf (page 1, "Statement from the author")
     status_note: 'Same page: ''I cannot claim that this summary is a faithful translation of the Lean code in [Alp26]''. The note has almost no Lean names, so it is expected to map 0 nodes.'
     ai_statement:
+      kind: written
       quote: 'As such, I have also used AI to begin writing this report: I prompted GPT 6 Pro to digest the Lean code on Alpöge’s website, infer a human-readable mathematical proof, to search the literature carefully for earlier sources and analogues of the ideas in the argument, and then to produce a written summary.'
       url: https://www.ihes.fr/~rzhang/files/GRH%20note.pdf (page 2)
       also:
@@ -832,6 +842,7 @@ guides:
     status_quote_url: https://github.com/arhamzahid235711/alpoge-rh-exposition (PDF abstract, page 1)
     status_note: 'README: ''It has not been refereed.'' PDF page 6: ''No check of the mathematics of either part by a human reader is recorded''.'
     ai_statement:
+      kind: assisted
       quote: The text was prepared with extensive use of an AI system, Claude (Anthropic), run in the Claude Code environment, with many instances working in parallel.
       url: 'https://github.com/arhamzahid235711/alpoge-rh-exposition (PDF page 6, "How this paper was prepared"; the README says the same: "It was prepared with extensive use of Claude (Anthropic)")'
       also:
@@ -928,6 +939,7 @@ guides:
     status_quote_url: https://www.ulam.ai/research/riemann_hypothesis.pdf (page 1)
     status_note: 'His post: ''I claim no correctness or originality here. I simply want to understand how it''s done.'''
     ai_statement:
+      kind: assisted
       quote: I've used Gemini 4 Carbon agents to go over the entire Lean proof, writing out notes on different sections, and then used GPT-6 Pro to polish the text and fill in gaps to make it more coherent.
       url: https://x.com/prz_chojecki/status/2124254198975893907
       also:
@@ -975,6 +987,7 @@ guides:
     status_quote_url: https://carlostoledo.co/reports/alpoge-grh.html
     status_note: 'Also: ''The central check of this audit did not finish.'' Comparator ran 53 hours and ''gave no verdict, for or against''; 3 of the 24 checks were refused.'
     ai_statement:
+      kind: assisted
       quote: I did this with Claude (Anthropic), which wrote this audit’s programs under my direction; Astra 6.2 gave second readings and red-teamed.
       url: https://carlostoledo.co/reports/alpoge-grh.html (footer of the report)
     retrieved: '2026-11-24'
@@ -1031,6 +1044,7 @@ guides:
     status_quote_url: https://ishaan2006.github.io/rh-lean-reproduction/
     status_note: 'README: ''The build is complete and clean, the proof is traced end to end''; export compared with the published one byte for byte. His build was not sandboxed (he says so).'
     ai_statement:
+      kind: assisted
       quote: I traced the proof and built the project myself, with help from Claude, an AI assistant, for reading the code and drafting the text.
       url: https://ishaan2006.github.io/rh-lean-reproduction/ ("How this was made")
       also:
@@ -1080,6 +1094,7 @@ guides:
     status_quote_url: https://andrewodesky.com/rh/index.html
     status_note: The live catalogue stated 1,740 Lean theorems on 26 November, up from 1,723 in the mapped 24 November snapshot.
     ai_statement:
+      kind: written
       quote: Written by agents from the Lean and from the catalogue, and read against both by other agents; version of 21 November 2026.
       url: https://andrewodesky.com/rh/overview.html
       also:
@@ -1133,6 +1148,7 @@ guides:
     - This document is about **structure**, not correctness. (BLUEPRINT.md; markdown bold as written)
     status_note: 'The README line ''> **Status: unverified.** At the time of writing, the kernel check (Comparator) ... has not finished'' is stale: written on 20 Nov before the checks finished. Quote it with its date if shown.'
     ai_statement:
+      kind: assisted
       source: repository-history
       quote: Commits are co-authored by Claude
       url: https://github.com/jae-63/rh-alpoge-blueprint/commits/0434143d80c94d491e2228e234507d38dfcb57d7
@@ -1225,6 +1241,7 @@ guides:
     status_quote_url: https://github.com/cadamcat/riemann-hypothesis-exposition/releases/tag/v1.2.0 (article PDF, abstract)
     status_note: Section 10 reports the checks of others ('independent checkers accept it (§10)'); he ran none.
     ai_statement:
+      kind: assisted
       quote: Prepared with the assistance of AI.
       url: https://github.com/cadamcat/riemann-hypothesis-exposition (README; also the last page of the article PDF)
       also:
@@ -1317,6 +1334,7 @@ guides:
     status_quote_url: https://github.com/dial481/riemann-hypothesis-rosetta
     status_note: 'Same README: ''Descriptions here follow declaration and file names, which are not evidence of mathematical content.'' He ran no compile (''source-only''); a kernel check of anyGeometry is separate (results/anygeometry.md).'
     ai_statement:
+      kind: assisted
       quote: The analysis pipeline, reader notes and this README were written with AI assistance. The structural results are mechanical and reproducible; the reader notes are starting points for expert review.
       url: https://github.com/dial481/riemann-hypothesis-rosetta
       also:
@@ -1368,6 +1386,7 @@ guides:
     status_quote_url: https://github.com/vincitamore/riemann-lean-account (paper/main.pdf, abstract)
     status_note: 'Same account: ''the replay program is ours and unreviewed'' (README, Version 1.2 notes). The repository also contains an exposition of the argument.'
     ai_statement:
+      kind: written
       quote: Fable, a language model (Claude, Anthropic), ran the build, read the source and wrote the text, with further instances of the model reading bounded parts of the source; their reports are published with the paper.
       url: https://github.com/vincitamore/riemann-lean-account (paper/main.pdf, Section 12 "Scope and method", page 29)
       also:
@@ -1417,6 +1436,7 @@ guides:
     status_quote_url: https://rh.antieau.workers.dev/status.html
     status_note: The author's book documents open steps and checks its Lean source links. The book's prose awaits independent mathematical review.
     ai_statement:
+      kind: assisted
       quote: The chapter revisions left by the interrupted Claude session have been recovered for this checkpoint.
       url: https://rh.antieau.workers.dev/status.html
     parts_covered: A mathematical reading of Alpöge's Lean proof of classical RH and GRH for Dirichlet L-functions, with open steps marked in the draft and links to the original Lean archive.
@@ -1465,6 +1485,7 @@ guides:
     status_quote_url: https://zenodo.org/records/24406135/files/pei-2026-claimed-lean-proof-rh-roadmap.pdf#page=2
     status_note: Section 1.1 dates its verification snapshot to 20 November 2026. Section 8 dates the public commentary to 17:49 UTC that day.
     ai_statement:
+      kind: assisted
       quote: Inspection of the Lean code and the writing of this note were done with substantial help from the AI models Claude Opus 5.5 and Claude Fable 5.2.
       url: https://zenodo.org/records/24406135/files/pei-2026-claimed-lean-proof-rh-roadmap.pdf#page=18 (AI use, page 18)
     parts_covered: A chain of named reductions from the arithmetic inputs through the windowed Landau argument to classical RH and GRH for Dirichlet L-functions.
@@ -1517,6 +1538,7 @@ guides:
     status_note: The book runs no check of the archive. Its source index is the author's own means of checking the exposition against the archive; it is not a verification of the proof.
     hub_detail: Several AI models wrote the 1,617-page book from the Lean source and cross-checked it; no human expert has reviewed the text.
     ai_statement:
+      kind: written
       quote: Several AI models, including Claude, wrote the text from the Lean source and cross-checked it.
       url: https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf#page=7 (About this text)
     ai_note: 'The README and homepage do NOT say "No human expert has reviewed the text"; that sentence is not in any pinned source. The nearest wording is on book page 7: "The text has not been reviewed by a human expert." Commit messages mention blind reviews "by three model families" (5509c842), i.e. model reviews, not human ones.'
@@ -1633,6 +1655,7 @@ hub_guides:
     licence: CC BY 4.0
     status: explains
     ai_statement:
+      kind: written
       quote: The sheets are drafts written and refereed by AI agents.
       url: https://raw.githubusercontent.com/ultronozm/grh-workbook/aee295e4c644784335166ab2ce892f9111bfa29c/20261125T012000--grh-workbook__guide.org
     versions:
@@ -1675,6 +1698,7 @@ hub_guides:
     date: '2026-11-26'
     status: explains
     ai_statement:
+      kind: assisted
       quote: The exposition was prepared with OpenAI Codex.
       url: https://raw.githubusercontent.com/mjtb49/GRH/7fcfd68898/README.md
     detail: A 436-page manuscript with source notes linking the exposition to Lean files. Bolan says the examples are not yet backed by Lean.
@@ -1700,6 +1724,7 @@ hub_guides:
     date: '2026-11-26'
     status: explains
     ai_statement:
+      kind: written
       quote: This site is mainly generated by Anthropic Claude
       url: https://shosonoda.github.io/lean-rh-alpoge/grh-proof.html (the line under the author's name; the methods page has it too)
     ai_note: Read on saved copies of the guide page and the methods page fetched on 26 Nov 2026. The copies are in /private/tmp/riemann-approved-2-4-sources/ (sonoda-guide.html, sonoda-methods.html, md5 of the methods page 34d27f0a1f0229b99d8cb1c657f9b886), not yet in research/guides/sources/. The English line is repeated in the page footer.
@@ -1730,6 +1755,7 @@ hub_guides:
     status: explains
     licence: CC BY 4.0 (text), MIT (builder code)
     ai_statement:
+      kind: written
       quote: "The chapters of this book were drafted by a model."
       url: https://github.com/tamnd/grh-lean-handbook/releases/download/v1.0.1/grh-lean-handbook-00-guide-1.0.1.pdf (PDF page 14, Volume 0 section 1.4 How the book was written)
     versions:
@@ -1807,6 +1833,7 @@ hub_guides:
     licence: 0BSD for the text
     status: explains
     ai_statement:
+      kind: written
       quote: 'Readers: Claude agents (dossiers and structured proofs, checked by rb.py check). Writer: Claude (notes). Second reader: an independent AI reader.'
       url: https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/handout.pdf (handout page 1, title page)
     ai_note: Read on the saved edition 33 handout (research/guides/sources/naskrecki-compact-writeup/handout-e33.pdf, sha256 8c55ac33e819f15c1dac6c9fa177520aa0ae5c7fd1cc2685c3db5ea3b2a37354). The staging notes (research/guides/staging/naskrecki-sernau/pin.md) also record the repository README, 'Notes (AI writers, Claude Fable 5.2)', which was not re-read here.
@@ -1835,6 +1862,7 @@ hub_guides:
     date: '2026-11-26'
     status: explains
     ai_statement:
+      kind: assisted
       quote: This expository paper was produced with extensive assistance from AI tools, primarily Anthropic’s Claude (Fable 5.2 and Opus 5.5) through Claude Code, with additional critical review and editorial feedback from OpenAI’s ChatGPT.
       url: https://hexagonmath.org/2611.01087v1 (Provenance statement)
       also:
@@ -1880,6 +1908,7 @@ hub_guides:
         md5: 1bd7b8d0801fef30d783b6fca6a1a59f
         note: "Title page names Ye Yu only. The 27 Nov first version (commit 9dd9b7c7, sha256 bf43a857f478...) named Levent Alpoge and Claude as authors."
     ai_statement:
+      kind: written
       quote: "All natural-language expositions, translations, and notes were generated by large language models (LLMs) and may contain logical errors, omissions, or mistranslations."
       url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md (IMPORTANT DISCLAIMER box, third bullet)"
       also:
@@ -1941,6 +1970,7 @@ hub_guides:
         date: '2026-11-26'
         commit: 163ad1f1289299b14dad7f48aa292cd5f85c69ca
     ai_statement:
+      kind: assisted
       quote: "Using Gemini + GPT, I back-translated the 76k-line Lean proof from the newly released grh-compact into a 322-page natural-language proof."
       url: "https://mathhelm.org/t/402 (Kaiwen Jin's post, 26 Nov 2026; not in the repository or the PDF)"
     ai_note: "Searched README.md, main.tex, sections/*.tex, references.bib, the PDF title page, metadata and full text, all 4 commit messages and the 5 issues at 4ea3ce7c: no AI-use statement anywhere in the repository or PDF. The README credits 'Authors: Levent Alpöge and Claude' and 'Lean-to-natural-language translation: Kaiwen Jin'. The only statement is the author's own MathHelm post."
@@ -1984,6 +2014,7 @@ hub_guides:
     language: English
     status: explains
     ai_statement:
+      kind: assisted
       quote: The outline was extracted from the formal proof with the help of the AI models Claude Fable 5.2 and Claude Opus 5.5, Codex Astra 6.2 and Codex Sol 6.1, and Gemini Carbon. I reshaped it, with the goal of creating a study guide to understand the proof in the language of classical analytic number theory wherever possible, and to make the various steps as concrete as possible.
       url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf (Background and status, page 3)
     versions:
@@ -2043,6 +2074,7 @@ hub_guides:
         md5: 7a7011ea668621fff9153bb5620e21c5
         note: 'canonical/main.pdf, dated 26 November 2026; last changed in commit 1cc63e99 (26 Nov 19:31 UTC).'
     ai_statement:
+      kind: assisted
       quote: I used Claude, GPT and Kimi in the reconstruction and manuscript preparation.
       url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/c062bca17a28940ea2d203b3c629f784158457ed/README.md#the-argument-and-its-reconstruction
     ai_note: 'The statement is the README sentence at c062bca1 (section "The argument and its reconstruction"); it covers the repository, not this PDF specifically. The PDF itself has no AI disclosure (searched the extracted text of all 117 pages for Claude, GPT, Kimi, assist, acknowledg). Same wording as the entry for the 297-page manuscript, but re-read from this commit, not copied.'

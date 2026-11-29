@@ -682,14 +682,17 @@ def _gsrc(u, fb=None):   # an ai_statement 'url' ('https://… (page 2)', or onl
     rest = re.sub(r'https?://[^\s)]+', '', str(u or '')).strip()
     rest = rest[1:-1].strip() if rest.startswith('(') and rest.endswith(')') else rest
     return (m.group(0) if m else fb), rest or None
-def _gai(g):   # ai_statement -> {'src': 'author' | 'repo', 'quote', 'url', 'loc', 'also': [(quote, url, loc)]}; None: no label
+def _gai(g):   # ai_statement -> {'src': 'author' | 'repo', 'kind': 'assisted' | 'written', 'quote', 'url', 'loc', 'also': [(quote, url, loc)]}; None: no label
     s = g.get('ai_statement')
     if not isinstance(s, dict) or not s.get('quote'):
         return None
+    kind = s.get('kind')   # written: the author's own words say AI wrote or generated the text; assisted: AI helped (owner rule, 29 Nov 2026)
+    assert kind in ('assisted', 'written'), f'guides.yaml {g.get("id")}: ai_statement.kind must be assisted or written'
+    assert kind == 'assisted' or s.get('source') != 'repository-history', f'guides.yaml {g.get("id")}: a label from repository history can only be assisted'
     url, loc = _gsrc(s.get('url'))
     assert url, f'guides.yaml {g.get("id")}: ai_statement needs a url'
     also = [(' '.join(str(x['quote']).split()), *_gsrc(x.get('url'), url)) for x in (s.get('also') or []) if isinstance(x, dict) and x.get('quote')]
-    return {'src': 'repo' if s.get('source') == 'repository-history' else 'author', 'quote': ' '.join(str(s['quote']).split()),
+    return {'src': 'repo' if s.get('source') == 'repository-history' else 'author', 'kind': kind, 'quote': ' '.join(str(s['quote']).split()),
             'url': url, 'loc': loc, 'also': also}
 def gnorm(g, i):
     gid = g.get('id')
@@ -864,6 +867,7 @@ for g in GD:
         g['fix_url'] = (lambda cp, vu: lambda u: cp + u[u.index('#'):] if u and '#page=' in u and blob(u) == blob(vu) else u)(cp, vu)
         for k, ps in g['refs'].items():
             g['refs'][k] = [(p, g['fix_url'](u)) for p, u in ps]
+G_AI_FLAG = {('author', 'assisted'): 'a', ('author', 'written'): 'w', ('repo', 'assisted'): 'r'}   # overview 'guides' 'ai': app.js gAiT reads it
 G_PMAX = 8   # pages listed per guide in a cluster's list; the rest are on the guide's own page ('m': how many more)
 G_MAP = [g for g in GD if g['page']]   # the guides on the map (overview 'guides', in hub order); 'oi': index there
 for i, g in enumerate(G_MAP):
@@ -977,7 +981,7 @@ for f in os.listdir(GPHOTO_OUT):
 # ph 48 px photo, in initials, k cluster numbers; each cluster file lists its guides and their pages ('guides')
 overview['guides'] = [{'id': g['id'], 's': g['slug'] or g['id'], **({'pg': 1} if g['page'] else {}), 'a': g['name'], 't': g['title'], 'u': g['url'],
                        'ph': g['ph48'], **({'ph2': g['ph48b']} if g['ph48b'] else {}), 'in': g['initials'],
-                       **({'pw': g['pdf_word']} if g['pdf_word'] else {}), **({'ai': g['ai']['src'][0]} if g['ai'] else {}),
+                       **({'pw': g['pdf_word']} if g['pdf_word'] else {}), **({'ai': G_AI_FLAG[g['ai']['src'], g['ai']['kind']]} if g['ai'] else {}),
                        'k': [int(k[1:]) for k in g['refs']]} for g in G_MAP]
 print(f'guides: {len(GD)} ({sum(g["page"] for g in GD)} with a page), refs read for {len(G_REFS_SEEN)}, '
       f'{len(CGUIDES)} clusters cite a guide, {sum(1 for g in GD if g["ph48"])} photos or logos, '
@@ -2181,17 +2185,20 @@ def gversion(g):
 def gstatus(g, label=None):
     return (f'<span class="gst {g["status"]}">{H(label or glabel(g))}</span>'
             + (f' <q>{H(" ".join(str(g["quote"]).split()))}</q>' if g.get('quote') else ''))
-# the AI label (owner decision, 24 Nov 2026): "AI-assisted (author's statement)" with the author's own words, or for the one
+# the AI label (owner decisions, 24 and 29 Nov 2026): "AI-assisted (author's statement)" with the author's own words, or
+# "AI-written (author's statement)" where those words say AI wrote or generated the text (ai_statement.kind: written), or for the one
 # guide labelled from its commit trailers "AI-assisted (repository history)", saying that it is not the author's statement
-G_AI_T = {'author': "AI-assisted (author's statement)", 'repo': 'AI-assisted (repository history)'}
+G_AI_T = {('author', 'assisted'): "AI-assisted (author's statement)", ('author', 'written'): "AI-written (author's statement)",
+          ('repo', 'assisted'): 'AI-assisted (repository history)'}
+G_AI_SHORT = {('author', 'assisted'): 'AI-assisted', ('author', 'written'): 'AI-written', ('repo', 'assisted'): 'AI-assisted (repository history)'}
 G_AI_REPO = 'This label comes from the repository history (the commit trailers), not from a statement by the author.'
 G_ZERO = 'This guide does not name Lean declarations, so it is not linked to nodes on the map.'
 G_HOW_NONE = 'This guide has no mapped Lean declaration or file in the Alpöge original archive.'
 def gai_tag(g, link=True):   # the short tag (hub entry, cluster pages): links to the statement on the guide page
     if not g['ai']:
         return ''
-    t_ = 'AI-assisted' + (' (repository history)' if g['ai']['src'] == 'repo' else '')
-    tip = H(G_AI_T[g['ai']['src']] + ': ' + g['ai']['quote'])
+    t_ = G_AI_SHORT[g['ai']['src'], g['ai']['kind']]
+    tip = H(G_AI_T[g['ai']['src'], g['ai']['kind']] + ': ' + g['ai']['quote'])
     return (f'<a class="gai" href="{GPATH[g["slug"]]}#ai" title="{tip}">{t_}</a>' if link and g['slug'] in GPATH
             else f'<span class="gai" title="{tip}">{t_}</span>')
 def gai_src(url, loc):
@@ -2205,10 +2212,10 @@ def gai_html(g):   # the guide page's AI row: label, quote, link (and the author
     if not a:
         return ''
     if a['src'] == 'repo':
-        return (f'<div class="gqrow"><span class="gai" id="ai">{G_AI_T["repo"]}</span><div class="gqs"><p><q>{H(a["quote"])}</q> (repository history). '
+        return (f'<div class="gqrow"><span class="gai" id="ai">{G_AI_T["repo", a["kind"]]}</span><div class="gqs"><p><q>{H(a["quote"])}</q> (repository history). '
                 f'<a href="{H(a["url"])}">Commit history</a>. {H(G_AI_REPO)}</p></div></div>')
     also = ''.join(f'<p><q>{H(q)}</q> <span class="gsrc">{gai_src(u, l)}</span></p>' for q, u, l in a['also'])
-    return (f'<div class="gqrow"><span class="gai" id="ai">{G_AI_T["author"]}</span><div class="gqs">'
+    return (f'<div class="gqrow"><span class="gai" id="ai">{G_AI_T["author", a["kind"]]}</span><div class="gqs">'
             f'<p><q>{H(a["quote"])}</q> <span class="gsrc">{gai_src(a["url"], a["loc"])}</span></p>{also}</div></div>')
 def gfacts(meta):   # the guide page's facts block: one item per line; an edition citation splits into one line per edition
     items = []
@@ -2220,8 +2227,8 @@ def gai_md(g):
     if not a:
         return ''
     if a['src'] == 'repo':
-        return f'{G_AI_T["repo"]}: "{a["quote"]}" (repository history, {a["url"]}). {G_AI_REPO}'
-    return (f'{G_AI_T["author"]}: "{a["quote"]}" ({a["url"]}' + (f', {a["loc"]}' if a['loc'] else '') + ')'
+        return f'{G_AI_T["repo", a["kind"]]}: "{a["quote"]}" (repository history, {a["url"]}). {G_AI_REPO}'
+    return (f'{G_AI_T["author", a["kind"]]}: "{a["quote"]}" ({a["url"]}' + (f', {a["loc"]}' if a['loc'] else '') + ')'
             + ''.join(f'; "{q}" ({u}' + (f', {l}' if l else '') + ')' for q, u, l in a['also']))
 def gpages_html(pages):
     return ', '.join(f'<a href="{H(u)}">{H(l)}</a>' if u else H(l) for l, u in pages)
