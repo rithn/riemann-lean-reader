@@ -1641,3 +1641,502 @@ entries:
     credit: null
     kind: null
   added: '2026-11-29'
+- id: nrk-seip
+  tag: reaction
+  kind: article
+  headline: Claims to have solved 167-year-old mathematical riddle
+  name: Kristian Seip
+  source: NRK
+  date: '2026-11-20'
+  date_precision: day
+  date_verified: true
+  description: In Norwegian (Nynorsk), NTNU’s Kristian Seip calls it the biggest mathematical news in 200 years. Written before the 21 Nov Lean statement.
+  description_status: final
+  url: https://www.nrk.no/artikkel/hevdar-a-ha-loyst-167-ar-gamal-matematisk-gate-1533619
+  original_headline: Hevdar å ha løyst 167 år gamal matematisk gåte
+  language: nn
+  role: NTNU
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: abc-cordoba-aramayona
+  tag: reaction
+  kind: article
+  headline: 'Mathematicians react to the possible solution of the Riemann hypothesis by AI: ‘It is a paradigm shift’'
+  name: Antonio Córdoba and Javier Aramayona
+  source: ABC
+  date: '2026-11-24'
+  date_precision: day
+  date_verified: true
+  description: In Spanish, Córdoba says the proof is surely correct but nobody can understand it yet; Aramayona calls it a paradigm shift.
+  description_status: final
+  url: https://www.abc.es/ciencia/matematicos-reaccionan-posible-solucion-hipotesis-riemann-ia-20261124125535-nt.html
+  original_headline: 'Los matemáticos reaccionan a la posible solución de la hipótesis de Riemann por la IA: «Es un cambio de paradigma»'
+  language: es
+  role: Universidad Autónoma de Madrid; ICMAT
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: pap-naskrecki
+  tag: reaction
+  kind: interview
+  headline: 'Researcher on the Riemann proof: a deep structural change has come to mathematics'
+  name: Bartosz Naskręcki
+  source: Nauka w Polsce (PAP)
+  date: '2026-11-24'
+  date_precision: day
+  date_verified: true
+  description: In Polish, says the machine proof is fully checked and correct, though its form is still far from ideal, and that AI will increasingly take
+    part in discoveries.
+  description_status: final
+  url: https://naukawpolsce.pl/aktualnosci/news%2C116065%2Cbadacz-o-dowodzie-na-hipoteze-riemanna-nadeszla-gleboka-zmiana-strukturalna
+  original_headline: 'Badacz o dowodzie na hipotezę Riemanna: nadeszła głęboka zmiana strukturalna w matematyce'
+  language: pl
+  role: Adam Mickiewicz University
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: pap-miller
+  tag: reaction
+  kind: interview
+  headline: 'Researcher: mathematical Holy Grail found; new horizons are opening'
+  name: Tomasz Miller
+  source: Nauka w Polsce (PAP)
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: In Polish, says the next task is to understand what happened in the proof and whether it holds new mathematics.
+  description_status: final
+  url: https://naukawpolsce.pl/aktualnosci/news%2C116051%2Cbadacz-matematyczny-swiety-graal-odnaleziony-otwieraja-sie-nowe-horyzonty
+  original_headline: 'Badacz: matematyczny święty Graal odnaleziony; otwierają się nowe horyzonty'
+  language: pl
+  role: Jagiellonian University
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: nu-nl-grunwald-mattheus
+  tag: reaction
+  kind: article
+  headline: 'Mathematical breakthrough with AI draws criticism: ‘Solving is not the goal’'
+  name: Peter Grünwald and Sam Mattheus
+  source: NU.nl
+  date: '2026-11-21'
+  date_precision: day
+  date_verified: true
+  description: In Dutch, Grünwald and Mattheus welcome the result but stress that the method matters as much as the solution.
+  description_status: final
+  url: https://www.nu.nl/tech/6417347/wiskundige-doorbraak-met-ai-leidt-tot-kritiek-oplossen-is-niet-het-doel.html
+  original_headline: 'Wiskundige doorbraak met AI leidt tot kritiek: ‘Oplossen is niet het doel’'
+  language: nl
+  role: Leiden University; Vrije Universiteit Brussel
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: vrt-ginis-huybrechs
+  tag: reaction
+  kind: article
+  headline: 'AI turns the maths world upside down after breakthrough in one of the hardest problems: ‘We are in shock’'
+  name: Vincent Ginis and Daan Huybrechs
+  source: VRT NWS
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: In Dutch, Ginis says mathematicians will not be out of work and Huybrechs calls it a real shock but not the end of mathematics.
+  description_status: final
+  url: https://www.vrt.be/vrtnws/nl/2026/11/23/wiskundige-en-claude-lijken-oplossing-te-vinden-voor-een-van-de/
+  original_headline: 'AI zet wiskundewereld op zijn kop na doorbraak in een van moeilijkste vraagstukken: "We zijn in shock"'
+  language: nl
+  role: Vrije Universiteit Brussel and Harvard; KU Leuven
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: rtvi-tsfasman
+  tag: reaction
+  kind: article
+  headline: At MIPT they doubted the proof of the Riemann hypothesis
+  name: Michael Tsfasman
+  source: RTVI
+  date: '2026-11-26'
+  date_precision: day
+  date_verified: true
+  description: In Russian, says doubts remain until the mathematical community accepts the proof, which takes time, and notes that Lean itself has had bugs.
+  description_status: final
+  url: https://www.rtvi.com/news/v-mfti-usomnilis-v-dokazatelstve-gipotezy-rimana/
+  original_headline: В МФТИ усомнились в доказательстве гипотезы Римана
+  language: ru
+  role: MIPT Higher School of Modern Mathematics
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: joongang-ki-zhang
+  tag: reaction
+  kind: article
+  headline: AI that supposedly solved the Riemann hypothesis… ‘Mathematicians now resigned’
+  name: Haseo Ki and Robin Zhang
+  source: JoongAng Ilbo
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: In Korean, Yonsei’s Haseo Ki calls the calmer reaction a kind of resignation; IHES’s Robin Zhang says finding one’s own proof stays the mathematician’s
+    job.
+  description_status: final
+  url: https://www.joongang.co.kr/article/25480905
+  date_label: 23 Nov, 00:08 KST as printed
+  original_headline: 리만가설 풀었다는 AI…“수학자들, 이젠 체념”
+  language: ko
+  role: Yonsei University; IHES
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: forbes-japan-kato
+  tag: reaction
+  kind: blog
+  headline: 'Anthropic’s Claude may have proved the Riemann hypothesis, a $1 million prize problem: a mathematician’s explanation'
+  name: Fumiharu Kato
+  source: Forbes JAPAN
+  date: '2026-11-24'
+  date_precision: day
+  date_verified: true
+  description: In Japanese, Kato’s note on how far the proof has been checked, arguing that machines have confirmed it correct but humans do not yet understand
+    it.
+  description_status: final
+  url: https://forbesjapan.com/articles/detail/108708
+  date_label: 24 Nov, reprint of his 21 Nov note
+  original_headline: アンソロピックClaude、100万ドル懸賞問題「リーマン予想」を証明か 数学者の解説
+  language: ja
+  role: ZEN University
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: sarnak-xinhua-verification-zh
+  tag: reaction
+  kind: article
+  headline: 'Peter Sarnak: AI verified the Riemann hypothesis, it did not prove it'
+  name: Peter Sarnak
+  source: Xinhua
+  date: '2026-11-25'
+  date_precision: day
+  date_verified: true
+  description: In Chinese, says he would rather call it verification than proof, since a theorem is something humans can understand and explain.
+  description_status: final
+  url: https://www.news.cn/tech/20261125/cf75278507a64ace9fcd7d10b89704ce/c.html
+  original_headline: 彼得·萨纳克：AI验证了黎曼猜想，而不是证明
+  language: zh
+  role: Princeton University
+  quote: 我更愿意称之为验证，而不是证明。
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: sarnak-xinhua-tech-companies-zh
+  tag: reaction
+  kind: interview
+  headline: 'Peter Sarnak: mathematical theorems cannot be decided by tech companies'
+  name: Peter Sarnak
+  source: Xinhua
+  date: '2026-11-27'
+  date_precision: day
+  date_verified: true
+  description: In Chinese, calls the AI-assisted proof a human victory using machines and says tech companies must not decide mathematical theorems.
+  description_status: final
+  url: https://www.news.cn/20261127/ca70af215d3142879a2c894d87dfdcf8/c.html
+  original_headline: 彼得·萨纳克：数学定理不能由科技公司说了算
+  language: zh
+  role: Princeton University
+  quote: 我们不希望走到这样一步：由科技公司来决定我们的数学定理。
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: maynard-nbd
+  tag: reaction
+  kind: interview
+  headline: 'A 1990s-born mathematician teamed up with Claude to prove the 167-year-old Riemann hypothesis? Fields medallist Maynard tells NBD: I believe
+    the proof is correct, but it can only be accepted once people understand it'
+  name: James Maynard
+  source: National Business Daily
+  date: '2026-11-22'
+  date_precision: day
+  date_verified: true
+  description: In a Chinese Q&A with NBD, says he is very confident the proof is correct and that it will only be accepted once someone can explain it.
+  description_status: final
+  url: https://www.nbd.com.cn/articles/2026-11-22/4655007.html
+  original_headline: 90后数学家联手Claude证明了167年黎曼猜想？菲尔兹奖得主梅纳德回应每经：我相信证明正确，但成果被人理解，才可能得到认可
+  language: zh
+  role: University of Oxford, Fields Medal 2022
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: asahi-proof-correct
+  tag: media
+  kind: article
+  headline: 'Riemann hypothesis: experts declare ‘the proof is correct’. How do you check 17 million lines? [The age of AI]'
+  name: Editorial
+  source: Asahi Shimbun
+  date: '2026-11-29'
+  date_precision: day
+  date_verified: true
+  description: In Japanese, an explainer on how the Lean proof was checked, from the Asahi “Age of AI” series. Read through Yahoo! News Japan.
+  description_status: final
+  url: https://news.yahoo.co.jp/articles/6ba238d399f3c3759afc172062c471e564a6c280
+  original_headline: リーマン予想「証明は正しい」専門家が宣言　1700万行どう検証？ [AIの時代]
+  language: ja
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: yomiuri-nakane
+  tag: media
+  kind: article
+  headline: 'Riemann hypothesis, a $1 million problem: third-party experts issue joint statement that the AI proof is correct… how it was checked'
+  name: Keiichi Nakane
+  source: Yomiuri Shimbun
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: In Japanese, reports the joint Lean and Mathlib statement that the AI proof is correct and how it was checked. Read through Infoseek.
+  description_status: final
+  url: https://news.infoseek.co.jp/article/yomiuri_20261123_gyt1t00039/
+  original_headline: 懸賞金１００万ドルの難問「リーマン予想」、第三者の専門家ら「ＡＩの証明正しい」と共同声明…手順を検証
+  language: ja
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: elmundo-benitez
+  tag: media
+  kind: article
+  headline: 'How AI threatens to kill off mathematical geniuses: ‘We are as disoriented as when we discovered that the Bible is not a source of truth’'
+  name: Jorge Benítez
+  source: El Mundo
+  date: '2026-11-26'
+  date_precision: day
+  date_verified: true
+  description: In Spanish, a feature on how AI is unsettling mathematicians after the Riemann proof, with Diego Córdoba and others.
+  description_status: final
+  url: https://www.elmundo.es/papel/historias/2026/11/26/6b0874a9e9cf4a2a398b45cd.html
+  original_headline: 'Cómo la IA amenaza con matar a los genios matemáticos: «Estamos tan descolocados como cuando descubrimos que la Biblia no es fuente
+    de verdad»'
+  language: es
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: ilpost-ai-math
+  tag: media
+  kind: article
+  headline: What changes if AI solves the big mathematical problems
+  name: Editorial
+  source: Il Post
+  date: '2026-11-26'
+  date_precision: day
+  date_verified: true
+  description: In Italian, an explainer on what the Riemann claim means for mathematics, covering the Clay prize rules and Masullo’s competing draft.
+  description_status: final
+  url: https://www.ilpost.it/2026/11/26/problemi-matematica-intelligenza-artificiale/
+  original_headline: Cosa cambia se i grandi problemi matematici li risolve l’AI
+  language: it
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: aljazeera-net-abdel-hafez
+  tag: media
+  kind: article
+  headline: The last day of mathematics… did Claude manage to solve the hardest hypothesis in history?
+  name: Shadi Abdel Hafez
+  source: Al Jazeera Net
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: In Arabic, a long explainer on the claim, the Lean-only release and the verification, drawing on Nature, Quanta and AP reporting.
+  description_status: final
+  url: https://www.aljazeera.net/science/2026/11/23/%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1-%D9%87%D9%84-%D8%AA%D9%85%D9%83%D9%86-%D9%83%D9%84%D9%88%D8%AF-%D9%85%D9%86
+  original_headline: يوم الرياضيات الأخير.. هل تمكن "كلود" من حل أصعب فرضية في التاريخ؟
+  language: ar
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: nrc-brandhof
+  tag: media
+  kind: article
+  headline: 'Within a day everyone was sure: the Holy Grail of mathematics is really solved'
+  name: Alex van den Brandhof
+  source: NRC
+  date: '2026-11-22'
+  date_precision: day
+  date_verified: true
+  description: In Dutch, reports confidence going from almost certain to certain in a day, with Maynard putting it above 99 percent. Paywalled.
+  description_status: final
+  url: https://www.nrc.nl/nieuws/2026/11/22/binnen-een-etmaal-was-iedereen-er-zeker-van-de-heilige-graal-van-de-wiskunde-is-echt-opgelost-a4941985
+  original_headline: 'Binnen een etmaal was iedereen er zeker van: de Heilige Graal van de wiskunde is écht opgelost'
+  language: nl
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: figaro-vey
+  tag: media
+  kind: article
+  headline: '‘I got a text with two links’: how a CNRS researcher revealed to the world Anthropic’s resolution of the Riemann hypothesis'
+  name: Tristan Vey
+  source: Le Figaro
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: In French, how CNRS researcher Scott Armstrong came to relay Alpöge’s announcement to the world. Paywalled.
+  description_status: final
+  url: https://www.lefigaro.fr/sciences/j-ai-recu-un-sms-avec-deux-liens-comment-un-chercheur-du-cnrs-a-revele-au-monde-la-resolution-de-l-hypothese-de-riemann-par-anthropic-20261123
+  original_headline: '«J’ai reçu un SMS avec deux liens» : comment un chercheur du CNRS a révélé au monde la résolution de l’hypothèse de Riemann par Anthropic'
+  language: fr
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: bbc-news-hays
+  tag: media
+  kind: article
+  headline: In a year of AI solving maths problems, an Anthropic worker says he may have cracked the biggest
+  name: Kali Hays
+  source: BBC News
+  date: '2026-11-20'
+  date_precision: day
+  date_verified: true
+  description: Reports Alpöge’s claim of a proof with Claude, and Tao’s view that digesting it will take time.
+  description_status: final
+  url: https://www.bbc.com/news/articles/c6pqr2g7w059o
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: bbc-inside-science-mathematical-revolution
+  tag: media
+  kind: podcast
+  headline: The Mathematical Revolution
+  name: Tom Whipple
+  source: BBC Radio 4
+  date: '2026-11-26'
+  date_precision: day
+  date_verified: true
+  description: Inside Science episode on whether Alpöge and Claude have proved the Riemann hypothesis, with mathematician Kit Yates. Described from the
+    programme page.
+  description_status: final
+  url: https://www.bbc.co.uk/programmes/w3ct978n
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: conversation-saunders
+  tag: media
+  kind: article
+  headline: AI has solved a host of big maths problems – here’s why this threatens the whole field of mathematics
+  name: Neil Saunders
+  source: The Conversation
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: A mathematician’s essay on why a run of AI results, the latest being the Claude-assisted Riemann proof, threatens the field.
+  description_status: final
+  url: https://theconversation.com/ai-has-solved-a-host-of-big-maths-problems-heres-why-this-threatens-the-whole-field-of-mathematics-293982
+  role: City St George’s, University of London
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: conversation-manderscheid
+  tag: media
+  kind: article
+  headline: 'From solving to ‘digesting’: How mathematicians can adapt to the dramatic changes AI has brought to their field'
+  name: David Manderscheid
+  source: The Conversation
+  date: '2026-11-24'
+  date_precision: day
+  date_verified: true
+  description: A mathematician’s essay on how the field can adapt after the claimed Riemann proof, from solving problems to digesting AI results.
+  description_status: final
+  url: https://theconversation.com/from-solving-to-digesting-how-mathematicians-can-adapt-to-the-dramatic-changes-ai-has-brought-to-their-field-295539
+  role: University of Tennessee
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
