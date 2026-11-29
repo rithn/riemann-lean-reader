@@ -3052,7 +3052,7 @@ for g in GD:
     nrow = len(rows)
     if nrow:   # a guide that cites no node has no map view
         acts.append(f'<a class="btn primary" href="{H(gmapq(g))}">On the map</a>')
-    tbl = ('<div class="tablewrap"><table class="gnodes"><thead><tr><th class="gcn">Node</th><th class="gcd">Steps from main theorem</th><th class="gcp">Pages</th><th class="gcb">Matched by</th></tr></thead><tbody>'
+    tbl = ('<div class="tablewrap"><table class="gnodes"><thead><tr><th class="gcn">Node</th><th class="gcd">Steps from main theorem</th><th class="gcp">Location</th><th class="gcb">Matched by</th></tr></thead><tbody>'
            + ''.join(f'<tr><td><a href="{CPATH[k]}">{H(ctitle(k))}</a></td><td>{dist_txt(k)}</td><td>{grefs_html(g, page_groups(ps), g["notes"].get(k, [])) or "–"}</td><td>{H(gbasis(g, k))}</td></tr>' for k, ps in rows)
            + '</tbody></table></div>') if rows else '<p class="meta">0 nodes on the map.</p>'
     # a node whose rows all rest on the agent short-name pass (guide-refs basis 'agent'): counted from the basis column, not typed
@@ -3119,7 +3119,7 @@ for g in GD:
           + (gai_md(g) + '\n\n' if g['ai'] else '')
           + mapped_md + (f'Our copy: {SITE}{copy[0]}\n\n' if copy else '') + (f'On the map: {SITE}{gmapq(g)}\n\n' if nrow else f'{G_ZERO}\n\n')
           + companion_md
-          + ((f'## Nodes in this guide ({nrow})\n\n| Node | Steps from main theorem | Pages | Matched by |\n|---|---|---|---|\n'
+          + ((f'## Nodes in this guide ({nrow})\n\n| Node | Steps from main theorem | Location | Matched by |\n|---|---|---|---|\n'
               + ''.join(f'| [{ctitle(k)}]({SITE}{CPATH[k]}) | {dist_txt(k)} | '
                         + (grefs_md(g, page_groups(ps), g['notes'].get(k, [])) or '–') + f' | {gbasis(g, k)} |\n' for k, ps in rows)
               + f'\n## How we mapped it\n\n{how}\n\n') if nrow else (f'{zero_extra}\n\n' if zero_extra else ''))

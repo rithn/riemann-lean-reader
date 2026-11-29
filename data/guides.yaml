@@ -751,7 +751,7 @@ guides:
       note: 'The PDF prints ''Date: November 22, 2026''. His home page lists the note as ''A preliminary note on GRH, November 2026''. File Last-Modified 22 Nov 2026 20:33 GMT.'
     format: pdf
     licence_note: No licence text in the IHES PDF or on the home page; Hexagon v2 lists CC BY 4.0.
-    edition_citation: "IHES copy · 22 Nov 2026 · licence unstated. [Hexagon v2](https://hexagonmath.org/2611.00809v2) · revision 22 Nov 2026 · 76 pages · CC BY 4.0."
+    edition_citation: "Originally posted at [ihes.fr](https://www.ihes.fr/~rzhang/files/GRH%20note.pdf) on 22 Nov 2026. Versions read: IHES copy (22 Nov 2026), [Hexagon v2](https://hexagonmath.org/2611.00809v2) (22 Nov 2026, 76 pages). Licence: none stated on the IHES copy; CC BY 4.0 on Hexagon v2."
     companion_reading:
       - title: On the Alpöge/Claude proof of the Riemann Hypothesis -- with Robin Zhang (IHES)
         url: https://www.youtube.com/watch?v=tS8Ro66Zu1I
@@ -1514,7 +1514,7 @@ guides:
     parts_covered: The whole argument of the original archive in mathematical prose, from the five final statements down to the three inputs (window bound, Green, the HypsAlt witness). 500 pages of main text, a 995-page appendix of longer proofs and an index from each numbered statement to the Lean declarations that prove it, with modules and source lines. 65 proofs are given in outline.
     clusters_basis: Exact Lean declaration names (3,248 rows) and module names (11 rows) found on pages of the pinned PDF, validated against the archive's declaration list. 1,885 rows come from the appendix, 1,374 from the pages of the index of Lean declarations. Page numbers are physical PDF pages.
     mapping_note: Rows come from the appendix and the index (physical pages 503 to 1606). Main-text pages cite declarations only through the index at the end, so a row's page is the page where the declaration is named, not the numbered statement that it proves.
-    edition_citation: "Listed on 21 Nov 2026. Follows [Alpöge’s original archive](/alpoge/). [Read the pinned Zenodo PDF (v45)](https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf) · CC BY 4.0."
+    edition_citation: "Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap) on 21 Nov 2026. Version read: [45 at zenodo.org](https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf) (28 Nov 2026). Licence: CC BY 4.0."
     retrieved: '2026-11-29'
 
 # Related site pages for guide entries, keyed by guide slug.
@@ -1744,7 +1744,7 @@ hub_guides:
 
       Theorem 20.16 on pages 280–281 brings together the short forms, near-spanning and long integral forms estimates for compatible data. Pages 281–284 apply them to the nonvanishing argument. Appendix A connects this read-through to the [pinned compact Lean source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact). Use the 19-page note for a shorter account of the reduction under those three hypotheses.
 
-      ## Attribution and scope
+      ## Edition and scope
 
       Chojecki identified the unsigned publisher PDF as his work in a reply shared with the Explorer on 26 November. The PDF has no printed version or work-specific AI disclosure. See [verification of the shorter editions](/status/#shorter-editions) for the machine checks, or read Chojecki’s [guide to Alpöge’s original archive](/guides/chojecki/) for the corresponding Explorer map citations.
     links:
@@ -1857,13 +1857,13 @@ hub_guides:
 
       Open the 43-page PDF for the argument in ordinary mathematical prose; it names no Lean files. The separate Lean correspondence document maps each part to files of Sernau’s readable edition. The Explorer’s [route from Main](/sernau/route/) leads into the same Lean files.
 
-      ## Authorship and review
-
-      Ye Yu generated the text with Gemini. The first version named Alpöge and Claude; corrected on 28 Nov. The README says the maintainer has no mathematical training beyond the undergraduate level, has not reviewed the text, and that only the Lean verification is established. No expert review has been reported. For the separately reported machine checks, see [verification of the shorter editions](/status/#shorter-editions).
-
       ## Edition and scope
 
       The correspondence document cites 317 files of Sernau’s readable `grh/` project (803 files). It states no commit, and every path it cites exists in revision `72fead10`. It does not follow the original archive or the compact edition.
+
+      ## Authorship and review
+
+      Ye Yu generated the text with Gemini. The first version named Alpöge and Claude; corrected on 28 Nov. The README says the maintainer has no mathematical training beyond the undergraduate level, has not reviewed the text, and that only the Lean verification is established. No expert review has been reported. For the separately reported machine checks, see [verification of the shorter editions](/status/#shorter-editions).
     links:
       - {title: README (pinned), url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md"}
       - {title: Lean correspondence (Markdown), url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/GRH_Lean4_Correspondence.md"}
