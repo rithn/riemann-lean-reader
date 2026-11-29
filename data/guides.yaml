@@ -41,7 +41,9 @@
 #                    "Version read: 1.5" shows only where the author numbers that version (1.5, 1.0.1, a release tag), not for
 #                    a commit, head, page or post. Also read: file_url (the PDF that page links point at), local (path of our
 #                    pinned file), md5 (checked against it), keep_hosted.
-#                    commit, sha256, pages and note record the pin and are not shown
+#                    commit, sha256, pages and note record the pin and are not shown. pdfs: [{name, url, commit, md5, sha256, pages,
+#                    release_tags, note}] pins each PDF of a guide that has several (Dixit): a raw.githubusercontent.com URL at the
+#                    commit, not shown
 #   mapped_version   the `version` the guide-refs rows were mapped from (its url must equal the entry's url)
 #   status           checked | explains. (The build still accepts the old verified and explains-only.)
 #   status_quote     the author's words that support the status; status_quote_url, status_quote_also and status_note
@@ -1092,7 +1094,7 @@ guides:
     licence: MIT (write-up, scripts, analyses, site); CC BY 4.0 (the two journal papers, Part I and Part II)
     licence_note: 'Site: ''This write-up and the repository are released under the MIT License. The Lean proof itself is Levent Alpöge''s and is not covered by that licence.'' README License section: ''MIT for scripts, analyses, and site files; CC BY 4.0 for the journal papers''. No LICENSE file (GitHub API: none). The Zenodo record for Part I returned HTTP 403 to us, so its licence is unconfirmed.'
     host_copy: false
-    edition_citation: "Originally posted at [ishaan2006.github.io](https://ishaan2006.github.io/rh-lean-reproduction/). Version of 23 Nov 2026 ([head 5725b932](https://github.com/ishaan2006/rh-lean-reproduction/tree/5725b932)). PDFs read: [readable account](https://ishaan2006.github.io/rh-lean-reproduction/rh_lean_proof_readable.pdf), [Part I](https://ishaan2006.github.io/rh-lean-reproduction/analytic_reduction_grh.pdf), [Part II](https://ishaan2006.github.io/rh-lean-reproduction/arithmetic_construction_grh.pdf). Licence: MIT (write-up, scripts, analyses, site); CC BY 4.0 (the two journal papers, Part I and Part II)"
+    edition_citation: "Originally posted at [ishaan2006.github.io](https://ishaan2006.github.io/rh-lean-reproduction/). Version of 23 Nov 2026 ([head 5725b932](https://github.com/ishaan2006/rh-lean-reproduction/tree/5725b9321c17edae0fca610b4375af2bcfdfc05b)). PDFs read: [readable account](https://ishaan2006.github.io/rh-lean-reproduction/rh_lean_proof_readable.pdf), [Part I](https://ishaan2006.github.io/rh-lean-reproduction/analytic_reduction_grh.pdf), [Part II](https://ishaan2006.github.io/rh-lean-reproduction/arithmetic_construction_grh.pdf). Licence: MIT (write-up, scripts, analyses, site); CC BY 4.0 (the two journal papers, Part I and Part II)"
     versions:
     - version: v1.0
       date: '2026-11-21'
@@ -1108,9 +1110,34 @@ guides:
       note: 'Published 2026-11-23 20:17 UTC: Part II paper and literature-fidelity audit.'
     - version: head
       date: '2026-11-23'
-      url: https://github.com/ishaan2006/rh-lean-reproduction/tree/5725b932
-      commit: 5725b932
-      note: 'Committed 2026-11-23 22:08 UTC. Page byline: Updated 23 November 2026.'
+      url: https://github.com/ishaan2006/rh-lean-reproduction/tree/5725b9321c17edae0fca610b4375af2bcfdfc05b
+      commit: 5725b9321c17edae0fca610b4375af2bcfdfc05b
+      note: 'Committed 2026-11-23 22:08 UTC. Page byline: Updated 23 November 2026. Full hash resolved on 29 Nov 2026 (gh api repos/ishaan2006/rh-lean-reproduction/commits/5725b932; git ls-remote shows it still as refs/heads/main). The three PDFs below are served from docs/ on main (GitHub Pages source) and are byte-identical at this commit to our saved copies (research/guides/sources/dixit/pdfs/).'
+      pdfs:
+      - name: readable account
+        url: https://raw.githubusercontent.com/ishaan2006/rh-lean-reproduction/f3c2baf4b6ae3a27d6652db31c225c2f5554b265/docs/rh_lean_proof_readable.pdf
+        commit: f3c2baf4b6ae3a27d6652db31c225c2f5554b265
+        md5: a40373299efad9f1c84c96237da8ef16
+        sha256: 0ae05997098d57ada9c9f651897b54a4f6f07826785e2a4104ab63e78cd7a84a
+        pages: 30
+        release_tags: v1.1, v1.2
+        note: 'Commit of 2026-11-23 17:58 UTC, the commit that last changed the file. The same bytes are in tags v1.1 and v1.2; v1.0 holds an earlier version (md5 e149b96faf959cab21549241145cfb00).'
+      - name: Part I (analytic reduction)
+        url: https://raw.githubusercontent.com/ishaan2006/rh-lean-reproduction/250f933bfa3ea8f65e993c69964190409c654e9c/docs/analytic_reduction_grh.pdf
+        commit: 250f933bfa3ea8f65e993c69964190409c654e9c
+        md5: 9cf3f0ed127d7c3f010bc2aab205102b
+        sha256: 3e9ee4c5aed0bd186c8b722fa2fb7582c56de611d9d620ce4177296eff0582e1
+        pages: 34
+        release_tags: v1.2
+        note: 'Commit of 2026-11-23 18:52 UTC, the only commit that touches the file. The same bytes are in tag v1.2; the file does not exist at v1.1.'
+      - name: Part II (arithmetic construction)
+        url: https://raw.githubusercontent.com/ishaan2006/rh-lean-reproduction/42ff6d93faa9a781cf90ac3f850062ce7b02065e/docs/arithmetic_construction_grh.pdf
+        commit: 42ff6d93faa9a781cf90ac3f850062ce7b02065e
+        md5: 18f6cf5f91411059e4c3a24b7fc41e1a
+        sha256: 640e4bfb603b3cfb8e5dd7c72f3116a8038a6d2205af86179762e66200c7c216
+        pages: 24
+        release_tags: none
+        note: 'Commit of 2026-11-23 21:37 UTC, after v1.2. Tag v1.2 holds an older Part II (md5 cae998ccff5a25627bb0d70fd64661d5). No release tag contains this version.'
     status: checked
     status_quote: 'Our independent build is clean: 175,187 modules, Mathlib''s own statement, only the three standard axioms'
     status_quote_url: https://ishaan2006.github.io/rh-lean-reproduction/
