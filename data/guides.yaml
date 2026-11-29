@@ -30,7 +30,8 @@
 #   date, snapshot_date   shown date (older entries) and the date of the pinned snapshot; both only order and display
 #   format           pdf | web | repo
 #   licence          as stated, or "none stated"; licence_note quotes the source (not shown)
-#   host_copy        true: the licence allows a pinned copy, served when a version has `local` (a file) and a matching md5
+#   host_copy        true: the licence allows a pinned copy, served when a version has `local` (a file) and a matching md5.
+#                    false: link to the original only (also where there is no single usable local copy)
 #   versions         list of {version, date, url, ...}: versions read, shown as "Version(s) read". Also read: file_url (the PDF
 #                    that page links point at), local (path of our pinned file), md5 (checked against it), keep_hosted.
 #                    commit, sha256, pages and note record the pin and are not shown
@@ -692,7 +693,7 @@ guides:
     format: web
     licence: text CC BY 4.0; data CC0 1.0; toolchain MIT
     licence_note: 'Site footer: ''The text is under CC BY 4.0, the data under CC0 1.0 and the toolchain under MIT. The Lean code stays with its author.'''
-    host_copy: true
+    host_copy: false
     versions:
     - version: site
       date: '2026-11-21'
@@ -977,7 +978,8 @@ guides:
     format: web
     licence: MIT (write-up, scripts, analyses, site); CC BY 4.0 (the two journal papers, Part I and Part II)
     licence_note: 'Site: ''This write-up and the repository are released under the MIT License. The Lean proof itself is Levent Alpöge''s and is not covered by that licence.'' README License section: ''MIT for scripts, analyses, and site files; CC BY 4.0 for the journal papers''. No LICENSE file (GitHub API: none). The Zenodo record for Part I returned HTTP 403 to us, so its licence is unconfirmed.'
-    host_copy: true
+    host_copy: false
+    edition_citation: "Originally posted at [ishaan2006.github.io](https://ishaan2006.github.io/rh-lean-reproduction/) on 21 Nov 2026. Versions read: [1.0](https://github.com/ishaan2006/rh-lean-reproduction/releases/tag/v1.0) (21 Nov 2026), [1.1](https://github.com/ishaan2006/rh-lean-reproduction/releases/tag/v1.1) (23 Nov 2026), [1.2](https://github.com/ishaan2006/rh-lean-reproduction/releases/tag/v1.2) (23 Nov 2026), [head 5725b932](https://github.com/ishaan2006/rh-lean-reproduction/tree/5725b932) (23 Nov 2026). PDFs read: [readable account](https://ishaan2006.github.io/rh-lean-reproduction/rh_lean_proof_readable.pdf), [Part I](https://ishaan2006.github.io/rh-lean-reproduction/analytic_reduction_grh.pdf), [Part II](https://ishaan2006.github.io/rh-lean-reproduction/arithmetic_construction_grh.pdf). Licence: MIT (write-up, scripts, analyses, site); CC BY 4.0 (the two journal papers, Part I and Part II)"
     versions:
     - version: v1.0
       date: '2026-11-21'
@@ -1088,7 +1090,8 @@ guides:
     format: repo
     licence: Apache-2.0
     licence_note: 'README: ''The analysis, scripts and graphs here are Apache-2.0. The submission they describe belongs to its author and was published without a license.'''
-    host_copy: true
+    host_copy: false
+    edition_citation: "Originally posted at [github.com](https://github.com/jae-63/rh-alpoge-blueprint) on 20 Nov 2026. Version read: [commit 0434143d](https://github.com/jae-63/rh-alpoge-blueprint/tree/0434143d80c94d491e2228e234507d38dfcb57d7) (20 Nov 2026). Licence: Apache-2.0"
     versions:
     - version: commit 0434143d
       date: '2026-11-20'
@@ -1273,11 +1276,12 @@ guides:
     format: repo
     licence: MIT
     licence_note: 'LICENSE: ''MIT License. Copyright (c) 2026 Riemann Hypothesis Rosetta contributors''. README: the cited proof, datasets and peer publications carry their own terms. The repository is large (many result files): linking is enough.'
-    host_copy: true
+    host_copy: false
+    edition_citation: "Originally posted at [github.com](https://github.com/dial481/riemann-hypothesis-rosetta) on 22 Nov 2026. Version read: [head 5f0eda07](https://github.com/dial481/riemann-hypothesis-rosetta/tree/5f0eda079ffeb168a7d6455b017927b52f3e8e39) (23 Nov 2026). Licence: MIT"
     versions:
     - version: head
       date: '2026-11-23'
-      url: https://github.com/dial481/riemann-hypothesis-rosetta/tree/5f0eda07
+      url: https://github.com/dial481/riemann-hypothesis-rosetta/tree/5f0eda079ffeb168a7d6455b017927b52f3e8e39
       commit: 5f0eda079ffeb168a7d6455b017927b52f3e8e39
       note: '''Merge the reviewed statement dependency audit'', 2026-11-23 23:02 UTC; last push 23:11 UTC. Baseline analysis is of upstream commit 40e56bab; counts also at the pruned e5ae821a.'
     status: explains
