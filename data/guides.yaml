@@ -166,6 +166,10 @@ guides:
     status_quote: "The published Lean source compiles without errors"
     status_note: The 25 November 2026 MIT update reports that all original-archive checks finished, including the default and paranoid kernels and the v4.36.0 Comparator run from exports against the canonical challenge.
     hub_detail: The MIT log reports that Comparator v4.36.0 passed on the original archive on 25 November, using exported proof data and the canonical challenge export. Sutherland ran the checks with Claude Code.
+    ai_statement:
+      quote: checks run with Claude Code
+      url: https://math.mit.edu/~drew/grh/ (the page byline)
+    ai_note: The saved page of 24 Nov 2026 has the byline 'Andrew Sutherland (MIT), checks run with Claude Code.' It says Claude Code ran the checks. It does not say who wrote the page text.
     posted_at:
       url: https://math.mit.edu/~drew/grh/
       date:
@@ -219,6 +223,8 @@ guides:
     parts_covered: "Verification: the four criteria (the statement is correct; the library compiles; the code proves the correct statement; the Lean proof is valid)."
     status: checked
     status_quote: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct"
+    ai_statement: null
+    ai_note: Searched the saved post (research/guides/sources/lean-community-statement, 24 Nov 2026) for AI, Claude, GPT, Gemini, Codex, OpenAI, LLM, language model and machine-generated. No wording about AI use by the authors.
     posted_at:
       url: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
       date: '2026-11-21'
@@ -264,6 +270,10 @@ guides:
     status: explains
     status_quote: "The theorems and their proofs are Alpöge's, and the guide is a reading of his archive."
     status_note: "The guide relays Sutherland's check ('A. Sutherland has compiled the archive and reports that Lean's kernel and two independent kernels accept it'); it ran none itself."
+    ai_statement:
+      quote: This guide was researched and written with Anthropic’s Claude Opus 5.5 in Claude Code and OpenAI’s GPT-6.2 Astra in Codex. The author takes full responsibility for its contents.
+      url: https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf (section 5.3 "Use of AI", PDF page 51 of v2)
+    ai_note: Found in the saved v2 PDF (research/guides/sources/jaswal-zenodo-guide/v2.pdf, md5 3024933685553636c1f9b8e93af708a5). The Zenodo record page has no AI wording.
     posted_at:
       url: https://zenodo.org/records/24410057
       date: '2026-11-21'
@@ -411,6 +421,10 @@ guides:
     status: explains
     status_quote: "It is not a proof, not a referee report and not an endorsement, and it is not an official companion to the announcement."
     status_note: "It does one small check of its own: the README says 'The logical skeleton of the argument compiles in Lean 4.35.0 with no axioms (10 axiom-free declarations)'. It runs no check of the archive; it reports checks by others."
+    ai_statement:
+      quote: The texts, figures and scripts were produced with an AI assistant (Claude) working under the direction of the repository owner; the reading project that supplies the records is likewise AI-assisted.
+      url: https://github.com/nasqret/riemann-rev/blob/6ccea03b21e96b70356c07afb85a88d581b61e86/README.md ("How it was made")
+    ai_note: Found in the README of the pinned commit 6ccea03b (local clone research/guides/sources/naskrecki-riemann-rev/repo, checked with git show).
     posted_at:
       url: https://nasqret.github.io/riemann-rev/
       date: '2026-11-21'
@@ -468,6 +482,8 @@ guides:
     status: explains
     status_quote: "This is a reader's account of Alpöge's proof, not his own exposition of it."
     status_note: "Also: 'A node here says nothing about whether the formal proof of it is correct.' and 'No build of the formal proof was used, because the project is too large to build on the machine where this was written.'"
+    ai_statement: null
+    ai_note: Searched the saved repository (README.md, blueprint/ Markdown, tools/, the blueprint site's index.html and app.js; research/guides/sources/merten-riemann-blueprint, 24 Nov 2026) for AI, Claude, Anthropic, GPT, Gemini, Codex, OpenAI, LLM and language model. Nothing about AI use by the author. The commit messages were not saved, so they were not searched.
     posted_at:
       url: https://github.com/chrisflav/riemann-blueprint
       date: '2026-11-21'
@@ -551,6 +567,10 @@ guides:
     status: checked
     status_quote: "All 175,187 modules compile with no errors"
     status_note: "Also: 'The checks are run by Claude Code (an AI agent) on the account owner's university compute allocation; every result here comes from our own runs.'"
+    ai_statement:
+      quote: The checks are run by Claude Code (an AI agent) on the account owner's university compute allocation; every result here comes from our own runs.
+      url: https://mrubinst.github.io/grh-lean-verification/ (log, entry of 2026-11-20 20:20 UTC)
+    ai_note: Found on the saved page of 24 Nov 2026 (research/guides/sources/rubinstein-grh-lean-verification). It says Claude Code ran the checks. It does not say who wrote the page text.
     posted_at:
       url: https://mrubinst.github.io/grh-lean-verification/
       date: '2026-11-20'
@@ -592,6 +612,8 @@ guides:
     status: explains
     status_quote: "If you also want a sketch of the Alpöge / Claude attempt, check out these:"
     status_note: "He neither verified the proof nor explains it in depth. He calls his own account 'very tentative' and says he is 'not an expert on number theory'. The Mathstodon post quoted in the candidates file ('I don't think anybody knows yet if it's right') was not re-opened on this pass."
+    ai_statement: null
+    ai_note: Searched the post body and comments on the saved page (research/guides/sources/baez-azimuth-masullo, 24 Nov 2026). The post names AI only about other people's work (Alpöge with Claude, an AI-assisted review by Eric Naslund). No statement of AI use by Baez.
     posted_at:
       url: https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/
       date: '2026-11-22'
@@ -636,6 +658,8 @@ guides:
     status: explains
     status_quote: "The proof has now been verified independently by the Lean community, using con-leche"
     status_note: "He reports verification by others and ran no check. The post explains no mathematics; it is here for the trust discussion. Only the first 100,000 of about 178,000 characters of the page were read."
+    ai_statement: null
+    ai_note: Searched the post and the comments on both saved copies (research/guides/sources/aaronson-shtetl-optimized, 24 Nov 2026). The post discusses AI proofs and says nothing about AI use in writing it. The AI wording in the comments is by other people.
     posted_at:
       url: https://scottaaronson.blog/?p=10344
       date: '2026-11-20'
@@ -686,6 +710,10 @@ guides:
     status: explains
     status_quote: "This site has not checked the claim yet."
     status_note: "Trust report on 23 Nov: compile, axioms and second-kernel checks 'not run'; whether the written steps match the Lean code: 'No person has checked them yet.' The candidates file notes this text predates the 21 Nov certification: re-read before describing it."
+    ai_statement:
+      quote: The text is written by people, or drafted by a model and reviewed by a person.
+      url: https://riemann.tamnd.com/about/ ("How the site is made")
+    ai_note: Found on the saved About page of the 24 Nov crawl (research/guides/sources/tamnd-riemann-handbook, 300 pages searched; this is the only AI wording on the site).
     posted_at:
       url: https://riemann.tamnd.com
       date: '2026-11-20'
@@ -1671,6 +1699,10 @@ hub_guides:
     url: https://shosonoda.github.io/lean-rh-alpoge/grh-proof.html
     date: '2026-11-26'
     status: explains
+    ai_statement:
+      quote: This site is mainly generated by Anthropic Claude
+      url: https://shosonoda.github.io/lean-rh-alpoge/grh-proof.html (the line under the author's name; the methods page has it too)
+    ai_note: Read on saved copies of the guide page and the methods page fetched on 26 Nov 2026. The copies are in /private/tmp/riemann-approved-2-4-sources/ (sonoda-guide.html, sonoda-methods.html, md5 of the methods page 34d27f0a1f0229b99d8cb1c657f9b886), not yet in research/guides/sources/. The English line is repeated in the page footer.
     detail: An English and Japanese guide to the readable edition, with a source-linked theorem graph and methods notes. Sonoda states that Claude generated most of the site.
     reading: |
       ## Where to start
@@ -1728,6 +1760,7 @@ hub_guides:
     title: Covolumes and Dirichlet Zeros
     url: https://www.ulam.ai/research/grh_complete.pdf
     status: explains
+    ai_note: 'Needs the author''s post. The saved 289-page PDF (research/guides/sources/chojecki/grh_complete-2026-11-26.pdf) has no AI-use statement; it only says the proof is attributed to Alpöge with Claude. The notes of 26 Nov (research/launch/x-reply-log-2026-11-26.md) say his X announcement gives GPT-6 Pro, one prompt, 227 minutes, but the post text is not saved locally, so there is no verbatim quote to show (tracker G27a).'
     versions:
       - pages: 289
         date: '2026-11-26'
@@ -1773,6 +1806,10 @@ hub_guides:
         note: Edition 33, commit 94466c30 (28 Nov 2026, 16:14 UTC).
     licence: 0BSD for the text
     status: explains
+    ai_statement:
+      quote: 'Readers: Claude agents (dossiers and structured proofs, checked by rb.py check). Writer: Claude (notes). Second reader: an independent AI reader.'
+      url: https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/handout.pdf (handout page 1, title page)
+    ai_note: Read on the saved edition 33 handout (research/guides/sources/naskrecki-compact-writeup/handout-e33.pdf, sha256 8c55ac33e819f15c1dac6c9fa177520aa0ae5c7fd1cc2685c3db5ea3b2a37354). The staging notes (research/guides/staging/naskrecki-sernau/pin.md) also record the repository README, 'Notes (AI writers, Claude Fable 5.2)', which was not re-read here.
     detail: Edition 33 is a 1,369-page working draft with a 1,152-page light reading edition that has no Lean links. Its 47 notes cover 24 units of the compact edition at 72fead10 and come with source concordances. The project credits Claude agents for the writing and reports program checks. Human refereeing is pending.
     reading: |
       ## Where to start
@@ -1797,6 +1834,13 @@ hub_guides:
     url: https://hexagonmath.org/2611.01087v1
     date: '2026-11-26'
     status: explains
+    ai_statement:
+      quote: This expository paper was produced with extensive assistance from AI tools, primarily Anthropic’s Claude (Fable 5.2 and Opus 5.5) through Claude Code, with additional critical review and editorial feedback from OpenAI’s ChatGPT.
+      url: https://hexagonmath.org/2611.01087v1 (Provenance statement)
+      also:
+      - quote: This AI-assisted exposition aims at mathematical understanding rather than completeness or independent verification.
+        url: https://hexagonmath.org/2611.01087v1 (Abstract)
+    ai_note: Read on saved copies of the Hexagon record page and the 34-page v1 PDF fetched on 26 Nov 2026 (/private/tmp/riemann-approved-2-4-sources/eto.html, eto.pdf; md5 208cfd1c724833503ee0bf8143c44685 and 0c9b69937f4bfc0f525a9a41f8044a4e), not yet in research/guides/sources/. The record page also carries a Hexagon tag, 'Primarily AI-generated text'. The PDF section 9 says the drafting was 'carried out with AI agents'. Classified as assisted because the author says AI tools assisted and that he directed, reviewed and edited the text.
     versions: [{version: '1'}]
     detail: An illustrated, AI-assisted exposition using elementary examples to explain divisibility, amplification and cost control. Its appendix describes a conditional Lean reduction.
     reading: |
