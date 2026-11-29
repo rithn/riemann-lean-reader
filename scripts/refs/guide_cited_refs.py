@@ -4,6 +4,10 @@
 usage (from repo/): uv run -q --with pyyaml python -I scripts/refs/guide_cited_refs.py [--n3 DIR] [--quiet]
 build_site.py runs it at the start of every build when research/references/n3/ is there, so a new batch of Codex
 judgments needs only a rebuild. Without research/ the build reads the two files below as committed.
+NOTE (feature/guides-mech-sonnet): the committed data/guide-cited-refs.tsv comes from research/references/n3-r7/ (= n3 plus
+research/plans/guides-mechanical/r7-refs/n3-merged/). Merging this branch requires installing r7-refs/n3-merged/*.tsv into
+research/references/n3/ (candidates, candidates-priority, refs, refkeys); a build that regenerates from the old n3/ would
+silently drop the extra guides. RH_N3=./data (the 1129 build setting) skips regeneration and reads the committed files.
 
 Reads (research/references/n3/, read only; see SPEC.md there):
   candidates.tsv, candidates-priority.tsv   one row per (guide page, cluster, citation); tier 1 = a blueprint \\cite or

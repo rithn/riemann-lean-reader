@@ -1,5 +1,5 @@
 meta:
-  written: '2026-11-24'
+  written: '2026-11-29'
   task: tracker N3 (references via the guides)
   method: 'Phase 1: bibliographies and in-text citations of the guides (refs.tsv, candidates.tsv). Phase 2: judgments.jsonl. merge.py keeps only supports verdicts. exact needs the text read (source_read
     text); section needs the text or a contents list read; source_read false caps at topic.'
@@ -9,19 +9,124 @@ meta:
     section: right chapter or section, not a specific theorem (chapter title verified from a contents list), or a theorem number read in the text where the Lean statement is only related or partial
     topic: 'general reference: paper or book cited without a verified locator'
   counts:
-    judgments_read: 30
-    supports_kept: 17
-    clusters: 8
-    clusters_in_spine: 2
+    judgments_read: 132
+    supports_kept: 33
+    clusters: 13
+    clusters_in_spine: 7
     clusters_outside_spine: 6
-    new_references: 8
+    new_references: 24
     new_by_precision:
-      topic: 4
-      section: 4
+      topic: 15
+      section: 9
   limits:
   - 'Entries marked n3: true come from guide citations; spine entries are copied verbatim and come first in each cluster.'
   - A guide page that maps to a cluster by Lean name is not itself evidence that the citation is about that cluster; only judgments with verdict supports are used.
 clusters:
+- id: k0162
+  title: Hecke characters, conductors and root numbers
+  depth: 2
+  current_book_reference: Neukirch, Algebraic Number Theory, ch. VII §6-§8
+  current_book_verdict: ok
+  current_book_verdict_note: Neukirch ch. VII section 6-8 is right (see k0722).
+  references:
+  - citation: J. Neukirch, Algebraic Number Theory, Grundlehren 322, Springer, 1999
+    locator: Ch. VII sections 6-8 (Hecke Characters, Theta Series, Hecke L-series)
+    url: https://doi.org/10.1007/978-3-662-03983-0
+    doi: 10.1007/978-3-662-03983-0
+    precision: section
+    evidence:
+    - 'Checked 23 Nov 2026: contents excerpt via web search (see k0722)'
+    - Lean 40e56bab src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/HeckeTateFE.lean:5 (GlobalTheory.Top.heckeTateFE)
+  - citation: J. T. Tate, Fourier analysis in number fields, and Hecke's zeta-functions (Chapter XV), in J. W. S. Cassels and A. Fröhlich (eds.), Algebraic Number Theory, Academic Press, 1967, pp. 305-347
+    locator: Chapter XV, whole chapter (Tate's thesis)
+    url: https://en.wikipedia.org/wiki/Tate%27s_thesis
+    precision: section
+    evidence:
+    - blueprint chrisflav/riemann-blueprint@137d976, merten.json label thm-hecke-functional-equation-cm matched to Lean 40e56bab src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/HeckeTateFE.lean:5
+      (GlobalTheory.Top.heckeTateFE)
+    - 'Checked 23 Nov 2026: Cassels-Froehlich Chapter XV = Tate (web-search contents)'
+  - citation: E. Hecke, Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen I, Math. Z. 1 (1918), 357-376
+    locator: whole paper
+    url: https://doi.org/10.1007/BF01465095
+    doi: 10.1007/BF01465095
+    precision: topic
+    evidence:
+    - blueprint chrisflav/riemann-blueprint@137d976, merten.json label thm-hecke-functional-equation-cm source field
+  - citation: 'E. Hecke, Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen: Zweite Mitteilung, Mathematische Zeitschrift 6 (1920), 11–51'
+    locator: ''
+    url: https://doi.org/10.1007/bf01202991
+    doi: 10.1007/bf01202991
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 50, cluster k0162: cited as [40] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=50>'
+    - 'guide text: "For a unitary Hecke character not of the form | · |iτ, the L-function continues to an entire function and does not vanish on Re s ≥1, and its completion satisfies Λ(s, χ) = ε(χ)Λ(1 −s,
+      χ−1). These are classical [39, 40, 83]."'
+    note: 'The guide cites [40] for the completed functional equation and maps the same equation for unitary characters outside the norm-power family to line 86. The original passage was unavailable at
+      https://link.springer.com/article/10.1007/BF01202991. Lean: GroundTheory.Global.HeckeCharacter.completedLFunction_eq_rootNumber_mul_of_not'
+    n3: true
+    cand_ids:
+    - c_4733c21263
+- id: k0682
+  title: Landau's theorem and nonvanishing of zeta from one-sided prime-sum bounds
+  depth: 2
+  current_book_reference: Montgomery and Vaughan, Multiplicative Number Theory I, ch. 1 (Landau's theorem on Dirichlet series) and ch. 15
+  current_book_verdict: ok
+  current_book_verdict_note: MV ch. 1 (Landau's theorem, Theorem 1.7) and ch. 15 (Applications of Landau's theorem) are exactly right.
+  references:
+  - citation: 'H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge Univ. Press, 2007'
+    locator: 'Theorem 1.7 (Landau: a Dirichlet series with non-negative coefficients has a singularity at its abscissa of convergence)'
+    url: https://personal.science.psu.edu/rcv4/personal/Publications/MNTI.html
+    doi: 10.1017/CBO9780511618314
+    precision: section
+    evidence:
+    - Lean 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauDichotomy.lean:24 (Deduction.landau_dichotomy)
+    - Lean 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean:11 (Deduction.zeroFree_of_rpow_window)
+    - 'blueprint chrisflav/riemann-blueprint@137d976, merten.json label thm-landau-windows (source field: "after Landau [landau-1905]") matched to Lean 40e56bab src/Development/AutomorphicArithmetic/PrimitiveCosets/Imports.lean:8
+      (UpperTheory.Comparison₂.formB)'
+    - 'Checked 23 Nov 2026: author-hosted chapter PDF https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf (Theorem 1.7 (Landau) printed; text read)'
+    match: 'related: the Lean files prove the nearest-singularity argument behind the theorem for pole sets, not the Dirichlet-series statement itself'
+    note: Theorem number verified in the text, but the Lean statement is only related to it, so labelled section.
+  - citation: 'H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge Univ. Press, 2007'
+    locator: Lemma 15.1 (Mellin-transform form of Landau's theorem) and the paragraph before Theorem 15.2 (one-sided bound for psi(x)-x forces no zeros to the right)
+    url: https://personal.science.psu.edu/rcv4/personal/Publications/MNTI.html
+    doi: 10.1017/CBO9780511618314
+    precision: section
+    evidence:
+    - 'Checked 23 Nov 2026: author-hosted chapter PDF https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf (Lemma 15.1 printed: for A(x) >= 0
+      the transform F(s)=int A(x)x^-s dx is analytic for sigma>sigma_c but not at sigma_c; text read)'
+    - Lean 40e56bab src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean:11 (Deduction.zeroFree_of_rpow_window)
+    match: 'related: the Lean criterion uses a one-sided bound on windows [Y, Y^(1+delta)], which is stronger than the plain one-sided bound in MV'
+    note: Theorem number verified in the text, but the Lean statement is only related to it, so labelled section.
+  - citation: E. Landau, Ueber einen Satz von Tschebyschef, Math. Ann. 61 (1905), 527-550
+    locator: whole paper (original theorem)
+    url: https://doi.org/10.1007/BF01449495
+    doi: 10.1007/BF01449495
+    precision: topic
+    evidence:
+    - 'Checked 23 Nov 2026: author-hosted chapter PDF https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf (MV notes: "Theorem 1.7 originates in Landau (1905)";
+      text read)'
+    - blueprint chrisflav/riemann-blueprint@137d976, merten.json label thm-landau-windows source field
+  - citation: J. Kaczorowski and J. Pintz, Oscillatory properties of arithmetical functions I, Acta Math. Hungar. 48 (1986), 173-185
+    locator: Theorem 1 and Corollary 1 (as cited by Jaswal)
+    url: https://doi.org/10.1007/BF01949062
+    doi: 10.1007/BF01949062
+    precision: topic
+    evidence:
+    - 'secondary: Jaswal preprint (zenodo.org/records/24410057, read 23 Nov 2026), cites Kaczorowski-Pintz [50, Thm 1, Cor. 1] for the windowed oscillation statement (text line 792 of the extracted PDF).
+      Not checked: paper is paywalled.'
+    note: Locator is Jaswal's claim; I did not open the paper.
+  - citation: H. Davenport, Multiplicative number theory, Springer (2000) [Revised by H. L. Montgomery]
+    locator: ''
+    url: ''
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 34, cluster k0682: cited as [23] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=34>'
+    - 'guide text: "The zero-free region, the explicit formula and the local count are known [23, Ch. 13–20] ... LitThin FSR/GlobalSchurBounds/MainSup.lean:88, proved at AVT/Proofs/GlobalInterpolation/LitThin.lean:8"'
+    note: 'The cited zero-free region, truncated formula and local count are components of LitThin. Springer confirms the cited third edition (https://link.springer.com/book/9780387950976). The recorded
+      DOI points to the second edition and the chapter range remains unverified. Lean: GlobalTheory.ThinScaleLiterature.litThin'
+    n3: true
+    cand_ids:
+    - c_b21d961859
 - id: k0688
   title: Mean-square and Jacobi-symbol estimates for prime sums in progressions
   depth: 2
@@ -92,13 +197,301 @@ clusters:
     url: ''
     precision: topic
     evidence:
-    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-linnik, cluster k0706: cited as [linnik-1944] <https://riemann.fuxi.merten.dev/#/object/thm-linnik>'
+    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-linnik, cluster k0706: cited as [linnik-1944] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-l-functions/thm-linnik.md>'
     - 'guide text: "source = "Linnik [linnik-1944]" ... There are constants $C, L > 0$ such that for all coprime $a, q \ge 1$ the least prime $p \equiv a \pmod q$ satisfies $p \le C q^L$."'
     note: 'Same uniform power bound for the least prime in every reduced progression. The Math-Net record (https://www.mathnet.ru/eng/sm/v57/i2/p139) identifies Part I, but sandbox DNS prevented access
       to the PDF. Lean: GlobalTheory.Published.Linnik'
     n3: true
     cand_ids:
     - c_5a02bca2c6
+- id: k1640
+  title: Family bounds on shares, degrees and admissible constants
+  depth: 2
+  current_book_reference: null
+  current_book_verdict: none
+  current_book_verdict_note: No current book reference. Family-wide estimates under the argument's own parameters; no published source.
+  references:
+  - citation: H. Davenport, Multiplicative number theory, Springer (2000) [Revised by H. L. Montgomery]
+    locator: ''
+    url: ''
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 34, cluster k1640: cited as [23] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=34>'
+    - 'guide text: "LitThin: ... The zero-free region, the explicit formula and the local count are known [23, Ch. 13–20], and the zero-density estimate is of the classical kind [65]."'
+    note: 'The guide names LitThin and cites the third edition for its Dirichlet zero-free region, truncated explicit formula, and local zero count. It cites zero density separately. Publisher edition verified
+      at https://link.springer.com/book/9780387950976. Guide chapter locator unverified. Lean: Formalism.MainNotions.LitThin'
+    n3: true
+    cand_ids:
+    - c_5eef388a23
+- id: k2404
+  title: 'Local Langlands for GL(n): tempered parameters, uniqueness and literature inputs'
+  depth: 3
+  current_book_reference: Bushnell and Henniart, The Local Langlands Conjecture for GL(2), ch. 1 and 7
+  current_book_verdict: weak
+  current_book_verdict_note: Bushnell-Henniart ch. 1 (Smooth Representations) and ch. 7 (Representations of Weil Groups) cover GL(2) only. The cluster's published inputs are named in the blueprint.
+  references:
+  - citation: G. Henniart, Caracterisation de la correspondance de Langlands locale par les facteurs epsilon de paires, Invent. Math. 113 (1993), 339-350
+    locator: whole paper (local converse theorem for GL(n))
+    url: https://doi.org/10.1007/BF01244309
+    doi: 10.1007/BF01244309
+    precision: topic
+    evidence:
+    - 'blueprint chrisflav/riemann-blueprint@137d976, merten.json label thm-henniart-local-converse (source field: "after Henniart [henniart-1993]") matched to Lean 40e56bab src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/LocalConverseGL.lean:12
+      (GlobalTheory.Published.LocalConverseGL)'
+  - citation: H. Jacquet, Generic representations, in Non-commutative harmonic analysis (Marseille-Luminy 1976), Lecture Notes in Math. 587, Springer, 1977
+    locator: whole paper (generic representations; tempered = products of square-integrable)
+    precision: topic
+    evidence:
+    - 'blueprint chrisflav/riemann-blueprint@137d976, merten.json label thm-tempered-products (source field: "Jacquet [jacquet-1977]; Bernstein-Zelevinsky [bernstein-zelevinsky-1977]") matched to Lean 40e56bab
+      src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisGeometry₂/TemperedProductOfSquareIntegrable.lean:9 (GlobalTheory.Published.TemperedProductOfSquareIntegrable)'
+  - citation: I. N. Bernstein and A. V. Zelevinsky, Induced representations of reductive p-adic groups I, Ann. Sci. Ecole Norm. Sup. (4) 10 (1977), 441-472
+    locator: whole paper (induced representations I)
+    url: https://doi.org/10.24033/asens.1333
+    doi: 10.24033/asens.1333
+    precision: topic
+    evidence:
+    - blueprint chrisflav/riemann-blueprint@137d976, merten.json label thm-tempered-products source field
+  - citation: G. Henniart, Une preuve simple des conjectures de Langlands pour GL(n) sur un corps p-adique, Invent. Math. 139 (2000), 439-455
+    locator: whole paper (local Langlands for GL(n))
+    url: https://doi.org/10.1007/s002220050012
+    doi: 10.1007/s002220050012
+    precision: topic
+    evidence:
+    - Lean 40e56bab src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/LocalLanglandsExists.lean:16 (GlobalTheory.Published.LocalLanglandsExists)
+    - standard source for the existence statement; the blueprint does not name it
+    note: My suggestion; not read.
+  - citation: A. Caraiani, Local-global compatibility and the action of monodromy on nearby cycles, Duke Math. J. 161 (2012), 2311-2413
+    locator: Theorem 1.1 (as cited by Jaswal) for temperedness / local-global compatibility
+    url: https://doi.org/10.1215/00127094-1723706
+    doi: 10.1215/00127094-1723706
+    precision: topic
+    evidence:
+    - 'secondary: Jaswal preprint (zenodo.org/records/24410057, read 23 Nov 2026), cites Caraiani [17, Thm 1.1] and [18, Thm 1.1] (lines 2444-2445 of the extracted PDF); cluster summary names "Caraiani''s
+      temperedness"'
+    note: Locator is Jaswal's claim; paper not opened.
+  - citation: I.N. Bernstein and A.V. Zelevinsky, Induced representations of reductive p-adic groups. I, Annales scientifiques de l'École normale supérieure 10 (1977), 441–472
+    locator: Section 2.8
+    url: https://doi.org/10.24033/asens.1333
+    doi: 10.24033/asens.1333
+    precision: section
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 46, cluster k2404: cited as [13] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=46>'
+    - 'guide text: "the route uses the Bernstein–Zelevinsky finiteness theorems for GLn of a non-archimedean local field [12, 13] (BernsteinZelevinskyFiniteness), in both bundles."'
+    - 'Checked 2026-11-29: source text: "2.8. Now we state main theorems about induced representations."'
+    note: 'The guide names the Lean finiteness package explicitly. Section 2.8 proves finite length for induction from irreducible cuspidal data, a special case of one clause of the package. Verified Numdam
+      excerpt https://www.numdam.org/item/ASENS_1977_4_10_4_441_0.pdf. Lean: UpperTheory.LiteratureTheorems.bernstein_zelevinsky_finiteness_of_literature'
+    n3: true
+    cand_ids:
+    - c_1f6f4415f6
+  - citation: P. Deligne, K. A. Ribet, Values of abelian L-functions at negative integers over totally real fields, Invent. Math. 59 (1980)
+    locator: ''
+    url: https://doi.org/10.1007/bf01453237
+    doi: 10.1007/bf01453237
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 46, cluster k2404: cited as Deligne <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=46>'
+    - 'guide text: "Deligne–Ribet [25] appears as an integrality statement (DeligneRibet), in the first bundle: for totally real F and an ℓ-integral rational-valued function ε on the ray classes modulo
+      ℓn, n ≥1, for c prime to ℓand k ≥1, L(ε, 1 −k) −NckL(εc, 1 −k) is ℓ-integral, where εc(I) = ε(cI)."'
+    note: 'The guide states the same ℓ-integrality of the difference of translated ray-class L-values asserted by the Lean conclusion. The author-hosted original is listed at https://math.berkeley.edu/~ribet/Articles/
+      but the PDF could not be downloaded for locator verification. Lean: UpperTheory.LiteratureTheorems.deligne_ribet_of_open'
+    n3: true
+    cand_ids:
+    - c_f46c0317b4
+  - citation: G. Faltings and C.L. Chai, Degeneration of Abelian Varieties, Springer Berlin Heidelberg (1990)
+    locator: Toroidal Compactification of A_{ g }
+    url: https://doi.org/10.1007/978-3-662-02632-8
+    doi: 10.1007/978-3-662-02632-8
+    precision: section
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 46, cluster k2404: cited as [27] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=46>'
+    - 'guide text: "(9) toroidal compactification of Siegel modular varieties over Z[ζn, 1/n] for odd n ≥3 [27]"'
+    - 'contents list (chapter verified, text not read): https://link.springer.com/book/10.1007/978-3-662-02632-8'
+    note: 'The p. 46 call site uses the cited integral Siegel toroidal compactification for odd levels n ≥3, with extra data in Lean. Publisher list https://link.springer.com/book/10.1007/978-3-662-02632-8
+      (chapter verified from contents list; text not read). Lean: UpperTheory.LiteratureTheorems.siegel_toroidal_integral_of_literature'
+    n3: true
+    cand_ids:
+    - c_2dcaed0f09
+  - citation: H. Gillet and C. Soul�, An arithmetic Riemann-Roch theorem, Inventiones Mathematicae 110 (1992), 473–543
+    locator: ''
+    url: https://doi.org/10.1007/bf01231343
+    doi: 10.1007/bf01231343
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 44, cluster k2404: cited as [32] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=44>'
+    - 'guide text: "Arithmetic Hilbert–Samuel [32, Thm 8], [95, Thm (1.4)] ... the asymptotic for nef bundles is proved separately, as ArithHilbertSamuel, the field q9 of the Hodge-bundle inputs"'
+    note: 'The table cites the paper for arithmetic Hilbert–Samuel and explicitly points to the nef small-section asymptotic in q9. The theorem number and scope remain unverified because the publisher requires
+      a subscription. Lean: UpperTheory.LiteratureTheorems.arith_hilbert_samuel_of_literature'
+    n3: true
+    cand_ids:
+    - c_b082f6fdae
+  - citation: B. Mazur and W. Messing, Universal Extensions and One Dimensional Crystalline Cohomology, Lecture Notes in Mathematics (1974)
+    locator: ''
+    url: https://doi.org/10.1007/bfb0061628
+    doi: 10.1007/bfb0061628
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 46, cluster k2404: cited as [63] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=46>'
+    - 'guide text: "deformation of abelian schemes and their homomorphisms over nilpotent divided-power thickenings, given a reference lift [64, 63]. the call site TPS/EveryCharacterOfLiteratureOfVWin.lean:812"'
+    note: 'Item (15) names the call site that uses this declaration for object and homomorphism lifting over nilpotent divided-power thickenings. Publisher contents give no verified locator (https://link.springer.com/book/10.1007/BFb0061628).
+      Lean: UpperTheory.LiteratureTheorems.grothendieck_deformation_of_literature'
+    n3: true
+    cand_ids:
+    - c_4bb55f80bc
+  - citation: 'W. Messing, The crystals associated to Barsotti–Tate groups: with applications to abelian schemes, Springer (1972)'
+    locator: The deformation theory and applications
+    url: ''
+    precision: section
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 46, cluster k2404: cited as [64] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=46>'
+    - 'guide text: "deformation of abelian schemes and their homomorphisms over nilpotent divided-power thickenings, given a reference lift [64, 63]."'
+    - 'contents list (chapter verified, text not read): https://link.springer.com/book/10.1007/BFb0058301'
+    note: 'The listed call site invokes the stated lifting of abelian schemes and homomorphisms over nilpotent divided-power thickenings, with de Rham comparison. Springer publisher list, https://link.springer.com/book/10.1007/BFb0058301
+      (chapter verified from contents list; text not read). Lean: UpperTheory.LiteratureTheorems.grothendieck_deformation_of_literature'
+    n3: true
+    cand_ids:
+    - c_d58db7e8e0
+  - citation: J.-P. Labesse, Changement de base CM et séries discrètes, On the stabilization of the trace formula; International Press (2011)
+    locator: ''
+    url: ''
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 46, cluster k2404: cited as [57] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=46>'
+    - 'guide text: "weak base change from definite unitary groups to GLn, for a CM field unramified over its real subfield [57] (DefiniteN)"'
+    note: 'The guide explicitly cites this chapter for DefiniteN, whose statement is the result of the cluster declaration. The PDF was unavailable to the required reader, so the locator is unverified.
+      Lean: UpperTheory.LiteratureTheorems.base_change_definite_unitary_group_of_literature'
+    n3: true
+    cand_ids:
+    - c_814fbbf358
+  - citation: S. Zhang, Positive line bundles on arithmetic varieties, Journal of the American Mathematical Society 8 (1995), 187–221
+    locator: ''
+    url: https://doi.org/10.1090/s0894-0347-1995-1254133-7
+    doi: 10.1090/s0894-0347-1995-1254133-7
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 44, cluster k2404: cited as [95] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=44>'
+    - 'guide text: "Arithmetic Hilbert–Samuel [32, Thm 8], [95, Thm (1.4)] ... the asymptotic for nef bundles is proved separately, as ArithHilbertSamuel, the field q9 of the Hodge-bundle inputs (TPS/ EveryCharacterOfLiteratureOfVWin.lean:803)"'
+    note: 'The guide identifies the nef-bundle arithmetic Hilbert–Samuel asymptotic as q9, which is supplied by the in-cluster theorem returning ArithHilbertSamuel. The cited theorem number in https://doi.org/10.1090/S0894-0347-1995-1254133-7
+      remains unverified. Lean: UpperTheory.LiteratureTheorems.arith_hilbert_samuel_of_literature'
+    n3: true
+    cand_ids:
+    - c_2525cc1261
+  - citation: I. N. Bernstein and A. V. Zelevinsky, Representations of the group GL(n, F) where F is a non-Archimedean local field, Russian Math. Surveys 31 (1976), 1–68.
+    locator: ''
+    url: ''
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 46, cluster k2404: cited as [12] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=46>'
+    - 'guide text: "the Bernstein–Zelevinsky finiteness theorems for GLn of a non-archimedean local field [12, 13] (BernsteinZelevinskyFiniteness)"'
+    note: 'The guide cites the survey jointly with [13] for the finiteness proposition proved by the Lean declaration. The journal record confirms the cited edition at https://www.mathnet.ru/eng/rm3720.
+      The PDF could not be downloaded. Lean: UpperTheory.LiteratureTheorems.bernstein_zelevinsky_finiteness_of_literature'
+    n3: true
+    cand_ids:
+    - c_72e5fe0abc
+- id: k2463
+  title: 'Final assembly: GRH for Dirichlet L-functions, then the Riemann hypothesis'
+  depth: 4
+  current_book_reference: Diamond and Shurman, A First Course in Modular Forms, ch. 4 (Eisenstein series) and ch. 9
+  current_book_verdict: weak
+  current_book_verdict_note: Diamond-Shurman ch. 4 (Eisenstein Series) and ch. 9 (Galois Representations) are background for GL(2) only. The final assembly uses automorphy and Galois representations for
+    GL(4) over CM fields.
+  references:
+  - citation: S. W. Shin, Galois representations arising from some compact Shimura varieties, Ann. of Math. (2) 173 (2011), 1645-1741
+    locator: Theorem 1.2 (as cited by Jaswal)
+    url: https://doi.org/10.4007/annals.2011.173.3.9
+    doi: 10.4007/annals.2011.173.3.9
+    precision: topic
+    evidence:
+    - 'blueprint chrisflav/riemann-blueprint@137d976, merten.json label thm-galois-reps-polarized (source field: "after Harris-Taylor [harris-taylor-2001]; Shin [shin-2011]; Chenevier-Harris [chenevier-harris-2013];
+      Barnet-Lamb-Gee-Geraghty-Taylor [barnet-lamb-2012]; [barnet-lamb-2014a]; Caraiani [caraiani-2012]; [caraiani-2014]") matched to Lean 40e56bab src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean:6
+      (UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter)'
+    - 'secondary: Jaswal preprint (zenodo.org/records/24410057, read 23 Nov 2026), cites Shin [77, Thm 1.2] (line 2443)'
+    note: Locator is Jaswal's claim; paper not opened.
+  - citation: G. Chenevier and M. Harris, Construction of automorphic Galois representations, II, Camb. J. Math. 1 (2013), 53-73
+    locator: Theorem 3.2.3 (as cited by Jaswal)
+    url: https://doi.org/10.4310/CJM.2013.v1.n1.a2
+    doi: 10.4310/CJM.2013.v1.n1.a2
+    precision: topic
+    evidence:
+    - 'secondary: Jaswal preprint (zenodo.org/records/24410057, read 23 Nov 2026), cites Chenevier-Harris [20, Thm 3.2.3] (line 2443)'
+    note: Locator is Jaswal's claim; paper not opened.
+  - citation: A. Caraiani, Local-global compatibility and the action of monodromy on nearby cycles, Duke Math. J. 161 (2012), 2311-2413
+    locator: Theorem 1.1 (as cited by Jaswal)
+    url: https://doi.org/10.1215/00127094-1723706
+    doi: 10.1215/00127094-1723706
+    precision: topic
+    evidence:
+    - 'secondary: Jaswal preprint (zenodo.org/records/24410057, read 23 Nov 2026), cites Caraiani [17, Thm 1.1] (line 2445)'
+    note: Locator is Jaswal's claim; paper not opened.
+  - citation: M. Harris and R. Taylor, The Geometry and Cohomology of Some Simple Shimura Varieties, Annals of Math. Studies 151, Princeton Univ. Press, 2001
+    locator: whole book (Galois representations for some simple Shimura varieties)
+    url: https://doi.org/10.1515/9781400837205
+    doi: 10.1515/9781400837205
+    precision: topic
+    evidence:
+    - blueprint chrisflav/riemann-blueprint@137d976, merten.json label thm-galois-reps-polarized source field
+  - citation: F. Diamond and J. Shurman, A First Course in Modular Forms, GTM 228, Springer, 2005
+    locator: Ch. 9 (Galois Representations) and ch. 4 (Eisenstein Series), background only
+    url: https://doi.org/10.1007/978-0-387-27226-9
+    doi: 10.1007/978-0-387-27226-9
+    precision: topic
+    evidence:
+    - 'Checked 23 Nov 2026: Springer chapter list of Diamond-Shurman (9 chapters)'
+  - citation: T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, Potential automorphy and change of weight, Annals of Mathematics 179 (2014), 501–609
+    locator: Section 2.1, Terminology (Theorem 2.1.1)
+    url: https://doi.org/10.4007/annals.2014.179.2.3
+    doi: 10.4007/annals.2014.179.2.3
+    precision: section
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 44, cluster k2463: cited as [9] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=44>'
+    - 'guide text: "Galois representations over CM fields [9, 77, 20, 17, 18] ... at w | ℓ, given tied period data and a compatible bridge, crystalline when πw is spherical ... and in all three cases the
+      prescribed Hodge–Tate jumps at every embedding induced by the bridge galoisLocalGlobalStrong_recParameter,"'
+    - 'Checked 2026-11-29: source text: "2.1. Terminology."'
+    note: 'The grouped table citation names this declaration. Theorem 2.1.1(3)–(4) supports the de Rham, Hodge–Tate and spherical/crystalline clauses at places above ℓ, stated with bridge hypotheses in
+      Lean. It supports part of Row0b. Source https://arxiv.org/html/1010.2561. Lean: UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter'
+    n3: true
+    cand_ids:
+    - c_66d7645574
+  - citation: A. Caraiani, Monodromy and local-global compatibility for l=p, Algebra & Number Theory 8 (2014), 1597–1646
+    locator: Section 1 (Introduction)
+    url: https://doi.org/10.2140/ant.2014.8.1597
+    doi: 10.2140/ant.2014.8.1597
+    precision: section
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 44, cluster k2463: cited as [18] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=44>'
+    - 'guide text: "Galois representations over CM fields [9, 77, 20, 17, 18] Weak (Section 5.3), against rc(σ), ... at w | ℓ, given tied period data and a compatible bridge, crystalline when πw is spherical,
+      the comparison in the abelian and tame cases, and in all three cases the prescribed Hodge–Tate jumps at every embedding induced by the bridge galoisLocalGlobalStrong_recParameter,"'
+    - 'Checked 2026-11-29: source text: "1 Introduction"'
+    note: 'The table ties the paper to Row0b. Section 1 (https://arxiv.org/html/1202.4683) gives the Frobenius-semisimplified comparison above ℓ for conjugate-self-dual cusp forms. Lean''s above-ℓ comparison
+      uses tied period data and is restricted to abelian or specified tame parameters with zero monodromy. Lean: UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter'
+    n3: true
+    cand_ids:
+    - c_2f9cb0db79
+  - citation: G. Chenevier and M. Harris, Construction of automorphic Galois representations, II, Cambridge Journal of Mathematics 1 (2013), 53–73
+    locator: ''
+    url: https://doi.org/10.4310/cjm.2013.v1.n1.a2
+    doi: 10.4310/cjm.2013.v1.n1.a2
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 44, cluster k2463: cited as [20] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=44>'
+    - 'guide text: "Galois representations over CM fields [9, 77, 20, 17, 18] ... galoisLocalGlobalStrong_recParameter,"'
+    note: 'Table 2 explicitly ties [20] to the named Row0b declaration. The paper addresses the Galois representation construction for the conjugate-self-dual case of the polarized input. No locator verified
+      from the full text. Lean: UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter'
+    n3: true
+    cand_ids:
+    - c_1e66f85655
+  - citation: S.W. Shin, Galois representations arising from some compact Shimura varieties, Annals of Mathematics 173 (2011), 1645–1741
+    locator: ''
+    url: https://doi.org/10.4007/annals.2011.173.3.9
+    doi: 10.4007/annals.2011.173.3.9
+    precision: topic
+    evidence:
+    - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 44, cluster k2463: cited as [77] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=44>'
+    - 'guide text: "Galois representations over CM fields [9, 77, 20, 17, 18] Weak (Section 5.3), against rc(σ) ... prescribed Hodge–Tate jumps at every embedding induced by the bridge galoisLocalGlobalStrong_recParameter,"'
+    note: 'Table 2 names the declaration and cites this work among the sources for the CM Galois representation and local compatibility result. Row0b restricts the local comparisons. The published and author
+      PDFs were inaccessible, so no source locator was verified. Lean: UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter'
+    n3: true
+    cand_ids:
+    - c_b8745ed183
 - id: k0302
   title: Green's parametrisation of cuspidal characters by Frobenius labels
   depth: 3
@@ -112,9 +505,9 @@ clusters:
     doi: 10.1090/s0002-9947-1955-0072878-2
     precision: topic
     evidence:
-    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-green-parametrisation, cluster k0302: cited as [green-1955] <https://riemann.fuxi.merten.dev/#/object/thm-green-parametrisation>'
+    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-green-parametrisation, cluster k0302: cited as [green-1955] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-depth-zero/thm-green-parametrisation.md>'
     - 'guide text: "Green''s parametrisation of cuspidal characters ... source = "Green [green-1955]""'
-    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-green-regular-characters, cluster k0302: cited as [green-1955] <https://riemann.fuxi.merten.dev/#/object/thm-green-regular-characters>'
+    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-green-regular-characters, cluster k0302: cited as [green-1955] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-depth-zero/thm-green-regular-characters.md>'
     - 'guide text: "Cuspidal characters of GL(d) over a finite field ... source = "Green [green-1955]""'
     note: 'The node''s cuspidal case is the prime-field classification using irreducible-polynomial labels, with the degree and elliptic character formula. The AMS PDF was unavailable for local verification
       (https://doi.org/10.1090/s0002-9947-1955-0072878-2). Lean: GlobalTheory.GLq.Green | Lean states the prime-field cuspidal case using regular Frobenius orbits, including the degree and elliptic character
@@ -136,9 +529,9 @@ clusters:
     doi: 10.24033/asens.1379
     precision: section
     evidence:
-    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-zelevinsky-segments, cluster k1251: cited as [zelevinsky-1980] <https://riemann.fuxi.merten.dev/#/object/thm-zelevinsky-segments>'
+    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-zelevinsky-segments, cluster k1251: cited as [zelevinsky-1980] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-padic-reps/thm-zelevinsky-segments.md>'
     - 'guide text: "title = "Zelevinsky''s classification by segments" ... source = "Bernstein–Zelevinsky [bernstein-zelevinsky-1977]; Zelevinsky [zelevinsky-1980]""'
-    - 'Checked 2026-11-24: source text: "(b) Any non-degenerate coeIrrG^ decomposes as the product co=<Ai y x . . . x<(A,.y, where Ai, . . ., A^ are segments in ^ no two of which are linked."'
+    - 'Checked 2026-11-29: source text: "(b) Any non-degenerate coeIrrG^ decomposes as the product co=<Ai y x . . . x<(A,.y, where Ai, . . ., A^ are segments in ^ no two of which are linked."'
     note: 'Blueprint part 4 cites the decomposition of generic irreducibles into unlinked segment products. Lean proves the 9.7(b) decomposition over characteristic-zero local fields and omits uniqueness.
       Source excerpt from https://www.numdam.org/item/ASENS_1980_4_13_2_165_0.pdf. Lean: GlobalTheory.RgGu.Holds.genericUnlinkedGL_holds'
     n3: true
@@ -157,12 +550,12 @@ clusters:
     doi: 10.24033/asens.1333
     precision: section
     evidence:
-    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-bz-finiteness, cluster k1252: cited as [bernstein-zelevinsky-1977] <https://riemann.fuxi.merten.dev/#/object/thm-bz-finiteness>'
+    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-bz-finiteness, cluster k1252: cited as [bernstein-zelevinsky-1977] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-padic-reps/thm-bz-finiteness.md>'
     - 'guide text: "title = "Finiteness and duality for parabolic induction" ... source = "Bernstein–Zelevinsky [bernstein-zelevinsky-1976], [bernstein-zelevinsky-1977]""'
-    - 'Checked 2026-11-24: source text: "2.8. Now we state main theorems about induced representations."'
-    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-disjoint-support-product-irreducible, cluster k1252: cited as [bernstein-zelevinsky-1977] <https://riemann.fuxi.merten.dev/#/object/thm-disjoint-support-product-irreducible>'
+    - 'Checked 2026-11-29: source text: "2.8. Now we state main theorems about induced representations."'
+    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-disjoint-support-product-irreducible, cluster k1252: cited as [bernstein-zelevinsky-1977] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-padic-reps/thm-disjoint-support-product-irreducible.md>'
     - 'guide text: "title = "Irreducibility of products with disjoint cuspidal lines" ... source = "after Bernstein–Zelevinsky [bernstein-zelevinsky-1977]; Zelevinsky [zelevinsky-1980]""'
-    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-geometric-lemma, cluster k1252: cited as [bernstein-zelevinsky-1977] <https://riemann.fuxi.merten.dev/#/object/thm-geometric-lemma>'
+    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-geometric-lemma, cluster k1252: cited as [bernstein-zelevinsky-1977] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-padic-reps/thm-geometric-lemma.md>'
     - 'guide text: "title = "The geometric lemma" ... source = "Bernstein–Zelevinsky [bernstein-zelevinsky-1977]""'
     note: 'The cuspidal irreducible inducing case of finite length for parabolic induction is in the Numdam PDF excerpt, https://www.numdam.org/item/ASENS_1977_4_10_4_441_0.pdf. Lean: GlobalTheory.SmGL.InductionFiniteLength
       | The blueprint derives its disjoint-line criterion from the paper’s criterion. The Lean implication specializes the twist exclusion to 1 and ν±1, and the paper''s criterion treats cuspidal inducing
@@ -220,10 +613,10 @@ clusters:
     doi: 10.1215/00127094-1723706
     precision: section
     evidence:
-    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-galois-reps-polarized-cuspidal, cluster k2019: cited as [caraiani-2012] <https://riemann.fuxi.merten.dev/#/object/thm-galois-reps-polarized-cuspidal>'
+    - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-galois-reps-polarized-cuspidal, cluster k2019: cited as [caraiani-2012] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-galois/sec-gal-cuspidal/thm-galois-reps-csd-above-l/thm-galois-reps-polarized-cuspidal.md>'
     - 'guide text: "title = "Galois representations of polarized cuspidal representations" ... source = "after Harris–Taylor [harris-taylor-2001]; Shin [shin-2011]; Chenevier–Harris [chenevier-harris-2013];
       Caraiani [caraiani-2012]""'
-    - 'Checked 2026-11-24: source text: "1 Introduction In this paper, we aim to strengthen the local-global compatibility of the Langlands correspondence."'
+    - 'Checked 2026-11-29: source text: "1 Introduction In this paper, we aim to strengthen the local-global compatibility of the Langlands correspondence."'
     note: 'Theorem 1.1 gives stronger away-from-l compatibility in the conjugate self-dual case, one condition of the broader polarized-pair existence statement (https://arxiv.org/html/1010.2188). Lean:
       UpperTheory.GalS.CuspUAlt, UpperTheory.GalS.IsGalUAlt.aw'
     n3: true
@@ -244,7 +637,7 @@ clusters:
     evidence:
     - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 41, cluster k2409: cited as [18] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=41>'
     - 'guide text: "For such π Caraiani proves the same compatibility at w | ℓ[18, Thm 1.1] ... Row0b is a weak form of these theorems."'
-    - 'Checked 2026-11-24: source text: "1 Introduction"'
+    - 'Checked 2026-11-29: source text: "1 Introduction"'
     note: 'Theorem 1.1 gives full Frobenius-semisimplified Weil–Deligne compatibility above ℓ for cohomological conjugate self-dual cusp forms. Row0b proves a weaker above-ℓ comparison for restricted zero-monodromy
       local types under tied period and bridge assumptions. arXiv text (https://arxiv.org/html/1202.4683). Lean: UpperTheory.Gal.Int.galoisRepresentations_of_thetaLift'
     n3: true
