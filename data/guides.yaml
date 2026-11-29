@@ -2015,7 +2015,7 @@ hub_guides:
     reading: |
       ## Where to start
 
-      Read the abstract and Theorem 1.1 on page 2, which deduces Dirichlet GRH from the determinant bound (Hypothesis S). Corollary 7.2 on page 13 proves the converse. Part II (pages 15–56) compares the determinant on a selected family, and Proposition 12.3 on page 55 gives the precision needed for the two moment estimates. Appendix E on page 83 lists the construction hypotheses the author still treats as inputs. The manuscript links 78 places in the [pinned readable Lean source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh), 41 of them in `New/Spanning` (pages 39 and 90–101).
+      Read the abstract and Theorem 1.1 on page 2, which deduces Dirichlet GRH from the determinant bound (Hypothesis S). Corollary 7.2 on page 13 proves the converse. Part II (pages 15–56) compares the determinant on a selected family, and Proposition 12.3 on page 55 gives the precision needed for the two moment estimates. Appendix E on page 83 lists the construction hypotheses the author still treats as inputs. The manuscript has 76 links to 42 files in the [pinned readable Lean source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh), 41 of them in `New/Spanning` (pages 39 and 90–101), and two links to the whole `grh/` folder.
 
       ## Edition and scope
 
