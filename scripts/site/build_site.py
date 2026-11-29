@@ -2930,6 +2930,9 @@ def ghub_tail(g):
         cov = g.get('coverage')
         extra = [(f'{len(cov["groups"])} Sernau {"group" if len(cov["groups"]) == 1 else "groups"} on the map', GPATH[g['slug']] + '#groups')] if cov else \
                 [('No map placement', None)] if g['edition'] == 'compact' else []
+        omap = next((m for m in GD if m['id'] == g['id'] and m.get('map_only')), None)
+        if omap and gnodes(omap):
+            extra.append((f'{gnodes(omap)} nodes on the original map', GPATH[g['slug']] + '#nodes'))
         return [(g['source_label'], g['url']), *extra, *((link['title'], link['url']) for link in g['links'])]
     if not g['page']:   # its nodes are not on the map (guides.yaml page: false), so the card gives no node count, only its related guides
         return [(label, GUIDE_HREF[slug]) for slug, label in RELATED_GUIDES.get(g['slug'], {}).items()]
@@ -3052,6 +3055,43 @@ for d in os.listdir(G_DIR):   # pages of guides that no longer have one (only fo
             for f in fs:
                 os.remove(os.path.join(r, f))
             os.rmdir(r)
+def gnode_rows_md(g, rows):
+    return ''.join(f'| [{ctitle(k)}]({SITE}{CPATH[k]}) | {dist_txt(k)} | '
+                   + (grefs_md(g, page_groups(ps), g['notes'].get(k, [])) or '–') + f' | {gbasis(g, k)} |\n' for k, ps in rows)
+def gnode_table(g):   # the original-archive node table and the method text of a guide -> (rows, count, table html, how we mapped it); shared by the guide pages and Nelson's readable page
+    rows = sorted(g['refs'].items(), key=lambda kv: (dist.get(kv[0], 99), ctitle(kv[0])))
+    nrow = len(rows)
+    tbl = ('<div class="tablewrap"><table class="gnodes"><thead><tr><th class="gcn">Node</th><th class="gcd">Steps from main theorem</th><th class="gcp">Location</th><th class="gcb">Matched by</th></tr></thead><tbody>'
+           + ''.join(f'<tr><td><a href="{CPATH[k]}">{H(ctitle(k))}</a></td><td>{dist_txt(k)}</td><td>{grefs_html(g, page_groups(ps), g["notes"].get(k, [])) or "–"}</td><td>{H(gbasis(g, k))}</td></tr>' for k, ps in rows)
+           + '</tbody></table></div>') if rows else '<p class="meta">0 nodes on the map.</p>'
+    # a node whose rows all rest on the agent short-name pass (guide-refs basis 'agent'): counted from the basis column, not typed
+    agent_only = sum(1 for k, _ in rows if g['basis'].get(k) and all(b == 'agent' for b in g['basis'][k]))
+    if g['from_refs']:
+        how = ('Each node is a cluster of the map holding a Lean declaration or file that the guide names on that page, found by '
+               + (f'exact match of full names and file paths for {_plural(nrow - agent_only, "node")}, and by a reviewed short-name match alone for {agent_only}.'
+                  if agent_only else 'exact match of full names and file paths.'))
+    else:
+        how = 'Each node is a cluster holding a Lean file or declaration the guide names. Pages are not mapped yet.'
+    if g['from_refs'] and any('agent' in bs for bs in g['basis'].values()):
+        how += (' A checked agent pass then added short-name matches: names that the page writes without their namespace or '
+                'folders, each resolved by a script to one declaration or file of the archive ("short name in text"). '
+                'A second run checked a sample of 20 of them per guide; the ones that failed were removed.')
+    if not nrow:
+        how = G_HOW_NONE
+    if g['manual']:
+        nm = len({k for k, _ in g['manual']})
+        ev = '; '.join(dict.fromkeys(e for _, e in g['manual']))
+        auto = any(k not in {k2 for k2, _ in g['manual']} for k in g['refs'])
+        how = ((how + ' ') if auto else 'The guide names no Lean declaration or file of the archive. ') + \
+              f'{"One node is" if nm == 1 else f"{nm} nodes are"} listed by hand, from the guide\'s own words: {ev}' + ('' if ev.rstrip('"\'”').endswith('.') else '.')
+    if rows:
+        how += ' These matches use the Alpöge original archive.'
+    if any(g['notes'].values()):
+        how += ' Audit notes are Markdown files in the guide\'s repository that name Lean files or declarations; they are listed by file name.'
+    if g['mapping_note']:
+        how += ' ' + g['mapping_note']
+    return rows, nrow, tbl, how
+
 for g in GD:
     if not g['page'] or g.get('map_only'):
         continue
@@ -3098,39 +3138,9 @@ for g in GD:
         copy_act = f'<a class="btn" href="{copy[0]}">{H(copy_label)}</a>'
         acts.insert(0 if mapped_version else len(acts), copy_act)
         acts.append(f'<a class="btn" href="{copy[0]}" download>Download</a>')
-    rows = sorted(g['refs'].items(), key=lambda kv: (dist.get(kv[0], 99), ctitle(kv[0])))
-    nrow = len(rows)
+    rows, nrow, tbl, how = gnode_table(g)
     if nrow:   # a guide that cites no node has no map view
         acts.append(f'<a class="btn primary" href="{H(gmapq(g))}">On the map</a>')
-    tbl = ('<div class="tablewrap"><table class="gnodes"><thead><tr><th class="gcn">Node</th><th class="gcd">Steps from main theorem</th><th class="gcp">Location</th><th class="gcb">Matched by</th></tr></thead><tbody>'
-           + ''.join(f'<tr><td><a href="{CPATH[k]}">{H(ctitle(k))}</a></td><td>{dist_txt(k)}</td><td>{grefs_html(g, page_groups(ps), g["notes"].get(k, [])) or "–"}</td><td>{H(gbasis(g, k))}</td></tr>' for k, ps in rows)
-           + '</tbody></table></div>') if rows else '<p class="meta">0 nodes on the map.</p>'
-    # a node whose rows all rest on the agent short-name pass (guide-refs basis 'agent'): counted from the basis column, not typed
-    agent_only = sum(1 for k, _ in rows if g['basis'].get(k) and all(b == 'agent' for b in g['basis'][k]))
-    if g['from_refs']:
-        how = ('Each node is a cluster of the map holding a Lean declaration or file that the guide names on that page, found by '
-               + (f'exact match of full names and file paths for {_plural(nrow - agent_only, "node")}, and by a reviewed short-name match alone for {agent_only}.'
-                  if agent_only else 'exact match of full names and file paths.'))
-    else:
-        how = 'Each node is a cluster holding a Lean file or declaration the guide names. Pages are not mapped yet.'
-    if g['from_refs'] and any('agent' in bs for bs in g['basis'].values()):
-        how += (' A checked agent pass then added short-name matches: names that the page writes without their namespace or '
-                'folders, each resolved by a script to one declaration or file of the archive ("short name in text"). '
-                'A second run checked a sample of 20 of them per guide; the ones that failed were removed.')
-    if not nrow:
-        how = G_HOW_NONE
-    if g['manual']:
-        nm = len({k for k, _ in g['manual']})
-        ev = '; '.join(dict.fromkeys(e for _, e in g['manual']))
-        auto = any(k not in {k2 for k2, _ in g['manual']} for k in g['refs'])
-        how = ((how + ' ') if auto else 'The guide names no Lean declaration or file of the archive. ') + \
-              f'{"One node is" if nm == 1 else f"{nm} nodes are"} listed by hand, from the guide\'s own words: {ev}' + ('' if ev.rstrip('"\'”').endswith('.') else '.')
-    if rows:
-        how += ' These matches use the Alpöge original archive.'
-    if any(g['notes'].values()):
-        how += ' Audit notes are Markdown files in the guide\'s repository that name Lean files or declarations; they are listed by file name.'
-    if g['mapping_note']:
-        how += ' ' + g['mapping_note']
     if copy:
         l = vlabel(copy[1])
         d_ = gdate(_gdate(copy[1].get('date')))
@@ -3182,8 +3192,7 @@ for g in GD:
           + ((f'## Nodes in this guide ({nrow})\n\n'
               + (f'These {nrow} nodes are [{G_SUP_T}]({SITE}/guides/{sup["by"]}/); his compact write-up replaces them.\n\n' if sup else '')
               + '| Node | Steps from main theorem | Location | Matched by |\n|---|---|---|---|\n'
-              + ''.join(f'| [{ctitle(k)}]({SITE}{CPATH[k]}) | {dist_txt(k)} | '
-                        + (grefs_md(g, page_groups(ps), g['notes'].get(k, [])) or '–') + f' | {gbasis(g, k)} |\n' for k, ps in rows)
+              + gnode_rows_md(g, rows)
               + f'\n## How we mapped it\n\n{how}\n\n') if nrow else (f'{zero_extra}\n\n' if zero_extra else ''))
           + f'Authors can correct this: post to @SomTheBuilder on X ({X_FEEDBACK}).\n'
           + (f'\n{"Logos" if len(psrcs) > 1 else "Photo"}: {", ".join(psrcs)}\n' if photo_credit else ''))
@@ -3234,9 +3243,12 @@ for g, reading in guide_readings:
         meta.append(f'{H(label)}.')
     meta.append(f'Licence: {H(g["licence"])}.')
     cov = g['coverage']
+    omap = next((m for m in GD if m['id'] == g['id'] and m.get('map_only')), None)   # a readable guide that also cites the original archive (Nelson): its node list
     acts = [f'<a class="btn{"" if cov else " primary"}" href="{H(g["url"])}">{H(g["source_label"])}</a>']
     if cov:   # one group: the map opens on it; several: the whole map (see the note above readable_coverage)
         acts.append(f'<a class="btn primary" href="{H(gmap_one(cov["groups"][0][0]) if len(cov["groups"]) == 1 else SERNAU_MAP)}">On the map</a>')
+    if omap:
+        acts.append(f'<a class="btn" href="{H(gmapq(omap))}">On the original map</a>')
     sources = ''.join(f'- [{link["title"]}]({link["url"]})\n' for link in g['links'])
     text = f'{g["detail"]}\n\n{reading.rstrip()}\n'
     if sources:
@@ -3254,6 +3266,15 @@ for g, reading in guide_readings:
         html_, md_ = coverage_blocks(g)
         content += html_
         md += md_
+    if omap:   # the same node table and method as the original-archive guide pages
+        orows, onrow, otbl, ohow = gnode_table(omap)
+        olead = ('The sheets of the original route, the 25 November snapshot of the workbook, cite these nodes of the Alpöge original map. '
+                 'The groups and files above are those of the readable edition.')
+        content += (f'<h2 id="nodes">Nodes in this guide <span class="n">{onrow}</span></h2><p>{H(olead)}</p>{otbl}'
+                    f'<h2 id="how">How we mapped it</h2><p>{H(ohow)}</p>'
+                    f'<p>Authors can correct this: post to <a href="{X_FEEDBACK}">@SomTheBuilder</a> on X.</p>')
+        md += (f'\n## Nodes in this guide ({onrow})\n\n{olead}\n\n| Node | Steps from main theorem | Location | Matched by |\n|---|---|---|---|\n'
+               + gnode_rows_md(omap, orows) + f'\n## How we mapped it\n\n{ohow}\n\nAuthors can correct this: post to @SomTheBuilder on X ({X_FEEDBACK}).\n')
     elif g['edition'] == 'compact':
         content += f'<p class="meta gzero">{H(G_NO_MAP)}</p>'
         md += f'\n{G_NO_MAP}\n'
