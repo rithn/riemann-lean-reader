@@ -83,7 +83,8 @@ overview:
     importer: Main
     line: 2
   - module: Main
-  outsideReadings: []
+  outsideReadings:
+  - liu-rhythm-of-primes
 files:
   Lib.Shimura.AbelianScheme.Basic:
     group: Lib.Shimura

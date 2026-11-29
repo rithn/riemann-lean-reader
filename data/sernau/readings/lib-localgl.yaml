@@ -100,7 +100,9 @@ overview:
     importer: Main
     line: 2
   - module: Main
-  outsideReadings: []
+  outsideReadings:
+  - liu-rhythm-of-primes
+  - yutian-li
 files:
   Lib.LocalGL.Green.CuspidalFunctions:
     group: Lib.LocalGL

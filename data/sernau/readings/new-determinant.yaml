@@ -96,6 +96,8 @@ overview:
   outsideReadings:
   - ye-yu
   - grh-lean-handbook
+  - liu-rhythm-of-primes
+  - yutian-li
 files:
   New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod:
     group: New.Determinant

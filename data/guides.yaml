@@ -6,9 +6,9 @@
 #   id, slug         id is the key of the guide-refs TSV. slug is the URL name: /guides/<slug>/ and /alpoge/?guide=<slug>
 #   page             true: the guide has its own page and is on the map. false: a card on /guides/ only (tamnd)
 #   listed           false: kept here but skipped everywhere (dropped_note says why). Absent counts as true
-#   trust_tier       1, 2 or 3 on every entry. Sets the order inside each section of /guides/, and of the guide lists on the
-#                    map and cluster pages: tier first, then the newest version, snapshot or posting date; `order` only
-#                    breaks ties. Definition fixed by the owner on 29 Nov 2026: it is about who puts their name to the
+#   trust_tier       1, 2 or 3 on every entry. Sets the order of the guide lists on the map and cluster pages: tier first,
+#                    then the newest version, snapshot or posting date; `order` only breaks ties. Each section of /guides/
+#                    lists the latest "Version of" date first, ties in that tier order (owner, 29 Nov 2026). Definition fixed by the owner on 29 Nov 2026: it is about who puts their name to the
 #                    text, not about how much AI helped (AI use is disclosed on each card and does not change the tier).
 #                    1 = an established mathematician or a recognised institution puts their name to the text: faculty or a
 #                        researcher at a university or institute (for example Waterloo, IHES, MIT, Aarhus), or the Lean FRO
@@ -424,7 +424,7 @@ guides:
     companion_reading:
       title: The condensed Lean proof of RH and GRH
       url: https://riemannhypothesissolved.com/guides/naskrecki-sernau/
-      description: "Naskręcki’s compact-edition write-up (edition 33, 28 November) comes with source concordances. He marks the earlier atlas, guide, 25 November note, book and blueprint as superseded by this write-up."
+      description: Naskręcki’s compact-edition write-up (edition 34, 28 November) comes with source concordances. He marks the earlier atlas, guide, 25 November note, book and blueprint as superseded by this write-up.
     page: true
     order: 3
     author:
@@ -1637,7 +1637,7 @@ guides:
       name_note: 'Owner-approved credit line (29 Nov): "organized by Jizhou Guo; text written by AI models". The book says "The project organizer set the editorial rules" without naming him.'
       home: https://github.com/rh-lean-roadmap
       role: Organizer of the project; the text was written by AI models
-      role_source: https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf#page=7 (About this text)
+      role_source: https://rh-lean-roadmap.github.io/rh-lean-roadmap/docs/book.pdf#page=7 (About this text)
       order_group: 2
       photo: data/guide-photos/rh-lean-roadmap-homepage.jpg
       photo_source: https://aster2024.github.io/
@@ -1645,15 +1645,15 @@ guides:
       photo_note: "The portrait on Jizhou Guo's own home page ('Jizhou Guo - Homepage'), 1400 x 1400 px JPEG, saved 29 Nov 2026 (research/guides/sources/guo-photo-r7/, sha256 76b487be4d828f036723cf8e61e580433cd5d4a7d40b533842f3bef2fdabb7c9), shown at 420 px. The link to the roadmap: the GitHub account aster2024 is the repository's only contributor (2 commits, authored 'Jizhou Guo'), its profile name is 'Jizhou Guo' and its blog field is that home page, and the home page links the X account @TheOsmanthus, the account he replied from on 28 Nov."
     title: 'The Riemann hypothesis and GRH for Dirichlet L-functions: a readable account of the Lean proof in Alpöge’s archive'
     url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/
-    type: Book (1,617 pages)
+    type: Book (1,687 pages)
     language: en
     format: pdf
     posted_at:
       url: https://github.com/rh-lean-roadmap/rh-lean-roadmap
       date: '2026-11-21'
-      note: The repository's first commit (21 Nov 07:28 UTC) added a reading guide and roadmap; the first book commit (9f7c45ed) followed at 20:15 UTC. The page opens the Zenodo version v45 of 28 Nov.
+      note: The repository's first commit (21 Nov 07:28 UTC) added a reading guide and roadmap; the first book commit (9f7c45ed) followed at 20:15 UTC. The book in the repository is v46 (28 Nov 21:02 UTC); the page still cites the Zenodo version v45 of 28 Nov.
     licence: CC BY 4.0
-    licence_note: 'README: "Text, web pages and video (docs/, paper/, web/, video/, index.html, this README): CC BY 4.0." The Zenodo record says CC BY 4.0. Not hosted here; the page links to the Zenodo PDF.'
+    licence_note: 'README: "Text, web pages and video (docs/, paper/, web/, video/, index.html, this README): CC BY 4.0." The Zenodo record (v45) says CC BY 4.0. Not hosted here; the page links to the book PDF at the pinned commit. The Zenodo record still holds v45, not the v46 text.'
     host_copy: false
     versions:
     - version: v45
@@ -1666,21 +1666,31 @@ guides:
       md5: b8850a230a230e655d333120852b331a
       sha256: 25e2503eb45c2830e9ddb54ae03d71bce22306921b14e51fbd5514dc5ec8c7bb
       pages: 1617
-      note: Concept DOI 10.5281/zenodo.24562450. Main text pages 1 to 500, appendix of longer proofs from page 501, index of Lean declarations from page 1497.
+      note: Concept DOI 10.5281/zenodo.24562450. Main text pages 1 to 500, appendix of longer proofs from page 501, index of Lean declarations from page 1497. The only version on Zenodo.
+    - version: v46
+      date: '2026-11-28'
+      url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/
+      file_url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/docs/book.pdf
+      raw: https://github.com/rh-lean-roadmap/rh-lean-roadmap/blob/50ebae812f28746800a1c297346956fbf1c4099e/docs/book.pdf
+      commit: 50ebae812f28746800a1c297346956fbf1c4099e
+      md5: 1de234fc9b9ab2603f60d4ba55971c19
+      sha256: 0d8804eb3bce98e21b9fdfce1db758250dd189be69704ccccefc8eb5fd152e3a
+      pages: 1687
+      note: 'Commit 50ebae81 (28 Nov 21:02:40 UTC, "Book v46: ten outline proofs written out in full"); PDF built 28 Nov 21:00 UTC, 12,301,939 bytes. Zenodo has v45 only (doi 10.5281/zenodo.24623004, concept 10.5281/zenodo.24562450). Main text pages 1 to 500, appendix of longer proofs from page 501, index of Lean declarations from page 1566, bibliography from page 1677. The page links open the same file on the author’s site (rh-lean-roadmap.github.io, sha256 checked identical on 29 Nov); the pinned commit is in raw and commit.'
     status: explains
     status_quote: The text has not been reviewed by a human expert.
-    status_quote_url: https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf#page=7 (About this text)
+    status_quote_url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/docs/book.pdf#page=7 (About this text)
     status_note: The book runs no check of the archive. Its source index is the author's own means of checking the exposition against the archive; it is not a verification of the proof.
-    hub_detail: Several AI models wrote the 1,617-page book from the Lean source and cross-checked it; no human expert has reviewed the text.
+    hub_detail: Several AI models wrote the 1,687-page book from the Lean source and cross-checked it; no human expert has reviewed the text.
     ai_statement:
       kind: written
       quote: Several AI models, including Claude, wrote the text from the Lean source and cross-checked it.
-      url: https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf#page=7 (About this text)
+      url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/docs/book.pdf#page=7 (About this text)
     ai_note: 'The README and homepage do NOT say "No human expert has reviewed the text"; that sentence is not in any pinned source. The nearest wording is on book page 7: "The text has not been reviewed by a human expert." Commit messages mention blind reviews "by three model families" (5509c842), i.e. model reviews, not human ones.'
-    parts_covered: The whole argument of the original archive in mathematical prose, from the five final statements down to the three inputs (window bound, Green, the HypsAlt witness). 500 pages of main text, a 995-page appendix of longer proofs and an index from each numbered statement to the Lean declarations that prove it, with modules and source lines. 65 proofs are given in outline.
-    clusters_basis: Exact Lean declaration names (3,248 rows) and module names (11 rows) found on pages of the pinned PDF, validated against the archive's declaration list. 1,885 rows come from the appendix, 1,374 from the pages of the index of Lean declarations. Page numbers are physical PDF pages.
-    mapping_note: Rows come from the appendix and the index (physical pages 503 to 1606). Main-text pages cite declarations only through the index at the end, so a row's page is the page where the declaration is named, not the numbered statement that it proves.
-    edition_citation: "Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap). Version of 28 Nov 2026. Version read: [45](https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf). Licence: CC BY 4.0."
+    parts_covered: The whole argument of the original archive in mathematical prose, from the five final statements down to the three inputs (window bound, Green, the HypsAlt witness). 500 pages of main text, a 1,065-page appendix of longer proofs and an index from each numbered statement to the Lean declarations that prove it, with modules and source lines. 55 proofs are given in outline.
+    clusters_basis: Exact Lean declaration names (3,248 rows) and module names (11 rows) found on pages of the pinned v46 PDF, validated against the archive's declaration list. 1,878 rows come from the appendix, 1,381 from the pages of the index of Lean declarations. Page numbers are physical PDF pages.
+    mapping_note: Rows come from the appendix and the index (physical pages 503 to 1676). Main-text pages cite declarations only through the index at the end, so a row's page is the page where the declaration is named, not the numbered statement that it proves.
+    edition_citation: 'Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap). Version of 28 Nov 2026. Version read: [46](https://rh-lean-roadmap.github.io/rh-lean-roadmap/docs/book.pdf). The Zenodo record ([10.5281/zenodo.24623004](https://doi.org/10.5281/zenodo.24623004)) is still version 45. Licence: CC BY 4.0.'
     retrieved: '2026-11-29'
 
 # Related site pages for guide entries, keyed by guide slug. A card without a page (tamnd) may be a key and a target:
@@ -1738,27 +1748,48 @@ related_guides:
     pei: Pei’s 23-page roadmap of the proof
     antieau: Antieau’s book on the proof
   pei:
-    rh-lean-roadmap: The 1,617-page roadmap organized by Jizhou Guo
+    rh-lean-roadmap: The 1,687-page roadmap organized by Jizhou Guo
   antieau:
-    rh-lean-roadmap: The 1,617-page roadmap organized by Jizhou Guo
+    rh-lean-roadmap: The 1,687-page roadmap organized by Jizhou Guo
   jin-compact:
     chojecki-sernau: Chojecki’s exposition of the compact edition
   chojecki-sernau:
     chojecki: Chojecki’s exposition of the original archive
     jin-compact: Jin’s manuscript from the compact edition
     naskrecki-sernau: Naskręcki’s compact-edition write-up
+  gargava:
+    dixit: Dixit’s human-readable account of the theta-lift chain
+  dixit:
+    gargava: Gargava’s two-page summary
 
 # Readable source groups linked by the guides that discuss their proof steps.
 readable_group_guides:
-  Main: [sonoda-readable, grh-lean-handbook]
-  New.Reduction: [sonoda-readable, ye-yu, adriazola-sernau, grh-lean-handbook]
-  New.Spanning: [ye-yu, adriazola-sernau, grh-lean-handbook]
-  New.UpperBound: [ye-yu, grh-lean-handbook]
-  New.Congruences: [ye-yu, grh-lean-handbook]
-  New.Determinant: [ye-yu, grh-lean-handbook]
-  New.OneLift: [ye-yu, grh-lean-handbook]
-  New.Derivatives: [ye-yu, adriazola-sernau, grh-lean-handbook]
-  Lib.Analytic: [rubinstein-sernau]
+  Main: [sonoda-readable, grh-lean-handbook, liu-rhythm-of-primes, yutian-li]
+  New.Reduction: [sonoda-readable, ye-yu, adriazola-sernau, grh-lean-handbook, liu-rhythm-of-primes, yutian-li]
+  New.Spanning: [ye-yu, adriazola-sernau, grh-lean-handbook, liu-rhythm-of-primes, yutian-li]
+  New.UpperBound: [ye-yu, grh-lean-handbook, liu-rhythm-of-primes, yutian-li]
+  New.Congruences: [ye-yu, grh-lean-handbook, liu-rhythm-of-primes, yutian-li]
+  New.Determinant: [ye-yu, grh-lean-handbook, liu-rhythm-of-primes, yutian-li]
+  New.OneLift: [ye-yu, grh-lean-handbook, liu-rhythm-of-primes, yutian-li]
+  New.Derivatives: [ye-yu, adriazola-sernau, grh-lean-handbook, liu-rhythm-of-primes, yutian-li]
+  Lib.Analytic: [rubinstein-sernau, liu-rhythm-of-primes, yutian-li]
+  Lib.Weil: [liu-rhythm-of-primes, yutian-li]
+  Lib.General: [liu-rhythm-of-primes, yutian-li]
+  Lib.CM: [liu-rhythm-of-primes, yutian-li]
+  Lib.SiegelWeil: [liu-rhythm-of-primes, yutian-li]
+  Lib.ClassField: [liu-rhythm-of-primes, yutian-li]
+  Lib.Adelic: [liu-rhythm-of-primes, yutian-li]
+  Lib.DiscreteSeries: [liu-rhythm-of-primes, yutian-li]
+  Lib.PadicHodge: [liu-rhythm-of-primes, yutian-li]
+  Lib.GLn: [liu-rhythm-of-primes, yutian-li]
+  Lib.LocalGL: [liu-rhythm-of-primes, yutian-li]
+  New.Appendix: [liu-rhythm-of-primes, yutian-li]
+  Lib.Cyclotomic: [liu-rhythm-of-primes, yutian-li]
+  Lib.GaloisRep: [liu-rhythm-of-primes, yutian-li]
+  Lib.Shimura: [liu-rhythm-of-primes]
+  Lib.PadicComparison: [liu-rhythm-of-primes]
+  New.Main: [liu-rhythm-of-primes, yutian-li]
+  Statements: [liu-rhythm-of-primes, yutian-li]
 
 # Reading guides share the catalogue and page layout. Their source links are
 # editorial references. Original archive map citations stay in the guides above.
@@ -1768,7 +1799,7 @@ hub_guides:
     readable_files:
       unit: a place in the sheets that names the file or one of its declarations
     clusters: [k0173, k0244, k0248, k0403, k0437, k0463, k0466, k0630, k0648, k0650, k0685, k0695, k0701, k0760, k0762, k0768, k0770, k0774, k0779, k0791, k0793, k0798, k0876, k0896, k0903, k0971, k1057, k1087, k1102, k1110, k1112, k1114, k1116, k1117, k1119, k1138, k1141, k1143, k1148, k1165, k1169, k1176, k1183, k1186, k1188, k1193, k1198, k1362, k1363, k1381, k1625, k1628, k1630, k1633, k1636, k1638, k1640, k1642, k1651, k1655, k1660, k1681, k1691, k1703, k1705, k1841, k1896, k1907, k1917, k2273, k2282, k2404, k2440, k2461, k2463, k2467, k2503, k2545, k2571, k2572]
-    clusters_basis: "Exact declaration names in the frozen original-route sheets (identical at 8590e35e and aee295e4); evidence: research/guides/n-1127/nelson-original-map.tsv (re-run at aee295e4: research/guides/staging/nelson-exercises/nelson-original-map.tsv)."
+    clusters_basis: 'Exact declaration names in the frozen original-route sheets (identical at 8590e35e, aee295e4 and 6a72e6a1: the git tree listing of original-route/ has the same 1,119 entries and blob SHAs at aee295e4 and 6a72e6a1); evidence: research/guides/n-1127/nelson-original-map.tsv (re-run at aee295e4: research/guides/staging/nelson-exercises/nelson-original-map.tsv).'
     slug: nelson-exercises
     page: true
     edition: readable
@@ -1784,19 +1815,32 @@ hub_guides:
       photo_url: https://avatars.githubusercontent.com/u/63298781?v=4
       photo_note: "GitHub profile avatar of the account ultronozm, 420 x 420 px PNG, downloaded 29 Nov 2026 (round 5, owner decision: use GitHub avatars for authors with no photo). It is GitHub's auto-generated identicon, not a picture the user set."
     title: GRH via exercises
-    url: https://github.com/ultronozm/grh-workbook/tree/aee295e4c644784335166ab2ce892f9111bfa29c
+    url: https://github.com/ultronozm/grh-workbook/tree/6a72e6a149104835808d8bd4703b9920dcc7d177
     date: '2026-11-25'
-    snapshot_date: '2026-11-28'
+    snapshot_date: '2026-11-29'
     language: English
     licence: CC BY 4.0
     status: explains
     ai_statement:
       kind: written
       quote: The sheets are drafts written and refereed by AI agents.
-      url: https://raw.githubusercontent.com/ultronozm/grh-workbook/aee295e4c644784335166ab2ce892f9111bfa29c/20261125T012000--grh-workbook__guide.org
+      url: https://raw.githubusercontent.com/ultronozm/grh-workbook/6a72e6a149104835808d8bd4703b9920dcc7d177/20261125T012000--grh-workbook__guide.org
     versions:
-      - {version: "commit aee295e4", date: '2026-11-28', url: "https://github.com/ultronozm/grh-workbook/tree/aee295e4c644784335166ab2ce892f9111bfa29c", commit: aee295e4c644784335166ab2ce892f9111bfa29c, note: "Head at 28 Nov 2026 17:50 UTC. Mapped rows come from the frozen original-route sheets, unchanged since 8590e35e."}
-      - {version: "commit 8590e35e", date: '2026-11-27', url: "https://github.com/ultronozm/grh-workbook/tree/8590e35eb9a6e8cd07d546bd5b3b115ebac9672a", commit: 8590e35eb9a6e8cd07d546bd5b3b115ebac9672a, note: "First pin (27 Nov 2026 16:25 UTC)."}
+      - version: commit 6a72e6a1
+        date: '2026-11-29'
+        url: https://github.com/ultronozm/grh-workbook/tree/6a72e6a149104835808d8bd4703b9920dcc7d177
+        commit: 6a72e6a149104835808d8bd4703b9920dcc7d177
+        note: 'Head at 29 Nov 2026 13:25 UTC (the requested 5f8d2872, 11:05 UTC, is an ancestor). 93 sheets (*__workbook.tex); the guide and overview files are byte-identical to aee295e4, so the AI statement is unchanged. STATUS.md has two new entries (29 Nov: symbols recalled where used in 87 sheets; facts stated before the problems that use them in 12 sheets). Mapped rows come from the frozen original-route sheets, unchanged since 8590e35e.'
+      - version: commit aee295e4
+        date: '2026-11-28'
+        url: https://github.com/ultronozm/grh-workbook/tree/aee295e4c644784335166ab2ce892f9111bfa29c
+        commit: aee295e4c644784335166ab2ce892f9111bfa29c
+        note: Head at 28 Nov 2026 17:50 UTC. Mapped rows come from the frozen original-route sheets, unchanged since 8590e35e.
+      - version: commit 8590e35e
+        date: '2026-11-27'
+        url: https://github.com/ultronozm/grh-workbook/tree/8590e35eb9a6e8cd07d546bd5b3b115ebac9672a
+        commit: 8590e35eb9a6e8cd07d546bd5b3b115ebac9672a
+        note: First pin (27 Nov 2026 16:25 UTC).
     detail: Exercise sheets presenting the shorter proof, with models, a flowchart, an overview with a table of the identities between lifts and a first-pass reading path, and a list of statements taken on trust.
     reading: |
       ## Where to start
@@ -1805,10 +1849,10 @@ hub_guides:
 
       ## Edition and scope
 
-      The 28 November snapshot is in English. It follows Sernau’s readable edition at `72fead10`, and cites Rubinstein’s outline among its sources. Parts VI–IX present the whole proof, according to the status file. The earlier route through the original archive is preserved as a frozen snapshot, and the nodes listed on the map come from that snapshot. The workbook explains the proof; it is not an independent verification.
+      The 29 November snapshot is in English. It follows Sernau’s readable edition at `72fead10`, and cites Rubinstein’s outline among its sources. Parts VI–IX present the whole proof, according to the status file. The earlier route through the original archive is preserved as a frozen snapshot, and the nodes listed on the map come from that snapshot. The workbook explains the proof; it is not an independent verification.
     links:
-      - {title: Workbook website, url: "https://ultronozm.github.io/grh-workbook/"}
-      - {title: Pinned status, url: "https://raw.githubusercontent.com/ultronozm/grh-workbook/aee295e4c644784335166ab2ce892f9111bfa29c/STATUS.md"}
+      - {title: "Workbook website", url: "https://ultronozm.github.io/grh-workbook/"}
+      - {title: "Pinned status", url: "https://raw.githubusercontent.com/ultronozm/grh-workbook/6a72e6a149104835808d8bd4703b9920dcc7d177/STATUS.md"}
       - {title: "Original-route snapshot (frozen, source of the map)", url: "https://ultronozm.github.io/grh-workbook/original-route/index.html"}
 
 
@@ -1976,7 +2020,7 @@ hub_guides:
       role_source: https://bnaskrecki.faculty.wmi.amu.edu.pl
     portrait_from: naskrecki
     title: "The condensed Lean proof of RH and GRH: a reading"
-    url: https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/handout.pdf
+    url: https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/handout.pdf
     date: '2026-11-28'
     versions:
       - version: '11'
@@ -1991,25 +2035,32 @@ hub_guides:
         sha256: 8c55ac33e819f15c1dac6c9fa177520aa0ae5c7fd1cc2685c3db5ea3b2a37354
         pages: 1369
         note: Edition 33, commit 94466c30 (28 Nov 2026, 16:14 UTC).
+      - version: '34'
+        date: '2026-11-28'
+        url: https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/handout.pdf
+        sha256: 66339c2428a0d235206eb3ce8f441d5c01fa4b61d27897fdd21012a2a3a6a908
+        md5: dffa04775c21d7cff9a734ebd0ec5f65
+        pages: 1374
+        note: Edition 34, commit 9b3e7d16 (28 Nov 2026, 20:12 UTC). Light reading edition 1,155 pages, sha256 2e2bc53a5a1da4432509bcf980bd67801f32cd7fdd50be71751910fe477d2852, md5 0c0bc154b1a585da21d9398c60466562. Edition 34 adds forward pointers in notes that use a symbol set in a later note; edition 33 renamed 205 symbols and changed page numbers.
     licence: 0BSD (text)
     status: explains
     ai_statement:
       kind: written
       quote: 'Readers: Claude agents (dossiers and structured proofs, checked by rb.py check). Writer: Claude (notes). Second reader: an independent AI reader.'
-      url: https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/handout.pdf (handout page 1, title page)
-    ai_note: Read on the saved edition 33 handout (research/guides/sources/naskrecki-compact-writeup/handout-e33.pdf, sha256 8c55ac33e819f15c1dac6c9fa177520aa0ae5c7fd1cc2685c3db5ea3b2a37354). The staging notes (research/guides/staging/naskrecki-sernau/pin.md) also record the repository README, 'Notes (AI writers, Claude Fable 5.2)', which was not re-read here.
-    detail: Edition 33 is a 1,369-page working draft with a 1,152-page light reading edition that has no Lean links. Its 47 notes cover 24 units of the compact edition at 72fead10 and come with source concordances. The project credits Claude agents for the writing and reports program checks. Human refereeing is pending.
+      url: https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/handout.pdf (handout page 1, title page)
+    ai_note: Read on the saved edition 34 handout (research/guides/sources/naskrecki-compact-writeup/handout-e34.pdf, sha256 66339c2428a0d235206eb3ce8f441d5c01fa4b61d27897fdd21012a2a3a6a908); the sentence is the same on the title page of edition 33. The repository README at 9b3e7d16 (byte-identical to the one at 94466c30) says "Notes (AI writers, Claude Fable 5.2)", "Structured proofs (AI readers, Claude Opus 5.5)" and "not yet refereed by a human".
+    detail: Edition 34 is a 1,374-page working draft with a 1,155-page light reading edition that has no Lean links. Its 47 notes cover 24 units of the compact edition at 72fead10 and come with source concordances. The project credits Claude agents for the writing and reports program checks. Human refereeing is pending.
     reading: |
       ## Where to start
 
-      Begin with the five final theorems (section 0.1, handout page 24), then use the notes to follow their ingredients into the [pinned compact Lean source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact). A separate [concordance for the final theorems](https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/notes/final-theorems/concordance.json) names their files and lines. The [light reading edition](https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/reading/reading-handout.pdf) has the same mathematics without the Lean links.
+      Begin with the five final theorems (section 0.1, handout page 24), then use the notes to follow their ingredients into the [pinned compact Lean source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact). A separate [concordance for the final theorems](https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/notes/final-theorems/concordance.json) names their files and lines. The [light reading edition](https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/reading/reading-handout.pdf) has the same mathematics without the Lean links.
 
       ## Edition and scope
 
       The methods describe automated checks of Lean citations and a separate AI reading of the prose. Naskręcki marks his earlier atlas, guide, 25 November note, book and blueprint as superseded by this write-up. The Explorer’s entry for the [earlier atlas of Alpöge’s original archive](/guides/naskrecki/) keeps its original-archive citations. Earlier editions stay at their commits, for example [edition 11](https://github.com/nasqret/riemann-rev/blob/a2d6c1fa0400fd8b15271d4947a1299d07e4bd1f/writeup/handout.pdf) (1,352 pages).
     links:
-      - {title: Methods and credits, url: "https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/README.md"}
-      - {title: "Light reading edition without Lean links (1,152 pages)", url: "https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/reading/reading-handout.pdf"}
+      - {title: "Methods and credits", url: "https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/README.md"}
+      - {title: "Light reading edition without Lean links (1,155 pages)", url: "https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/reading/reading-handout.pdf"}
 
 
   - id: ye-yu-grh
@@ -2147,16 +2198,21 @@ hub_guides:
     portrait_from: rubinstein-zeta
     title: An outline of the shortened proof of the Riemann Hypothesis
     url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
-    source_label: Version 1.5 PDF (overwritten in place)
+    source_label: Version 1.5.1 PDF (overwritten in place)
     date: '2026-11-27'
     language: English
     status: explains
     licence: none stated
-    licence_note: Staging pin notes (research/guides/staging/rubinstein-outline/pin.md) say none stated in the PDF, the index page or the repository.
+    licence_note: Staging pin notes (research/guides/staging/rubinstein-outline/pin.md) say none stated in the PDF, the index page or the repository. The Hexagon deposit of version 1.5 is labelled CC BY 4.0 on its record page.
     ai_statement:
-      kind: assisted
-      quote: The outline was extracted from the formal proof with the help of the AI models Claude Fable 5.2 and Claude Opus 5.5, Codex Astra 6.2 and Codex Sol 6.1, and Gemini Carbon. I reshaped it, with the goal of creating a study guide to understand the proof in the language of classical analytic number theory wherever possible, and to make the various steps as concrete as possible.
+      kind: written
+      quote: The outline was extracted from the formal proof with the help of the AI models Claude Fable 5.2 and Claude Opus 5.5, Codex Astra 6.2 and Codex Sol 6.1, and Gemini Carbon, and they did most of the writing for this document, though I reshaped it and coaxed them to flesh out or simplify certain parts, with the goal of creating a study guide to understand the proof in the language of classical analytic number theory wherever possible, and to make the various steps as concrete as possible.
       url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf (Background and status, page 3)
+      also:
+        - quote: Primarily AI-generated text
+          url: https://hexagonmath.org/2611.01258v1 (Hexagon's label on the deposit of version 1.5)
+        - quote: 'Human understanding: some parts'
+          url: https://hexagonmath.org/2611.01258v1 (Hexagon's label on the deposit of version 1.5)
     versions:
       - version: '1.5'
         date: '2026-11-27'
@@ -2165,20 +2221,30 @@ hub_guides:
         sha256: 61e10b6c63a00b5f6d2cc4390c2b91a8948991b451970658b935edb8f11073e9
         md5: 6ba6fed11a1e06128bf9fc9a06014b5a
         commit: bed3af51d896201df057f40d9b458c5b7f471410
-        note: 'Title page: "Version 1.5, 27 November 2026". File last-modified 28 Nov 2026 02:51:19 GMT, 670,492 bytes. The author overwrites the PDF at the same URL; the repository commit bed3af51 (28 Nov 02:51 UTC) holds identical bytes.'
-    detail: A 45-page study guide to Sernau’s shortened proof in fifteen steps, written by Rubinstein with Claude, Codex and Gemini. Steps 1–4 reduce RH to a one-sided prime-sum bound; Steps 5–10 deduce it from three theorems, A, B and C, taken from the Lean development; Steps 11–14 outline their proofs without proving them. The author calls it a work in progress.
+        note: 'Title page: "Version 1.5, 27 November 2026". Served at the Waterloo URL until 28 Nov 20:56 GMT (670,492 bytes, last-modified 28 Nov 02:51:19 GMT); the repository commit bed3af51 (28 Nov 02:51 UTC) holds identical bytes. Hexagon 2611.01258v1 (28 Nov, record page: CC BY 4.0) is a deposit of this text: 668,140 bytes, sha256 a7d82f5bdca399c1e0ebd425e9b181375b45b5632892379ed543bfacba0a840f, md5 b9031a327517dfbca49c6602c599ce92, same 45 pages; the text differs from the Waterloo 1.5 PDF only by a "hexagon:2611.01258v1" stamp.'
+        raw: https://github.com/mrubinst/alpoge-claude-rh-explained/blob/bed3af51d896201df057f40d9b458c5b7f471410/rh-outline.pdf
+      - version: 1.5.1
+        date: '2026-11-28'
+        url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
+        pages: 45
+        sha256: b0d67b60d9a360aec7b76cf4bf0cc7a8a4a85ae118a0a633f2d4fca73c9f3049
+        md5: d9504381e1c1f4e0d99fe7ff7c7b7cd3
+        commit: 9b802f387cdc678209c16d504ab11c6066188e43
+        note: 'Title page: "Version 1.5.1, 27 November 2026". File last-modified 28 Nov 2026 20:56:09 GMT (PDF built 28 Nov 19:56 UTC), 670,606 bytes. Repository commit 9b802f38 (28 Nov 20:58:19 UTC, "Outline v1.5.1: revised acknowledgement of AI assistance") holds identical bytes (git blob a4653bad486ae37c9e32d16161a010f10d64e09a). Against 1.5 the text differs in two places only: the version stamp, and the AI paragraph on page 3 (adds "and they did most of the writing for this document, though I reshaped it and coaxed them to flesh out or simplify certain parts"). The author’s index page still reads "version 1.5".'
+    detail: A 45-page study guide to Sernau’s shortened proof in fifteen steps. Rubinstein says Claude, Codex and Gemini models extracted it from the formal proof and did most of the writing, and that he reshaped it. Steps 1–4 reduce RH to a one-sided prime-sum bound; Steps 5–10 deduce it from three theorems, A, B and C, taken from the Lean development; Steps 11–14 outline their proofs without proving them. The author calls it a work in progress.
     reading: |
       ## Where to start
 
-      Read the one-page outline of the fifteen steps on pages 1–2, then Steps 9–10 (the main inequality and the exponent 1/2) to see how Theorems A, B and C fit together. Steps 1–3 are proved in the paper, Step 4 is outlined, and Steps 11–14 outline the proofs of the three theorems without proving them. The appendix works three small numerical examples. Step 4 points to `Lib/Analytic/QuadraticTwist.lean`, which is linked below at the pinned commit; the Explorer’s [route from Main](/sernau/route/) leads into the same readable edition.
+      Read the one-page outline of the fifteen steps on pages 1–2, then Steps 9–10 (the main inequality and the exponent 1/2) to see how Theorems A, B and C fit together. Steps 1–3 are proved in the paper, Step 4 is outlined, and Steps 11–14 outline the proofs of the three theorems without proving them. The appendix works three small numerical examples. Step 4 points to `Lib/Analytic/QuadraticTwist.lean` (page 9), which is linked below at the pinned commit; the Explorer’s [route from Main](/sernau/route/) leads into the same readable edition.
 
       ## Edition and scope
 
-      The paper follows Sernau’s shortened proof (`lsernau/grh-lean`) and states no commit. Its one file path, `Lib/Analytic/QuadraticTwist.lean`, is in the readable `grh/` project at `72fead10`; the paper also says the author rebuilt both the readable and the compact editions. It is not an independent verification: it takes the three theorems from the formal proof. For Rubinstein’s machine checks of the Lean proofs, see [Rubinstein’s independent checks at Waterloo](/guides/rubinstein-check/) and [verification of the shorter editions](/status/#shorter-editions). His longer guide to the original archive for the zeta function is [here](/guides/rubinstein-zeta/). The PDF is overwritten in place; this page records the 27 November version 1.5.
+      The paper follows Sernau’s shortened proof (`lsernau/grh-lean`) and states no commit. Its one file path, `Lib/Analytic/QuadraticTwist.lean`, is in the readable `grh/` project at `72fead10`; the paper also says the author rebuilt both the readable and the compact editions. It is not an independent verification: it takes the three theorems from the formal proof. For Rubinstein’s machine checks of the Lean proofs, see [Rubinstein’s independent checks at Waterloo](/guides/rubinstein-check/) and [verification of the shorter editions](/status/#shorter-editions). His longer guide to the original archive for the zeta function is [here](/guides/rubinstein-zeta/). The PDF is overwritten in place; this page records version 1.5.1 (title page dated 27 November 2026, file rebuilt 28 November). The only change from version 1.5 is the version stamp and a longer statement about the use of AI. The [Hexagon deposit 2611.01258v1](https://hexagonmath.org/2611.01258v1) of 28 November is a fixed copy of version 1.5, so it carries the shorter AI statement.
     links:
-      - {title: "Version 1.5 PDF (45 pages)", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"}
+      - {title: "Version 1.5.1 PDF (45 pages)", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"}
       - {title: "LaTeX source", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.tex"}
-      - {title: "Repository at the pinned commit", url: "https://github.com/mrubinst/alpoge-claude-rh-explained/tree/bed3af51d896201df057f40d9b458c5b7f471410"}
+      - {title: "Repository at the pinned commit", url: "https://github.com/mrubinst/alpoge-claude-rh-explained/tree/9b802f387cdc678209c16d504ab11c6066188e43"}
+      - {title: "Hexagon 2611.01258v1, fixed copy of version 1.5 (28 Nov)", url: "https://hexagonmath.org/2611.01258v1"}
       - {title: "Step 4 file, pinned (QuadraticTwist.lean)", url: "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean"}
 
   - id: adriazola-readable
@@ -2229,9 +2295,162 @@ hub_guides:
 
       ## Edition and scope
 
-      This is the author’s manuscript for Sernau’s readable edition. His [297-page manuscript for the original archive](/guides/adriazola/) has its own page, with the Explorer’s map citations. The repository’s separate 73-page manuscript, which the author calls conditional and not independently verified, is not listed here.
+      This is the author’s manuscript for Sernau’s readable edition. His [297-page manuscript for the original archive](/guides/adriazola/) has its own page, with the Explorer’s map citations. The repository’s separate 73-page manuscript, *On Alpöge’s Proof of the Riemann Hypothesis* (28 November), is linked below as companion reading. The author calls it conditional on its landmines and not independently verified, and the Explorer does not map it to nodes.
     links:
       - {title: "Theorem 1.1 and Hypothesis S, page 2", url: "https://raw.githubusercontent.com/jimjamzola/RH-Alpoge-Reconstruction/c062bca17a28940ea2d203b3c629f784158457ed/canonical/main.pdf#page=2"}
       - {title: "Appendix E, page 83 (open construction hypotheses)", url: "https://raw.githubusercontent.com/jimjamzola/RH-Alpoge-Reconstruction/c062bca17a28940ea2d203b3c629f784158457ed/canonical/main.pdf#page=83"}
       - {title: "Repository README at the pinned revision", url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/c062bca17a28940ea2d203b3c629f784158457ed/README.md"}
       - {title: "LaTeX source (canonical/)", url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/c062bca17a28940ea2d203b3c629f784158457ed/canonical"}
+      - {title: "Zenodo record of the repository, release v2026-11-28 (doi:10.5281/zenodo.24642418)", url: "https://doi.org/10.5281/zenodo.24642418"}
+    companion_reading:
+      title: On Alpöge’s Proof of the Riemann Hypothesis (73 pages, 28 November 2026)
+      url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bb26c706899e6ca66facfe5fde6b586009c2350/JustRH/main.pdf
+      description: 'A shorter readable account in the same repository, for the Riemann zeta function, with the steps it leaves out marked as landmines. The author writes: “Until then the manuscript is conditional on its landmines, and it has not been independently verified.” It is also on Zenodo, as a snapshot of the whole repository (doi:10.5281/zenodo.24642418). The Explorer does not map it to nodes.'
+  - id: liu-rhythm-of-primes
+    trust_tier: 2
+    slug: liu-rhythm-of-primes
+    page: true
+    edition: readable
+    author:
+      name: Vincent Liu
+      name_source: https://doi.org/10.5281/zenodo.24593828
+      home: https://orcid.org/0009-0000-8718-222X
+      order_group: 2
+    title: The Rhythm of Primes
+    url: https://doi.org/10.5281/zenodo.24593828
+    date: '2026-11-27'
+    language: English
+    format: pdf
+    status: explains
+    status_quote: This exposition has not been refereed; where it and the Lean development differ, the development is authoritative.
+    status_quote_url: https://doi.org/10.5281/zenodo.24593828 (page 6, section 1.4)
+    licence: CC BY 4.0
+    licence_note: Paper CC BY 4.0 (LICENSE, Zenodo record). Quoted Lean extracts remain Apache-2.0 (NOTICE).
+    versions:
+      - version: 1.0.0
+        date: '2026-11-27'
+        url: https://zenodo.org/records/24593828
+        file_url: https://zenodo.org/records/24593828/files/The-Rhythm-of-Primes.pdf
+        commit: 6baeb5413dd22a21a3e2e603b988b37eae729e8a
+        doi: 10.5281/zenodo.24593828
+        local: research/guides/sources/liu-rhythm-of-primes/liu-rhythm-of-primes-v1.0.0.pdf
+        md5: c7a589e9c87c0757ac298cf9c176c502
+        sha256: 363684d2072c9df1435d58d13fb57e3b7cf289746d1dd5f4df85838cd1696d77
+        pages: 497
+        note: Zenodo file The-Rhythm-of-Primes.pdf, 3,551,207 bytes; identical to paper/ in the GitHub commit. The PDF has 497 pages; the title and Hexagon say 496 (not reconciled).
+    ai_statement:
+      kind: assisted
+      quote: WiseMotif.ai is an AI-native company, and its research and development are carried out with AI assistance throughout. The author designed the overall framework of the paper; AI tools assisted with the drafting and with the collation of the literature. The author has reviewed the entire text and is responsible for the whole of it.
+      url: https://doi.org/10.5281/zenodo.24593828 (page 491, "Use of AI"; the same text is in the README at 6baeb541)
+    ai_note: Quote is the PDF p. 491 paragraph, identical to the README "Use of AI" section at 6baeb541. Re-read from this commit, not copied from another entry. The Hexagon deposit fields ("A mix of human-written and AI-generated text") were not re-read for this staging; they are in the vetting note.
+    detail: A 497-page exposition of the proof, by Vincent Liu, dated 27 November 2026 (v1.0.0, Zenodo DOI 10.5281/zenodo.24593828). It sets out the argument in six parts and ties each numbered statement to the Lean declarations of Sernau’s readable edition. The author says AI tools assisted with the drafting and that he reviewed the whole text. He also says the exposition has not been refereed and that the Lean development is authoritative where they differ.
+    reading: |
+      ## Where to start
+
+      Read Section 1.4 on page 6 for the author’s own account of the formalisation and of what his exposition is, then Section 2.1 (pages 7–12), which lays out the chain of the proof in a figure and a table, with the section of each part. Appendix C (page 484) lists the Lean modules for each section, and the author’s [full anchors table](https://github.com/AlienMuse/the-rhythm-of-primes/blob/6baeb5413dd22a21a3e2e603b988b37eae729e8a/supplement/lean-anchors.md) gives, for 677 numbered statements and displays, the PDF page, the Lean declarations and their modules. Appendix E (page 490) is the author’s record of his rebuild of the readable edition, with logs and source hashes in the repository’s [`verification/` folder](https://github.com/AlienMuse/the-rhythm-of-primes/tree/6baeb5413dd22a21a3e2e603b988b37eae729e8a/verification).
+
+      ## Edition and scope
+
+      The paper’s full title is *The Rhythm of Primes: On the Formally Verified Proof of the Generalized Riemann Hypothesis for Dirichlet L-functions*. The paper follows Sernau’s readable `grh/` project. It states no `grh-lean` commit, but the hashes of `Statements.lean` and `Main.lean` that the author records match the files at [`72fead10`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh), the revision this site pins. For the Explorer’s walkthrough from the classical statement back to Dirichlet GRH, open the [route from Main](/sernau/route/).
+    links:
+      - {title: "Paper (PDF, Zenodo v1.0.0)", url: "https://zenodo.org/records/24593828/files/The-Rhythm-of-Primes.pdf"}
+      - {title: "Section 1.4, formalisation and status, page 6", url: "https://zenodo.org/records/24593828/files/The-Rhythm-of-Primes.pdf#page=6"}
+      - {title: "Appendix E, record of the author’s rebuild, page 490", url: "https://zenodo.org/records/24593828/files/The-Rhythm-of-Primes.pdf#page=490"}
+      - {title: "Lean anchors table (677 statements)", url: "https://github.com/AlienMuse/the-rhythm-of-primes/blob/6baeb5413dd22a21a3e2e603b988b37eae729e8a/supplement/lean-anchors.md"}
+      - {title: "Repository at the pinned commit", url: "https://github.com/AlienMuse/the-rhythm-of-primes/tree/6baeb5413dd22a21a3e2e603b988b37eae729e8a"}
+  - id: li-dirichlet-grh
+    trust_tier: 2
+    slug: yutian-li
+    page: true
+    edition: readable
+    author:
+      name: Yutian Li
+      name_source: https://raw.githubusercontent.com/yutianlee/dirichlet-grh-exposition/7aec823f60240df4a1f3797fb7e4b3a188bae370/dirichlet_grh_exposition.pdf
+      name_note: Name and email on the title page of the PDF and in the README byline. The work states no affiliation or role.
+      home: https://github.com/yutianlee
+      order_group: 2
+    title: 'Alpöge’s proof of the generalized Riemann hypothesis for Dirichlet L-functions: a detailed exposition'
+    url: https://github.com/yutianlee/dirichlet-grh-exposition/blob/7aec823f60240df4a1f3797fb7e4b3a188bae370/dirichlet_grh_exposition.pdf
+    date: '2026-11-29'
+    language: English
+    format: pdf
+    status: explains
+    licence: No licence stated in the repository
+    licence_note: The repository has no LICENSE file (GitHub reports none). Not hosted here.
+    versions:
+      - date: '2026-11-29'
+        pages: 660
+        commit: 7aec823f60240df4a1f3797fb7e4b3a188bae370
+        sha256: 21fe26741be6439f6527435a7404aa65159b84e210bf51f40a955ec8a26d8100
+        md5: 725ed9f58aafb740763477b1ce430159
+        note: dirichlet_grh_exposition.pdf at the pinned commit, dated 29 November 2026 on the title page. An earlier 665-page copy, v1 of 28 November, is on Hexagon (2611.01264v1).
+        local: research/guides/sources/li-dirichlet-grh/dirichlet_grh_exposition-7aec823.pdf
+    ai_statement:
+      kind: assisted
+      quote: The author used ChatGPT (OpenAI) to draft and revise this exposition, explore shorter arguments, and compare the written proofs with the cited Lean sources.
+      url: https://raw.githubusercontent.com/yutianlee/dirichlet-grh-exposition/7aec823f60240df4a1f3797fb7e4b3a188bae370/dirichlet_grh_exposition.pdf (page 4, "Use of AI.")
+    ai_note: 'Statement is on PDF page 4, in the Introduction. The README says nothing about AI. The PDF and README state nothing about human review or checking (searched both for refereed, checked, verified, reviewed): no status_quote.'
+    detail: A 660-page exposition, in conventional mathematics, of Alpöge’s argument for the generalized Riemann hypothesis for Dirichlet L-functions, dated 29 November 2026. Each written proof ends with a pointer to the Lean code in Sernau’s readable edition at revision 72fead10, and the author says where the written and formal arguments differ. The author says he used ChatGPT to draft and revise the text and to compare the proofs with the cited Lean sources.
+    reading: |
+      ## Where to start
+
+      The author’s own route is the proof of Theorem 1.1 in Section 7.4 on page 25, which deduces Dirichlet GRH from a determinant bound. The notation guide is on page 7. Section 6.2 (pages 19–20) applies the two moment estimates, and Figure 1 on page 4 gives a diagram of the whole argument. Parts I and II (pages 8–25) assemble the proof. Parts III to VI (pages 26–654) supply the supporting arithmetic, and Appendix A on page 655 lists the classical theorems used and the exact revisions of the Lean sources.
+
+      ## Edition and scope
+
+      Each proof carries a Lean note. The author labels one kind “Lean, comparison” (where the written and formal arguments differ) and another “Lean, formal context” (the formal result a written step contributes to). The PDF links 2,384 places in the [pinned readable Lean source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh), most of them in New/Congruences, New/Spanning, New/UpperBound, New/Determinant, New/OneLift and New/Reduction. The README also links the community Lean repository at revision d1a89786.
+
+      The repository has no licence, so the Explorer links to it and does not host a copy. An earlier 665-page copy is on Hexagon (see the links below); the GitHub file is the newer, shorter version.
+    links:
+      - {title: "Proof of Theorem 1.1, Section 7.4, page 25", url: "https://raw.githubusercontent.com/yutianlee/dirichlet-grh-exposition/7aec823f60240df4a1f3797fb7e4b3a188bae370/dirichlet_grh_exposition.pdf#page=25"}
+      - {title: "Appendix A, page 655 (classical theorems and Lean revisions)", url: "https://raw.githubusercontent.com/yutianlee/dirichlet-grh-exposition/7aec823f60240df4a1f3797fb7e4b3a188bae370/dirichlet_grh_exposition.pdf#page=655"}
+      - {title: "Repository README at the pinned revision", url: "https://github.com/yutianlee/dirichlet-grh-exposition/blob/7aec823f60240df4a1f3797fb7e4b3a188bae370/README.md"}
+      - {title: "LaTeX source at the pinned revision", url: "https://github.com/yutianlee/dirichlet-grh-exposition/blob/7aec823f60240df4a1f3797fb7e4b3a188bae370/dirichlet_grh_exposition.tex"}
+      - {title: "Earlier copy on Hexagon (2611.01264v1, 665 pages, 28 November)", url: "https://hexagonmath.org/2611.01264v1"}
+  - id: gargava-summary
+    trust_tier: 1
+    slug: gargava
+    page: true
+    edition: original
+    author:
+      name: Nihar Prakash Gargava
+      name_source: https://nihargargava.com/
+      name_note: The blog page has no byline. Name, post and employer are from his own home page, which links his wiki ("I write this wiki"). The Polymath Zulip "Human-written links" post, handle "Nihar", links the blog.
+      home: https://nihargargava.com/
+      role: Postdoctoral researcher in Mathematics, Institut de Mathématiques d’Orsay, Université Paris-Saclay
+      role_source: https://nihargargava.com/
+      order_group: 1
+    title: Summarizing the Riemann hypothesis
+    url: https://nihargargava.com/wiki/diary/2026-11-28.html
+    source_label: Blog post
+    date: '2026-11-28'
+    snapshot_date: '2026-11-29'
+    language: English
+    format: web
+    status: explains
+    ai_statement:
+      kind: assisted
+      quote: It is totally written with my fingers, but I use AI as a learning tool. The way I do that is by writing some stuff that I could pick up and asking AI to review with it, in particular, to see if matches the local downloads and the lean proofs.
+      url: https://nihargargava.com/wiki/diary/2026-11-28.html (introduction)
+    ai_note: 'Owner called it human-written. The label "AI-assisted (author''s statement)" will show with the quote beside it. The owner kept the label and quote (29 Nov).. Searched: this page, the landing page rh_proof.html and the home page; the home page says an asterisk marks AI-assisted mathematics, and none is attached to this page.'
+    versions:
+      - version: snapshot 29 Nov 2026
+        date: '2026-11-29'
+        url: https://nihargargava.com/wiki/diary/2026-11-28.html
+        local: research/guides/sources/gargava-summary/diary-2026-11-28.html
+        sha256: 09e7f7e0a966643f9124d516bcdc02011ace1dcd7ccf181a4206a301dc5b32f1
+        md5: c924fde5b82c8901da4655d612ae6573
+        note: 'The page is edited in place and has no commit, DOI or version number. Pin: sha256 above, 15,938 bytes, Last-Modified Sun, 29 Nov 2026 02:06:20 GMT; the page footer reads "This page was updated on November 29, 2026."'
+    detail: A two-page orientation by a number theorist at Orsay, written by hand. It runs from Chebyshev’s binomial argument and Stepanov’s method to the Gram-determinant bound and the chain of unitary-group theta lifts, with short notes on Hermitian spaces, integral structure and automorphic forms. The author says he uses AI only to review his drafts, and calls the notes a personal project; the page is edited in place.
+    reading: |
+      ## Where to start
+
+      Read the "Super quick summary of the proof" first: it is the whole argument in a page, from Chebyshev’s count of primes in the central binomial coefficient to Hadamard’s inequality for a Gram determinant. The sections after it unpack the terms: Hermitian spaces, the integral structure, automorphic forms and the Weil representation. The last two are unfinished, and he marks the definition of automorphic forms as technical and due to be cleaned up.
+
+      ## Edition and scope
+
+      The page names no edition and cites no Lean file or line, so the Explorer does not map it to any part of the proof. It is a personal summary, not a verification and not a check of the Lean code. This page records the version of 29 November 2026; the author edits it in place and says more detail will go into his wiki. For a longer account of the same chain of theta lifts (written with Claude), see [Dixit’s account](/guides/dixit/); to follow the Lean argument itself, use the Explorer’s [route through the original archive](/route/).
+    links:
+      - {title: "Blog post, 29 Nov 2026 version", url: "https://nihargargava.com/wiki/diary/2026-11-28.html"}
+      - {title: "Author’s wiki landing page", url: "https://nihargargava.com/wiki/rh_proof.html"}
+      - {title: "Author’s home page", url: "https://nihargargava.com/"}

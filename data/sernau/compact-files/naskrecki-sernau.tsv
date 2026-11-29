@@ -1,4 +1,4 @@
-# Source: handout.pdf of edition 33 (commit 94466c30, 1,369 pages), research/guides/sources/naskrecki-compact-writeup/handout-e33.pdf; compact source at 72fead10
+# Source: handout.pdf of edition 34 (commit 9b3e7d16, 1,374 pages), research/guides/sources/naskrecki-compact-writeup/handout-e34.pdf; compact source at 72fead10
 # basis link: hyperlink to the file at 72fead10 (count = links; a link wrapped over two lines counts once). basis declaration: exact full declaration name in the text, unique in the compact tree, file not linked (count = mentions)
 module	count	basis
 New.Data.Different	158	link

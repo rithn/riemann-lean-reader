@@ -51,7 +51,9 @@ overview:
     importer: Main
     line: 2
   - module: Main
-  outsideReadings: []
+  outsideReadings:
+  - liu-rhythm-of-primes
+  - yutian-li
 files:
   Statements:
     group: Statements
