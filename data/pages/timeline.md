@@ -8,12 +8,12 @@ target_queries:
   - riemann hypothesis timeline
   - when was the riemann hypothesis proved
   - riemann hypothesis proof date
-as_of: "28 Nov 2026"
+as_of: "29 Nov 2026"
 ---
 
 # Timeline of the Riemann hypothesis
 
-*As of 28 Nov 2026. Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
+*As of 29 Nov 2026. Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
 
 **Riemann stated the hypothesis in 1859. Levent Alpöge released a Lean proof on 20 Nov 2026, and the Lean FRO and the Mathlib Initiative certified it on 21 Nov.**
 
@@ -101,5 +101,9 @@ For the current state, see [/status/](/status/).
 ## 27 Nov 2026 · Coverage on X {#nov-27}
 
 - **27 Nov.** X covered the compact-edition checks in [Independent Checks Confirm AI-Assisted Riemann Hypothesis Proof in Lean](https://x.com/i/trending/2126251902145069527) (about 4,000 posts).
+
+## 28 Nov 2026 · Community `main` kernel-replay fix {#nov-28}
+
+- **28 Nov, 13:53 UTC.** PR #8358 merges into `main`, the community repository’s maintenance branch, and issue #7560 is closed. The issue, opened on 26 Nov at 12:54 UTC, reported that since PR #5768 a stock kernel replay of the export of `main` failed with “deep recursion detected”. Contributors report that after the fix stock `leanchecker`, nanoda, con-leche and con-ron accept the export of `main`; the latest such report in the issue is from 28 Nov at 19:59 UTC, and we have not rerun it. The failure never affected the original archive (`40e56bab`) or Sernau’s `72fead10`, which MIT and Waterloo checked. [PR #8358](https://github.com/leanprover-community/riemann-hypothesis/pull/8358) · [Issue #7560](https://github.com/leanprover-community/riemann-hypothesis/issues/7560) · [Replay report, 28 Nov 19:59 UTC](https://github.com/leanprover-community/riemann-hypothesis/issues/7560#issuecomment-7244957254)
 
 For coverage and expert reactions, see [press](/press/). For the numbers, see [the proof in numbers](/proof-in-numbers/).

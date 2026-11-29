@@ -11,7 +11,7 @@ target_queries:
   - claude checked claude riemann proof
   - how does lean verify a proof
   - lean kernel soundness
-as_of: "26 Nov 2026"
+as_of: "29 Nov 2026"
 fold_sections:
   - lean-statements
   - checker-implementations
@@ -22,7 +22,7 @@ fold_sections:
 
 Independent programs accepted the exported Lean proof. Separate checks matched its main theorem to Mathlib’s definition of the Riemann hypothesis. [Joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
 
-*Verification reports as of 26 November 2026. The four checks below explain the original archive’s certification. The two Sernau rewrites have their own independent results and a compact build walkthrough. [Verification status](/status/) · [Compact walkthrough](#verify-compact)*
+*Verification reports as of 26 November 2026, plus one contributor’s report of 29 November under [Who ran the checks?](#who-ran-the-checks). The four checks below explain the original archive’s certification. The two Sernau rewrites have their own independent results and a compact build walkthrough. [Verification status](/status/) · [Compact walkthrough](#verify-compact)*
 
 ## What Lean checks {#what-lean-checks}
 
@@ -83,6 +83,7 @@ The checks ran on an "inert export of the proof, out of reach of hypothetical ma
 
 - The checks were run by named people at several universities and by independent programs. Sutherland's page publishes file sizes and hashes, so anyone can confirm they are checking the same proof. ([Sutherland](https://math.mit.edu/~drew/grh/))
 - Sutherland and Rubinstein both used Claude Code to help run their checks. The verdict comes from the checker programs.
+- One contributor, jsp244, re-checked the original archive and reported it on 29 Nov in [issue #10689](https://github.com/leanprover-community/riemann-hypothesis/issues/10689) of the community repository. The report says a sandboxed, offline build from source (2 days 22 hours) produced all 175,187 of 175,187 `.olean` files byte-identical to [MIT’s list](https://math.mit.edu/~drew/grh/), and that `con-leche --olean --compare`, run on the compiled files, accepted all five theorems. This is one person’s report, and the issue had no replies on 29 Nov. It did not compare an export hash: the export step ran out of memory, so there is no export-based check from this run.
 - Scott Aaronson wrote on 20 Nov: "I note that, so far, not one of the AI results with Lean certificates has needed to be retracted (while several without Lean certificates have needed to be)." ([Aaronson](https://scottaaronson.blog/?p=10344))
 
 Buzzard wrote on 12 Nov: "There may in theory be more soundness bugs in Lean’s kernel. However, this does not matter." His reason is that there are many independent kernels. Aaronson says Lean "still has issues, from kernel bugs ... to uncertain soundness of the underlying type theory". He adds: "I see zero indications that that’s happening right now."

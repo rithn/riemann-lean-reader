@@ -21,6 +21,8 @@ as_of: "29 Nov 2026"
 
 ## What changed
 
+- **28 November 2026.** A kernel-replay failure on the community repository’s `main` branch (issue #7560, opened 26 Nov) was fixed by PR #8358, merged at 13:53 UTC. Contributors report that stock `leanchecker`, nanoda, con-leche and con-ron now accept `main`. It never affected the original archive or Sernau’s pinned `72fead10`. [Dated details](/timeline/#nov-28)
+
 - **27 November 2026.** Sutherland reported that paranoid Comparator accepted a Lean equivalence between RH and Schoenfeld’s explicit bound, and the bound derived using the compact edition. The checks finished on 26 November. [MIT report](https://math.mit.edu/~drew/shortgrh/#schoenfeld) · [Dated details](/timeline/#nov-26)
 
 - **26 November 2026.** Andrew Sutherland reported full paranoid Comparator passes for both of Luke Sernau’s shorter editions. [MIT results](https://math.mit.edu/~drew/shortgrh/) · [Shorter-edition checks](#shorter-editions)
@@ -104,6 +106,8 @@ The joint statement covers the Riemann hypothesis. Sutherland's checks also cove
 
 As of 24 Nov 2026 we have found no announcement of a refereed paper on the proof. Alpöge's four-page note is his only write-up so far; he says he intends "to write it properly". The Clay Millennium Prize rules require a solution to be published in a qualifying outlet, at least two years to pass after publication, and general acceptance in the mathematics community. ([note](https://alpo.ge/remark.pdf), [Clay rules](https://www.claymath.org/millennium-problems/rules/), [rules in full, §4 and §6](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf))
 
+As of 29 Nov 2026, Clay’s [Riemann Hypothesis problem page](https://www.claymath.org/millennium/riemann-hypothesis/) is labelled “Active”, and Clay’s [news page](https://www.claymath.org/news/) has no item newer than 11 Sep 2026.
+
 ## What Alpöge has said since the release
 
 On 23 Nov Alpöge posted on X that "250,000+ pages was a joke guys!" and that "The Lean is full of garbage obviously, but compiles". ([post](https://x.com/__alpoge__/status/2124987173439209561)) We do not use 250,000 pages as the length of the proof. On 24 Nov he added: "People seem to be reading this as me saying there’s something wrong with the proof. I’m pretty confused. No? It literally checked out days ago?" ([post](https://x.com/__alpoge__/status/2125062170207457583))
@@ -139,7 +143,7 @@ Three examples; the rest are on [guides](/guides/).
 
 - [Alpöge's note (PDF)](https://alpo.ge/remark.pdf) and [home page](https://alpo.ge/)
 - [Joint statement by the Lean FRO and the Mathlib Initiative](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
-- [Community repository](https://github.com/leanprover-community/riemann-hypothesis) and its [verification notes](https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md)
+- [Community repository](https://github.com/leanprover-community/riemann-hypothesis) and its [verification notes](https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md). Its `main` branch is the community’s maintenance branch, based on Sernau’s readable edition. From PR #5768 it failed a stock kernel replay of its export ([issue #7560](https://github.com/leanprover-community/riemann-hypothesis/issues/7560)). The fix, [PR #8358](https://github.com/leanprover-community/riemann-hypothesis/pull/8358), merged on 28 Nov at 13:53 UTC and the issue is closed. Contributors report that stock `leanchecker`, nanoda, con-leche and con-ron accept `main` since the fix; we have not rerun these checks. The failure never affected the original archive (`40e56bab`) or Sernau’s `72fead10`, which MIT and Waterloo checked.
 - [Sutherland's verification files (MIT)](https://math.mit.edu/~drew/grh/)
 - [Rubinstein's check (Waterloo)](https://mrubinst.github.io/grh-lean-verification/) and [working guide](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
 - [Toledo's audit](https://carlostoledo.co/reports/alpoge-grh.html) (independent, last updated 24 Nov 2026 at 10:27 UTC) and the [MathOverflow thread on trust assumptions](https://mathoverflow.net/questions/518109/after-the-lean-verification-of-the-riemann-hypothesis-proof-what-residual-trust)
