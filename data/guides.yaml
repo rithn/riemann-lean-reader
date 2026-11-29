@@ -1639,7 +1639,10 @@ guides:
       role: Organizer of the project; the text was written by AI models
       role_source: https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf#page=7 (About this text)
       order_group: 2
-      photo: null
+      photo: data/guide-photos/rh-lean-roadmap-homepage.jpg
+      photo_source: https://aster2024.github.io/
+      photo_url: https://aster2024.github.io/images/avatar.jpg
+      photo_note: "The portrait on Jizhou Guo's own home page ('Jizhou Guo - Homepage'), 1400 x 1400 px JPEG, saved 29 Nov 2026 (research/guides/sources/guo-photo-r7/, sha256 76b487be4d828f036723cf8e61e580433cd5d4a7d40b533842f3bef2fdabb7c9), shown at 420 px. The link to the roadmap: the GitHub account aster2024 is the repository's only contributor (2 commits, authored 'Jizhou Guo'), its profile name is 'Jizhou Guo' and its blog field is that home page, and the home page links the X account @TheOsmanthus, the account he replied from on 28 Nov."
     title: 'The Riemann hypothesis and GRH for Dirichlet L-functions: a readable account of the Lean proof in Alpöge’s archive'
     url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/
     type: Book (1,617 pages)
@@ -1855,7 +1858,11 @@ hub_guides:
     slug: sonoda-readable
     page: true
     edition: readable
-    author: Sho Sonoda
+    author:
+      name: Sho Sonoda
+      name_source: https://shosonoda.github.io/lean-rh-alpoge/grh-proof.html
+      name_note: "The guide page and the methods page read 'Author: Sho Sonoda (RIKEN / CyberAgent)'. His home page (https://sites.google.com/view/shosonoda/) gives the same name, the same RIKEN email address, and links this guide's site (lean-rh-alpoge). Saved copies of both pages: research/guides/sources/sonoda-r7/ (29 Nov 2026)."
+      home: https://sites.google.com/view/shosonoda/
     title: Readable edition analysis
     url: https://shosonoda.github.io/lean-rh-alpoge/grh-proof.html
     date: '2026-11-26'
@@ -1960,7 +1967,13 @@ hub_guides:
     slug: naskrecki-sernau
     page: true
     edition: compact
-    author: Bartosz Naskręcki
+    author:
+      name: Bartosz Naskręcki
+      name_source: https://bnaskrecki.faculty.wmi.amu.edu.pl
+      name_note: 'Same author mapping as the original-archive entry naskrecki-riemann-rev: his faculty home page reads ''Dr. Bartosz Naskręcki''; the repository LICENSE reads ''Copyright (c) 2026 Bartosz Naskręcki'' and the commits are authored ''Bartosz Naskręcki''; the GitHub account nasqret has that profile name and his faculty page as its blog.'
+      home: https://bnaskrecki.faculty.wmi.amu.edu.pl
+      role: Dr., Faculty of Mathematics and Computer Science, Adam Mickiewicz University, Poznań
+      role_source: https://bnaskrecki.faculty.wmi.amu.edu.pl
     portrait_from: naskrecki
     title: "The condensed Lean proof of RH and GRH: a reading"
     url: https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/handout.pdf

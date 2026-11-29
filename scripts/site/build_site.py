@@ -3352,9 +3352,11 @@ for g, reading in guide_readings:
     elif g['edition'] == 'compact':
         content += f'<p class="meta gzero">{H(G_NO_FILES)}</p>'
         md += f'\n{G_NO_FILES}\n'
-    if g['own_photo'] and g['photo_source'] and g['ph96']:
-        content += f'<p class="meta gcredit">Photo: <a href="{H(g["photo_source"])}">{H(_host(g["photo_source"]))}</a></p>'
-        md += f'\nPhoto: {g["photo_source"]}\n'
+    if g['photo_source'] and g['ph96']:   # an own photo or one borrowed with portrait_from: credit the source entry's photo_source
+        psrcs = [x for x in (g['photo_source'], g['photo_source_also'] if g['ph96b'] else None) if x]
+        content += (f'<p class="meta gcredit">{"Logos" if len(psrcs) > 1 else "Photo"}: '
+                    + ', '.join(f'<a href="{H(x)}">{H(_host(x))}</a>' for x in psrcs) + '</p>')
+        md += f'\n{"Logos" if len(psrcs) > 1 else "Photo"}: {", ".join(psrcs)}\n'
     guide_page(g, edition, meta_desc(f'{g["name"]}. {g["detail"]}'), meta, acts, content, md)
 
 # ---------- text list of original clusters by distance
