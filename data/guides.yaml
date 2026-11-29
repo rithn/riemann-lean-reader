@@ -1764,7 +1764,6 @@ hub_guides:
     trust_tier: 1
     readable_files:
       unit: a place in the sheets that names the file or one of its declarations
-      note: Counted in the 27 November snapshot (commit 8590e35e). The 28 November re-pin (aee295e4) changed some sheets and has not been counted again.
     clusters: [k0173, k0244, k0248, k0403, k0437, k0463, k0466, k0630, k0648, k0650, k0685, k0695, k0701, k0760, k0762, k0768, k0770, k0774, k0779, k0791, k0793, k0798, k0876, k0896, k0903, k0971, k1057, k1087, k1102, k1110, k1112, k1114, k1116, k1117, k1119, k1138, k1141, k1143, k1148, k1165, k1169, k1176, k1183, k1186, k1188, k1193, k1198, k1362, k1363, k1381, k1625, k1628, k1630, k1633, k1636, k1638, k1640, k1642, k1651, k1655, k1660, k1681, k1691, k1703, k1705, k1841, k1896, k1907, k1917, k2273, k2282, k2404, k2440, k2461, k2463, k2467, k2503, k2545, k2571, k2572]
     clusters_basis: "Exact declaration names in the frozen original-route sheets (identical at 8590e35e and aee295e4); evidence: research/guides/n-1127/nelson-original-map.tsv (re-run at aee295e4: research/guides/staging/nelson-exercises/nelson-original-map.tsv)."
     slug: nelson-exercises

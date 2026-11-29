@@ -1,4 +1,4 @@
-# Source: data/sernau/guide-citations.yaml, guide nelson-exercises: exercise sheets at 8590e35 (27 November snapshot)
+# Source: data/sernau/guide-citations.yaml, guide nelson-exercises: exercise sheets at aee295e (28 November re-pin, recounted 29 Nov 2026)
 # count = cited locations (source notes or sheet lines)
 module	count
 New.UpperBound.Size.ShortColumns	22
@@ -11,18 +11,18 @@ New.Reduction.Lattices.TwistedLattice	15
 New.Spanning.MainTerm.GlobalSieve	14
 New.Spanning.Unfolding.Setup	14
 New.OneLift.HeckeValues.TwistedValueHeights	12
+New.UpperBound.Size.ArchimedeanSize	12
 New.Determinant.Norms.AdjointThetaLift	11
 New.OneLift.LiftVolumeHeight	11
+New.Reduction.Data.FieldsAndPlaces	11
 New.Reduction.ShortAndEnough	11
 New.Spanning.Unfolding.Climbing	11
 New.Congruences.FirstOrder.DenominatorBound	10
 New.Derivatives.Field.ChosenPlaces	10
 New.Derivatives.Vacuum.IntegralVacuum	10
 New.Spanning.RemainingTerms.Sum	10
-New.UpperBound.Size.ArchimedeanSize	10
 New.Derivatives.Divisibility.Count	9
 New.Determinant.AuxiliaryForms.Turns	9
-New.Reduction.Data.FieldsAndPlaces	9
 New.UpperBound.Objects.RowChain	9
 Lib.Cyclotomic.OddSha	8
 New.Determinant.AuxiliaryForms.SpanningForms	8
@@ -75,12 +75,14 @@ New.Congruences.Selmer.Line	4
 New.Congruences.Selmer.Mirror	4
 New.Congruences.Selmer.RootsOfUnity	4
 New.Congruences.Selmer.TwistingTheorem	4
+New.Derivatives.Field.PrimeDecomposition	4
 New.Derivatives.FormalGroup.ThetaProducts	4
 New.Reduction.OneSidedBound	4
 New.Spanning.Bessel.LargeFunction	4
 New.Spanning.MainTerm.GlobalToLocal	4
 New.Spanning.MainTerm.SieveSystem	4
 New.Spanning.SecondMoment.FewTranslates	4
+New.Spanning.Unfolding.FillingAdmissible	4
 New.Spanning.Unfolding.SquareExpansion	4
 New.UpperBound.Divisibility.MarkedPrimes	4
 New.UpperBound.Objects.PoincareMap	4
@@ -102,7 +104,6 @@ New.Determinant.AuxiliaryForms.PathData	3
 New.Determinant.Exchange.TheoremForPartners	3
 New.OneLift.ComparisonOperator.ThreeExchanges	3
 New.OneLift.HeckeValues.AlgebraicPartIntegrality	3
-New.Reduction.Zeros.PrimeNumberTheorem	3
 New.Spanning.Bessel.FillingData	3
 New.Spanning.RemainingTerms.BorderedDeterminant	3
 New.Spanning.RemainingTerms.Gain	3
@@ -119,7 +120,6 @@ New.UpperBound.Seesaw.EdgePairEvaluation	3
 New.UpperBound.Seesaw.GoodDatum	3
 Lib.Adelic.Adeles.AdditiveCharacter	2
 Lib.Adelic.AutomorphicForms.Basic	2
-Lib.Analytic.EntireLFunction	2
 Lib.Analytic.Primes	2
 Lib.ClassField.Avatar.HeckeBaseChange	2
 Lib.ClassField.HeckeCharacter.SplitTameCharacters	2
@@ -151,21 +151,19 @@ New.Congruences.FirstOrder.TrianglePrimes	2
 New.Congruences.LocalLoss.CrystallineDefect	2
 New.Congruences.Selmer.SelmerData	2
 New.Derivatives.Divisibility.NullFrames	2
-New.Derivatives.Field.PrimeDecomposition	2
 New.Derivatives.FormalGroup.Exponent	2
 New.Derivatives.Sharpness.OneCurve	2
 New.Determinant.AuxiliaryForms.FirstPath	2
 New.Determinant.AuxiliaryForms.LastPath	2
 New.Determinant.Chain.Moduli	2
 New.Determinant.Exchange.StableSpacesStandardData	2
+New.Main	2
 New.OneLift.FalseLifts.PeriodsOfFalseLifts	2
 New.OneLift.HeckeValues.CharacterLift	2
 New.Reduction.Data.Magnitudes	2
 New.Reduction.MainInequality	2
-New.Reduction.Zeros.Criterion	2
-New.Reduction.Zeros.PrimeError	2
+New.Reduction.Zeros.PrimeNumberTheorem	2
 New.Spanning.Bessel.SchurBound	2
-New.Spanning.Unfolding.FillingAdmissible	2
 New.Spanning.Unfolding.PoincareSeries	2
 New.Spanning.Unfolding.TermStructure	2
 New.Spanning.Unfolding.Terms	2
@@ -181,6 +179,7 @@ Lib.Adelic.QuotientMeasure.IwasawaUnfolding	1
 Lib.Adelic.QuotientMeasure.UnfoldingInStages	1
 Lib.Adelic.Reduction.FiniteVolume	1
 Lib.Adelic.TraceFormula.TraceComparison	1
+Lib.Analytic.EntireLFunction	1
 Lib.Analytic.Landau	1
 Lib.CM.FormalGroup.PrimeNotation	1
 Lib.CM.Integrality.LogTheta	1
@@ -242,10 +241,11 @@ New.Determinant.Chain.SquareLaw	1
 New.Determinant.Exchange.OneSquare	1
 New.Determinant.Exchange.RealVectors	1
 New.Determinant.Exchange.RemovingPlanes	1
-New.Main	1
 New.OneLift.ComparisonOperator.ExchangeData	1
 New.OneLift.FalseLifts.BottomOfTower	1
 New.Reduction.Lattices.Colength	1
+New.Reduction.Zeros.Criterion	1
+New.Reduction.Zeros.PrimeError	1
 New.Spanning.Bessel.Average	1
 New.Spanning.Bessel.Orthonormality	1
 New.Spanning.MainTerm.Frequencies	1
