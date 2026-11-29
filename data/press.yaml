@@ -1312,3 +1312,332 @@ entries:
     credit: null
     kind: null
   added: '2026-11-29'
+- id: guardian-sample-meaning
+  tag: media
+  kind: article
+  headline: 'Tears and defiance: mathematicians grapple to find meaning after flurry of AI solutions'
+  name: Ian Sample
+  source: The Guardian
+  date: '2026-11-29'
+  date_precision: day
+  date_verified: true
+  description: Mathematicians including Bryna Kra and Jon Keating on finding meaning in maths after a run of AI solutions, among them the Riemann proof.
+  description_status: final
+  url: https://www.theguardian.com/science/2026/nov/29/mathematicians-finding-meaning-amid-ai-solutions
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: npr-weekend-edition-brumfiel
+  tag: media
+  kind: article
+  headline: Did AI just solve a century-old math problem? Mathematicians are trying to find out
+  name: Geoff Brumfiel
+  source: NPR
+  date: '2026-11-28'
+  date_precision: day
+  date_verified: true
+  description: Weekend Edition report with Maynard, Sutherland and Lieblich on whether the proof is right; Maynard says no human yet understands it properly.
+  description_status: final
+  url: https://www.npr.org/2026/11/28/nx-s1-6053019/did-ai-just-solve-a-century-old-math-problem-mathematicians-are-trying-to-find-out
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: npr-all-things-considered-brumfiel
+  tag: media
+  kind: article
+  headline: The math community reacts to an AI-generated solution to a century-old math problem
+  name: Geoff Brumfiel
+  source: NPR
+  date: '2026-11-26'
+  date_precision: day
+  date_verified: true
+  description: All Things Considered report on how mathematicians reacted, with Sutherland on why a Lean-checked proof can be trusted.
+  description_status: final
+  url: https://www.npr.org/2026/11/26/nx-s1-6051337/the-math-community-reacts-to-an-ai-generated-solution-to-a-century-old-math-problem
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: dw-connor
+  tag: media
+  kind: article
+  headline: AI goes from math dunce to genius
+  name: Richard Connor
+  source: DW
+  date: '2026-11-27'
+  date_precision: day
+  date_verified: true
+  description: Traces AI’s jump from simple sums to the Riemann proof, with Ken Ono and Kevin Buzzard on how hard the problem was.
+  description_status: final
+  url: https://amp.dw.com/en/ai-goes-from-math-dunce-to-genius/a-80067691
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: guardian-olivares-verify
+  tag: media
+  kind: article
+  headline: Two groups verify mathematician’s claim that Claude helped prove mathematics problem
+  name: José Olivares
+  source: The Guardian
+  date: '2026-11-22'
+  date_precision: day
+  date_verified: true
+  description: Reports the Lean FRO and Mathlib statement of full confidence in the proof, and Alpöge saying the work with Claude took about six weeks.
+  description_status: final
+  url: https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai
+  date_label: 22 Nov, 17:55 GMT as printed (URL dated 21 Nov)
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: cheng-observer
+  tag: reaction
+  kind: article
+  headline: Anthropic’s answer to a 167-year-old mystery isn’t mathematics at all
+  name: Eugenia Cheng
+  source: The Observer
+  date: '2026-11-22'
+  date_precision: day
+  date_verified: true
+  description: Written on 22 Nov and does not mention the Lean checks. Argues that an answer without human-readable justification is not mathematics.
+  description_status: final
+  url: https://observer.co.uk/news/opinion-and-ideas/article/anthropics-answer-to-a-167-year-old-mystery-isnt-mathematics-at-all
+  date_label: 22 Nov, before the Lean checks were widely reported
+  quote: if you just produce an answer it’s not maths, because maths is about justifications, not answers.
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: yau-the-paper
+  tag: reaction
+  kind: interview
+  headline: 'Exclusive interview | Yau Shing-Tung: hopes humans find different proofs of the Riemann hypothesis; mathematics has no predicament, it will
+    only get better'
+  name: Shing-Tung Yau
+  source: The Paper
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: In Chinese, says machine checking is very likely right, hopes others find different proofs, and that who gets the credit is secondary.
+  description_status: final
+  url: https://www.thepaper.cn/newsDetail_forward_34540112
+  original_headline: 独家专访｜丘成桐：期待人类找出黎曼猜想的不同证明方法，数学没有困境只会更好
+  language: zh
+  role: Fields medallist
+  quote: 数学没有困境，数学只会更好。
+  related_links:
+  - title: 'English summary: Chinese American Fields Medalist Calls for Math Collaboration in AI Age (Sixth Tone, 27 Nov)'
+    url: https://www.sixthtone.com/news/1019334/chinese-american-fields-medalist-calls-for-math-collaboration-in-ai-age
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: kalai-combinatorics-and-more
+  tag: reaction
+  kind: blog
+  headline: Algebraic complexity, VP ≠ VNP, Möbius Pseudorandomness, the Riemann Hypothesis, and TYI 61
+  name: Gil Kalai
+  source: Combinatorics and more
+  date: '2026-11-24'
+  date_precision: day
+  date_verified: true
+  description: 'One paragraph of a longer post: overwhelmed by the AI proofs of RH and VP ≠ VNP, and confused by the speed of events. Links Calegari’s post.'
+  description_status: final
+  url: https://gilkalai.wordpress.com/2026/11/24/algebraic-complexity-vp-%e2%89%a0-vnp-mobius-pseudorandomness-the-riemann-hypothesis-and-tyi-61/
+  role: Hebrew University of Jerusalem
+  quote: I am overwhelmed.
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: williams-understanding-ai
+  tag: media
+  kind: article
+  headline: An Anthropic mathematician just solved math’s most famous problem
+  name: Kai Williams
+  source: Understanding AI
+  date: '2026-11-24'
+  date_precision: day
+  date_verified: true
+  description: Explains the announcement and the Lean checks, with Tao and Yudkowsky on what it means for AI. Partly paywalled.
+  description_status: final
+  url: https://www.understandingai.org/p/an-anthropic-mathematician-just-solved
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: ap-npr-holy-grail
+  tag: media
+  kind: article
+  headline: Anthropic worker claims to have solved a Holy Grail of math problems with the help of AI
+  name: Associated Press
+  source: NPR
+  date: '2026-11-21'
+  date_precision: day
+  date_verified: true
+  description: Day-one AP report with Alpöge and Kontorovich, and a statement from Clay Mathematics Institute president Martin Bridson.
+  description_status: final
+  url: https://www.npr.org/2026/11/21/g-s1-154922/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: srf-gehrunger
+  tag: reaction
+  kind: interview
+  headline: 'Proof in 17 million lines: AI said to have solved the most famous problem in mathematics'
+  name: Tim Gehrunger
+  source: SRF
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: In German, an ETH mathematician explains why the Lean-checked proof matters and what comes next, such as shortening it.
+  description_status: final
+  url: https://www.srf.ch/news/beweis-in-17-millionen-zeilen-ki-soll-beruehmtestes-problem-der-mathematik-geloest-haben
+  original_headline: Beweis in 17 Millionen Zeilen - KI soll berühmtestes Problem der Mathematik gelöst haben
+  language: de
+  role: ETH Zurich
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: spektrum-bischoff
+  tag: media
+  kind: article
+  headline: AI apparently solves the most important problem in mathematics
+  name: Manon Bischoff
+  source: Spektrum der Wissenschaft
+  date: '2026-11-20'
+  date_precision: day
+  date_verified: true
+  description: 'In German, the first Spektrum report: Alpöge’s statement and the Masullo draft, and that not even the author understands the proof. Partly
+    paywalled.'
+  description_status: final
+  url: https://www.spektrum.de/news/anthropic-ki-claude-beweist-riemannsche-vermutung/2355427
+  original_headline: KI löst offenbar wichtigstes Problem der Mathematik
+  language: de
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: usatoday-thompson
+  tag: media
+  kind: article
+  headline: Anthropic mathematician says AI helped solve famous math problem
+  name: Anthony Thompson
+  source: USA TODAY
+  date: '2026-11-21'
+  date_precision: day
+  date_verified: true
+  description: Reports the Lean FRO and Mathlib verification, Alpöge’s six weeks with Claude, and that Clay still lists the problem as unsolved.
+  description_status: final
+  url: https://www.usatoday.com/story/tech/2026/11/21/ai-claude-riemann-hypothesis-math-mystery/92901494007/
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: lemonde-larousserie
+  tag: media
+  kind: article
+  headline: The probable resolution of the Riemann hypothesis by an artificial intelligence marks a turning point for mathematics
+  name: David Larousserie
+  source: Le Monde
+  date: '2026-11-21'
+  date_precision: day
+  date_verified: true
+  description: In French, reports Alpöge’s claim, made with Claude. The full text needs a subscription.
+  description_status: final
+  url: https://www.lemonde.fr/sciences/article/2026/11/21/la-probable-resolution-de-l-hypothese-de-riemann-par-une-intelligence-artificielle-marque-une-bascule-pour-les-mathematiques_6813962_1650684.html
+  original_headline: La probable résolution de l’hypothèse de Riemann par une intelligence artificielle marque une bascule pour les mathématiques
+  language: fr
+  archive_url: http://web.archive.org/web/20261124064026/https://www.lemonde.fr/sciences/article/2026/11/21/la-probable-resolution-de-l-hypothese-de-riemann-par-une-intelligence-artificielle-marque-une-bascule-pour-les-mathematiques_6813962_1650684.html
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: conversation-lee
+  tag: media
+  kind: article
+  headline: '‘The sacred object in mathematics’: the Riemann hypothesis, AI and a proof no human can read'
+  name: Melissa Lee
+  source: The Conversation
+  date: '2026-11-23'
+  date_precision: day
+  date_verified: true
+  description: A Monash mathematician explains the claim, the Lean-only release and what the Lean FRO and Mathlib statement does and does not show.
+  description_status: final
+  url: https://theconversation.com/the-sacred-object-in-mathematics-the-riemann-hypothesis-ai-and-a-proof-no-human-can-read-297276
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: maddmaths-natalini
+  tag: media
+  kind: article
+  headline: 'Riemann hypothesis: one week on'
+  name: Roberto Natalini
+  source: MaddMaths!
+  date: '2026-11-29'
+  date_precision: day
+  date_verified: true
+  description: 'In Italian, a one-week summary: the shorter Lean editions, the Sutherland and Rubinstein checks, and Alpöge calling the 250,000 pages a
+    joke.'
+  description_status: final
+  url: https://maddmaths.simai.eu/divulgazione/ipotesi-di-riemann-una-settimana-dopo/
+  original_headline: 'Ipotesi di Riemann: una settimana dopo'
+  language: it
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
