@@ -694,6 +694,13 @@ def _gai(g):   # ai_statement -> {'src': 'author' | 'repo', 'kind': 'assisted' |
     also = [(' '.join(str(x['quote']).split()), *_gsrc(x.get('url'), url)) for x in (s.get('also') or []) if isinstance(x, dict) and x.get('quote')]
     return {'src': 'repo' if s.get('source') == 'repository-history' else 'author', 'kind': kind, 'quote': ' '.join(str(s['quote']).split()),
             'url': url, 'loc': loc, 'also': also}
+def _gsup(g):   # superseded: {by: slug of the hub guide that replaces these editions, quote: the author's statement, url, loc}; None: not superseded
+    s = g.get('superseded')
+    if s is None:
+        return None
+    assert isinstance(s, dict) and all(s.get(k) for k in ('by', 'quote', 'url')), f'guides.yaml {g.get("id")}: superseded needs by, quote and url'
+    assert any(h.get('slug') == s['by'] for h in GUIDE_CATALOGUE.get('hub_guides', [])), f'guides.yaml {g.get("id")}: superseded.by must be a hub guide slug'
+    return {'by': s['by'], 'quote': ' '.join(str(s['quote']).split()), 'url': s['url'], 'loc': s.get('loc')}
 def gnorm(g, i):
     gid = g.get('id')
     a = g.get('author')
@@ -740,7 +747,7 @@ def gnorm(g, i):
             'edition_citation': g.get('edition_citation'), 'source_label': g.get('source_label') or 'Read at source',
             'mapping_note': g.get('mapping_note'),
             'detail': g.get('hub_detail'), 'hub_status': g.get('hub_status'), 'reading': g.get('reading'),
-            'ai': _gai(g), 'tier': tier, 'newest': newest, 'vlatest': vlatest, 'vdate': vdate,
+            'superseded': _gsup(g), 'ai': _gai(g), 'tier': tier, 'newest': newest, 'vlatest': vlatest, 'vdate': vdate,
             'clusters': [k for k in (g.get('clusters') or []) if k in CL]}
 # A readable hub guide may also cite the original archive; add it to the original map
 # without creating a second hub card or standalone page.
@@ -924,7 +931,7 @@ for k in GCITE:
     GCITE[k].sort(key=lambda w: (-w['guides'], -len(w['on']), w['citation'].lower()))
 GC_GUIDES = sorted({x[0] for ws in GCITE.values() for w in ws for x in w['on']}, key=lambda i: G_BY_ID[i]['i'])
 # the app's copy: g [[short name, the guide's page here or its original]], c {cluster: [[citation, url, [[g index, page label, url], …]], …]}
-json.dump({'label': GC_LABEL, 'g': [[G_BY_ID[i]['cite_as'], f'/guides/{G_BY_ID[i]["slug"]}/' if G_BY_ID[i]['page'] else G_BY_ID[i]['url']] for i in GC_GUIDES],
+json.dump({'label': GC_LABEL, 'g': [[G_BY_ID[i]['cite_as'], f'/guides/{G_BY_ID[i]["slug"]}/' if G_BY_ID[i]['page'] else G_BY_ID[i]['url'], *([G_BY_ID[i]['superseded']['by']] if G_BY_ID[i]['superseded'] else [])] for i in GC_GUIDES],
            'c': {k: [[w['citation'], w['url'], [[GC_GUIDES.index(gi), l, u] for gi, l, u in w['on']]] for w in ws] for k, ws in sorted(GCITE.items())}},
           open(os.path.join(OUT, 'data', 'guide-cites.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(f'guide-cited references (N3 tier 1, automatic): {sum(map(len, GCITE.values()))} works on {len(GCITE)} clusters, '
@@ -984,7 +991,7 @@ for f in os.listdir(GPHOTO_OUT):
 # ph 48 px photo, in initials, k cluster numbers; each cluster file lists its guides and their pages ('guides')
 overview['guides'] = [{'id': g['id'], 's': g['slug'] or g['id'], **({'pg': 1} if g['page'] else {}), 'a': g['name'], 't': g['title'], 'u': g['url'],
                        'ph': g['ph48'], **({'ph2': g['ph48b']} if g['ph48b'] else {}), 'in': g['initials'],
-                       **({'pw': g['pdf_word']} if g['pdf_word'] else {}), **({'ai': G_AI_FLAG[g['ai']['src'], g['ai']['kind']]} if g['ai'] else {}),
+                       **({'pw': g['pdf_word']} if g['pdf_word'] else {}), **({'sup': g['superseded']['by']} if g['superseded'] else {}), **({'ai': G_AI_FLAG[g['ai']['src'], g['ai']['kind']]} if g['ai'] else {}),
                        'k': [int(k[1:]) for k in g['refs']]} for g in G_MAP]
 print(f'guides: {len(GD)} ({sum(g["page"] for g in GD)} with a page), refs read for {len(G_REFS_SEEN)}, '
       f'{len(CGUIDES)} clusters cite a guide, {sum(1 for g in GD if g["ph48"])} photos or logos, '
@@ -2202,6 +2209,12 @@ G_AI_T = {('author', 'assisted'): "AI-assisted (author's statement)", ('author',
           ('repo', 'assisted'): 'AI-assisted (repository history)'}
 G_AI_SHORT = {('author', 'assisted'): 'AI-assisted', ('author', 'written'): 'AI-written', ('repo', 'assisted'): 'AI-assisted (repository history)'}
 G_AI_REPO = 'This label comes from the repository history (the commit trailers), not from a statement by the author.'
+# a guide whose mapped nodes come from editions its author has since replaced (owner decision 29 Nov 2026, item 22): the nodes stay, with this
+# label wherever they show, linking to the guide that replaces them. The author's statement is guides.yaml superseded.quote
+G_SUP_T = 'from editions the author has since superseded'
+def gsup_link(g, text=G_SUP_T):
+    s = g['superseded']
+    return f'<a class="gsup" href="/guides/{H(s["by"])}/">{H(text)}</a>'
 G_ZERO = 'This guide does not name Lean declarations, so it is not linked to nodes on the map.'
 G_HOW_NONE = 'This guide has no mapped Lean declaration or file in the Alpöge original archive.'
 def gai_tag(g, link=True):   # the short tag (hub entry, cluster pages): links to the statement on the guide page
@@ -2267,14 +2280,17 @@ def gbox_html(k):   # the cluster page's list: each guide (photo, author, title 
         more = (f', <a href="{GPATH[g["slug"]]}#nodes">{x["m"]} more</a>' if x.get('m') and g['slug'] in GPATH else f' and {x["m"]} more' if x.get('m') else '')
         refs = grefs_html(g, x['p'], x.get('n', []), more)
         li.append('<li>' + guide_presentation('byline', href=H(GPATH.get(g['slug'], g['url'])), avatar=gav(g, 24), author=gauthor(g, False), title=H(g['title']))
-                  + (f'<p class="gpages">{gai_tag(g)}</p>' if g['ai'] else '') + (f'<p class="gpages">{refs}</p>' if refs else '') + '</li>')
+                  + (f'<p class="gpages">{gai_tag(g)}</p>' if g['ai'] else '') + (f'<p class="gpages">{gsup_link(g)}</p>' if g['superseded'] else '')
+                  + (f'<p class="gpages">{refs}</p>' if refs else '') + '</li>')
     return f'<h2 id="guides">{G_BOX_T}</h2><ul class="rows glist">{"".join(li)}</ul><p class="meta"><a href="/guides/">All guides</a></p>'
 def gcite_item(w):   # one guide-cited work: the citation (linked by DOI or arXiv), then "cited on Jaswal, p. 12, …"
     cit = f'<a href="{H(w["url"])}">{H(w["citation"])}</a>' if w['url'] else H(w['citation'])
     on = [f'<a href="{H(u)}">{H(G_BY_ID[gi]["cite_as"])}, {H(l)}</a>' if u else f'{H(G_BY_ID[gi]["cite_as"])}, {H(l)}'
           for gi, l, u in w['on'][:GC_PMAX]]
     more = len(w['on']) - GC_PMAX
-    return guide_presentation('citation', citation=cit, pages=', '.join(on) + (f' and {more} more' if more > 0 else ''))
+    sup = [G_BY_ID[gi] for gi in dict.fromkeys(gi for gi, _, _ in w['on']) if G_BY_ID[gi]['superseded']]   # a citing guide whose nodes are from superseded editions
+    return guide_presentation('citation', citation=cit, pages=', '.join(on) + (f' and {more} more' if more > 0 else '')
+                              + ''.join(f' · {H(g["cite_as"])}: {gsup_link(g)}' for g in sup))
 def gcite_html(k):   # N3 tier 1: the subsection at the end of References
     ws = GCITE.get(k)
     if not ws:
@@ -3140,6 +3156,10 @@ for g in GD:
         bad = [url for url in re.findall(r'\]\((/[^)#\s]*)', reading_text) if url not in KNOWN_PATHS]
         assert not bad, f'{g["id"]}: links to pages that do not exist: {bad}'
         reading_html, reading_md = md_html(reading_text), reading_text + '\n'
+    sup = g['superseded']
+    if sup and nrow:   # the nodes are from editions the author has since replaced: say so above the table and in the method, with his words
+        how += f' The author\'s statement on the earlier materials, which these nodes come from: "{sup["quote"]}"' + (f' ({sup["loc"]})' if sup['loc'] else '') + '.'
+        tbl = f'<p class="meta gsupnote">These {nrow} nodes are {gsup_link(g)}; his compact write-up replaces them.</p>' + tbl
     if nrow:
         content = (companion_html + reading_html + f'<h2 id="nodes">Nodes in this guide <span class="n">{nrow}</span></h2>{tbl}'
                    f'<h2 id="how">How we mapped it</h2><p>{H(how)}</p>'
@@ -3159,7 +3179,9 @@ for g in GD:
           + (gai_md(g) + '\n\n' if g['ai'] else '')
           + mapped_md + (f'Our copy: {SITE}{copy[0]}\n\n' if copy else '') + (f'On the map: {SITE}{gmapq(g)}\n\n' if nrow else f'{G_ZERO}\n\n')
           + companion_md + reading_md
-          + ((f'## Nodes in this guide ({nrow})\n\n| Node | Steps from main theorem | Location | Matched by |\n|---|---|---|---|\n'
+          + ((f'## Nodes in this guide ({nrow})\n\n'
+              + (f'These {nrow} nodes are [{G_SUP_T}]({SITE}/guides/{sup["by"]}/); his compact write-up replaces them.\n\n' if sup else '')
+              + '| Node | Steps from main theorem | Location | Matched by |\n|---|---|---|---|\n'
               + ''.join(f'| [{ctitle(k)}]({SITE}{CPATH[k]}) | {dist_txt(k)} | '
                         + (grefs_md(g, page_groups(ps), g['notes'].get(k, [])) or '–') + f' | {gbasis(g, k)} |\n' for k, ps in rows)
               + f'\n## How we mapped it\n\n{how}\n\n') if nrow else (f'{zero_extra}\n\n' if zero_extra else ''))

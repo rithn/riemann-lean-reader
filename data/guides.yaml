@@ -61,6 +61,10 @@
 #   reading          optional Markdown shown on the page after the facts ("## Where to start"), with hub_detail as its first paragraph
 #   edition_citation    markdown that replaces the facts lines of the page (posted at, date, version, licence)
 #   mapping_note     added to "How we mapped it"
+#   superseded       {by, quote, url, loc}: the mapped nodes come from editions the author has since replaced. `by` is the slug of the hub
+#                    guide that replaces them; quote is the author's statement (shown in "How we mapped it"). The nodes stay and
+#                    carry the label "from editions the author has since superseded", linking to `by`, on the guide page, the cluster
+#                    pages and the map panel
 #   clusters         only for a guide with no TSV in data/guide-refs/, or a hub item that is also mapped on the original map
 #   Descriptive only, not read by the build: type, language, parts_covered, title_note, date_note, retrieved,
 #   changed_since_*, dropped_note, clusters_basis (how the mapping was made; kept only where it is the sole record).
@@ -80,7 +84,9 @@
 #
 # related_guides:        {slug: {other slug: label}}, the "Related reading" links on a guide page. A card without a page
 #                        (page: false) may be a key, with its links on the card, and a target, linking to its card
-# readable_group_guides: {Sernau group: [guide slugs]}, the guides listed on that group's page
+# readable_group_guides: {Sernau group: [guide slugs]}, the guides listed on that group's page for a guide that has no file list
+#                        (Sonoda). A guide with a file list (readable_files) is listed on every group whose files it cites, by trust tier,
+#                        then files cited there, then hub order
 #
 # A value that could not be confirmed is written as a mapping with `unconfirmed: true`, plus the best value known.
 
@@ -464,6 +470,11 @@ guides:
       note: Committed 2026-11-24 05:14 UTC.
     changed_since_2026-11-23: 'The site and repository grew after the mapped commit: a third deformalization note (Descent to a layer of the cyclotomic tower, 70 Lean declarations, commit ae05a37f, 24 Nov), a 17-chapter book, a link to a separate proof atlas (https://nasqret.github.io/riemann-proof-atlas/), and fixes to notes 1 and 2. The status_quote is still on the page. The 11-page guide is unchanged in description.'
     changed_since_2026-11-28: 'The author’s README now lists the atlas, the guide, the 25 November condensed-proof note, the book and the blueprint as "Earlier materials, made for the original announcement and superseded by the write-up" (README at commit 94466c30, 28 Nov). The map rows here are still those of commit e9bdf8f4 and are unchanged.'
+    superseded:   # owner decision 29 Nov 2026 (item 22): the nodes stay; each place they show says they are from editions the author has since superseded
+      by: naskrecki-sernau
+      quote: Earlier materials, made for the original announcement and superseded by the write-up
+      url: https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/README.md
+      loc: his README at commit 94466c30, listing the atlas, the guide, the 25 November note, the book and the blueprint
 
   - id: merten-riemann-blueprint
     trust_tier: 2
