@@ -38,8 +38,8 @@
 #   status           checked | explains. (The build still accepts the old verified and explains-only.)
 #   status_quote     the author's words that support the status; status_quote_url, status_quote_also and status_note
 #                    say where and add caveats (not shown)
-#   hub_status       the label shown for the status on the card, where the plain "Checked the proof" or "Explains the
-#                    proof" would say too much or too little
+#   hub_status       the label shown for the status, on the card and on the guide page, where the plain "Checked the
+#                    proof" or "Explains the proof" would say too much or too little
 #   hub_detail       one sentence on the card
 #   ai_statement     {quote, url, also: [{quote, url}], source}: the author's own verbatim words about AI use, with where
 #                    they are (url may carry a location note, e.g. '(page 2)'). Shown as "AI-assisted (author's

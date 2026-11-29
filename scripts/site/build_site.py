@@ -2143,6 +2143,8 @@ def spine_refs_html(k):   # 35b: the checked references of a spine cluster, exac
 # ---------- guides: shared HTML (the hub, the guide pages and the cluster pages' "Expert guides" list; app.js draws the
 # same pieces in the panel). Data: GD, CGUIDES (above, before the cluster files)
 G_STATUS_T = {'checked': 'Checked the proof', 'explains': 'Explains the proof'}
+def glabel(g):   # the status label: hub_status where the entry has one (card and page alike), else the plain wording
+    return g['hub_status'] or G_STATUS_T[g['status']]
 G_BOX_T = 'Expert guides to this part of the proof'   # the section title on cluster pages and in the panel (app.js: keep in step)
 GPATH = {g['slug']: f'/guides/{g["slug"]}/' for g in GD if g['page']}
 def gdate(d):
@@ -2177,7 +2179,7 @@ def gversion(g):
     l = vlabel(v)
     return f'Version {l}' if re.fullmatch(r'[\d.]+', l) else ''   # a label such as 'post' shows on the guide page only
 def gstatus(g, label=None):
-    return (f'<span class="gst {g["status"]}">{H(label or G_STATUS_T[g["status"]])}</span>'
+    return (f'<span class="gst {g["status"]}">{H(label or glabel(g))}</span>'
             + (f' <q>{H(" ".join(str(g["quote"]).split()))}</q>' if g.get('quote') else ''))
 # the AI label (owner decision, 24 Nov 2026): "AI-assisted (author's statement)" with the author's own words, or for the one
 # guide labelled from its commit trailers "AI-assisted (repository history)", saying that it is not the author's statement
@@ -2196,7 +2198,7 @@ def gai_src(url, loc):
     return f'<a href="{H(url)}">{H(_host(url))}</a>' + (f' ({H(loc)})' if loc else '')
 def gstatus_row(g):   # the guide page's status row: the same pill + quote component as the AI row below it
     q = f'<p><q>{H(" ".join(str(g["quote"]).split()))}</q></p>' if g.get('quote') else ''
-    return (f'<div class="gqrow"><span class="gst {g["status"]}">{H(G_STATUS_T[g["status"]])}</span>'
+    return (f'<div class="gqrow"><span class="gst {g["status"]}">{H(glabel(g))}</span>'
             f'<div class="gqs">{q}</div></div>')
 def gai_html(g):   # the guide page's AI row: label, quote, link (and the author's further statements), one quote per line
     a = g['ai']
@@ -2894,12 +2896,12 @@ def gentry_html(g):
     href = GPATH[g['slug']] if 'edition' in g else g['url']
     return (f'<li class="gentry"{anchor}>{gav(g, 48)}<div class="gbody">{aliases}<p class="gauth">{gauthor(g)}</p>'
             f'<a class="gtitle" href="{H(href)}">{H(g["title"])}</a><p class="gmeta">{meta}</p>'
-            f'<p class="gstl">{gstatus(g, g["hub_status"])}</p>' + (f'<p class="gstl">{gai_tag(g)}</p>' if g['ai'] else '')
+            f'<p class="gstl">{gstatus(g)}</p>' + (f'<p class="gstl">{gai_tag(g)}</p>' if g['ai'] else '')
             + (f'<p>{H(detail)}</p>' if detail else '')
             + (f'<p class="gmeta">{tail}</p>' if tail else '') + '</div></li>')
 
 def gentry_md(g):
-    status = g['hub_status'] or G_STATUS_T[g['status']]
+    status = glabel(g)
     bits = [g['byline'] or g['name'] or 'No author named on the page', f'originally posted at {_host(g["posted_url"])}' + (f' on {gdate(g["date"])}' if g['date'] else ''),
             gversion(g), f'licence: {g["licence"]}' if g['licence'] else '', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
             gai_md(g), g.get('detail')]
@@ -3113,7 +3115,7 @@ for g in GD:
           + (f' · {g["edition_citation"]}' if g['edition_citation'] else
              (f' · posted {gdate(g["date"])}' if g['date'] else '') + (f' · versions read: {", ".join(vers)}' if vers else '')
              + (f' · licence: {g["licence"]}' if g['licence'] else '')) + '\n\n'
-          + G_STATUS_T[g['status']] + (f': "{" ".join(str(g["quote"]).split())}"' if g.get('quote') else '') + '\n\n'
+          + glabel(g) + (f': "{" ".join(str(g["quote"]).split())}"' if g.get('quote') else '') + '\n\n'
           + (gai_md(g) + '\n\n' if g['ai'] else '')
           + mapped_md + (f'Our copy: {SITE}{copy[0]}\n\n' if copy else '') + (f'On the map: {SITE}{gmapq(g)}\n\n' if nrow else f'{G_ZERO}\n\n')
           + companion_md
@@ -3178,7 +3180,7 @@ for g, reading in guide_readings:
         text += '\n## Source links\n\n' + sources
     bad = [url for url in re.findall(r'\]\((/[^)#\s]*)', text) if url not in KNOWN_PATHS]
     assert not bad, f'{g["id"]}: links to pages that do not exist: {bad}'
-    md = md_abs(f'# {g["title"]}\n\n{g["name"]} · {edition} · {G_STATUS_T[g["status"]]}'
+    md = md_abs(f'# {g["title"]}\n\n{g["name"]} · {edition} · {glabel(g)}'
                 + (f' · {gdate(g["date"])}' if g['date'] else '') + (f' · {label}' if label else '')
                 + (f' · Licence: {g["licence"]}' if g['licence'] else '')
                 + f'\n\n[{g["source_label"]}]({g["url"]})\n\n'
