@@ -39,6 +39,9 @@ SRC_BUNDLES = next((a.split('=', 1)[1] if '=' in a else os.path.join(OUT, 'src',
 # research/references/n3/ on every build where it exists (RH_N3 points elsewhere), so a new batch of judgments needs only
 # a rebuild; the script rewrites data/guide-cited-refs.tsv and data/references-n3.yaml only when their content changes.
 # Without research/ the committed copies are read. Run before data/c/ is cleared: merge.py reads cluster titles there.
+# NOTE: data/guide-cited-refs.tsv was generated from the extended n3 inputs (11 more guides); they were installed into
+# research/references/n3/ on 29 Nov (previous files in research/references/n3-backup-2026-11-29/), so regenerating from n3/ gives
+# the same file. RH_N3=./data skips regeneration and reads the committed files.
 N3_D = os.environ.get('RH_N3') or os.path.join(ROOT, 'research', 'references', 'n3')
 if os.path.exists(os.path.join(N3_D, 'candidates.tsv')):
     subprocess.run([sys.executable, '-I', os.path.join(REPO, 'scripts', 'refs', 'guide_cited_refs.py'), '--n3', N3_D], check=True)
@@ -682,15 +685,25 @@ def _gsrc(u, fb=None):   # an ai_statement 'url' ('https://… (page 2)', or onl
     rest = re.sub(r'https?://[^\s)]+', '', str(u or '')).strip()
     rest = rest[1:-1].strip() if rest.startswith('(') and rest.endswith(')') else rest
     return (m.group(0) if m else fb), rest or None
-def _gai(g):   # ai_statement -> {'src': 'author' | 'repo', 'quote', 'url', 'loc', 'also': [(quote, url, loc)]}; None: no label
+def _gai(g):   # ai_statement -> {'src': 'author' | 'repo', 'kind': 'assisted' | 'written', 'quote', 'url', 'loc', 'also': [(quote, url, loc)]}; None: no label
     s = g.get('ai_statement')
     if not isinstance(s, dict) or not s.get('quote'):
         return None
+    kind = s.get('kind')   # written: the author's own words say AI wrote or generated the text; assisted: AI helped (owner rule, 29 Nov 2026)
+    assert kind in ('assisted', 'written'), f'guides.yaml {g.get("id")}: ai_statement.kind must be assisted or written'
+    assert kind == 'assisted' or s.get('source') != 'repository-history', f'guides.yaml {g.get("id")}: a label from repository history can only be assisted'
     url, loc = _gsrc(s.get('url'))
     assert url, f'guides.yaml {g.get("id")}: ai_statement needs a url'
     also = [(' '.join(str(x['quote']).split()), *_gsrc(x.get('url'), url)) for x in (s.get('also') or []) if isinstance(x, dict) and x.get('quote')]
-    return {'src': 'repo' if s.get('source') == 'repository-history' else 'author', 'quote': ' '.join(str(s['quote']).split()),
+    return {'src': 'repo' if s.get('source') == 'repository-history' else 'author', 'kind': kind, 'quote': ' '.join(str(s['quote']).split()),
             'url': url, 'loc': loc, 'also': also}
+def _gsup(g):   # superseded: {by: slug of the hub guide that replaces these editions, quote: the author's statement, url, loc}; None: not superseded
+    s = g.get('superseded')
+    if s is None:
+        return None
+    assert isinstance(s, dict) and all(s.get(k) for k in ('by', 'quote', 'url')), f'guides.yaml {g.get("id")}: superseded needs by, quote and url'
+    assert any(h.get('slug') == s['by'] for h in GUIDE_CATALOGUE.get('hub_guides', [])), f'guides.yaml {g.get("id")}: superseded.by must be a hub guide slug'
+    return {'by': s['by'], 'quote': ' '.join(str(s['quote']).split()), 'url': s['url'], 'loc': s.get('loc')}
 def gnorm(g, i):
     gid = g.get('id')
     a = g.get('author')
@@ -719,22 +732,28 @@ def gnorm(g, i):
     stamps = [_gdate(x) for x in [g.get('snapshot_date'), gfield(pa, 'date')[0] if pa.get('date') else gfield(g, 'date')[0],
                                   *(v.get('date') for v in vers)]]
     newest = max((d for d in stamps if d), default=datetime.date.min)
+    vdates = [d for d in [_gdate(g.get('snapshot_date')), *(_gdate(v.get('date')) for v in vers)] if d]   # the date of the version we read: the latest dated version or snapshot, else the posting date
+    vdate = max(vdates) if vdates else (_gdate(date) if dok else None)
+    vlatest = max(enumerate(vers), key=lambda iv: (_gdate(iv[1].get('date')) or datetime.date.min, iv[0]))[1] if vers else None   # the version read last: the latest date, the later item on a tie
     return {'photo_also': ph2, 'photo_source_also': ph2src, 'home_also': a.get('home_also') if isinstance(a, dict) else None,'id': gid, 'i': i, 'slug': slug_, 'page': bool(g.get('page')) and bool(slug_),
             'name': name if name and aok else None, 'byline': g.get('byline'), 'home': home, 'photo': photo, 'photo_source': psrc,
             'title': title + ('' if tok else ' (title not confirmed)'), 'url': mapped['url'] if mapped else url,
             'posted_url': url, 'mapped_version': mapped_version, 'date': _gdate(date) if dok else None,
             'type': gfield(g, 'type')[0] if gfield(g, 'type')[1] else None, 'format': g.get('format'),
-            'licence': g.get('licence') or g.get('license'), 'host_copy': bool(g.get('host_copy')), 'versions': vers,
+            'licence': g.get('licence') or g.get('license') or 'none stated', 'host_copy': bool(g.get('host_copy')), 'versions': vers,
             'status': st, 'quote': g.get('status_quote'), 'order': g.get('order'),
             # cite_as: the short name in "cited on Jaswal, p. 12" (N3); default the last word of the author's name
+            # group_name: the author's name on a group page's guide list; default the last word of the author's name
+            'group_name': str(g.get('group_name') or (name.split()[-1] if name and aok else title.split(':')[0][:30])),
             'cite_as': str(g.get('cite_as') or (name.split()[-1] if name and aok else title.split(':')[0][:30])),
             'role': (a.get('order_group') if isinstance(a, dict) else None) or g.get('role'),
             'photo_crop': a.get('photo_crop') if isinstance(a, dict) else None,
             'companion_reading': g.get('companion_reading'),
             'edition_citation': g.get('edition_citation'), 'source_label': g.get('source_label') or 'Read at source',
             'mapping_note': g.get('mapping_note'),
-            'detail': g.get('hub_detail'), 'hub_status': g.get('hub_status'),
-            'ai': _gai(g), 'tier': tier, 'newest': newest,
+            'live_url': g.get('live_url'), 'live_label': g.get('live_label') or 'Read the live site',   # a live site whose page rows are pinned to a commit
+            'detail': g.get('hub_detail'), 'hub_status': g.get('hub_status'), 'reading': g.get('reading'),
+            'superseded': _gsup(g), 'ai': _gai(g), 'tier': tier, 'newest': newest, 'vlatest': vlatest, 'vdate': vdate,
             'clusters': [k for k in (g.get('clusters') or []) if k in CL]}
 # A readable hub guide may also cite the original archive; add it to the original map
 # without creating a second hub card or standalone page.
@@ -864,6 +883,7 @@ for g in GD:
         g['fix_url'] = (lambda cp, vu: lambda u: cp + u[u.index('#'):] if u and '#page=' in u and blob(u) == blob(vu) else u)(cp, vu)
         for k, ps in g['refs'].items():
             g['refs'][k] = [(p, g['fix_url'](u)) for p, u in ps]
+G_AI_FLAG = {('author', 'assisted'): 'a', ('author', 'written'): 'w', ('repo', 'assisted'): 'r'}   # overview 'guides' 'ai': app.js gAiT reads it
 G_PMAX = 8   # pages listed per guide in a cluster's list; the rest are on the guide's own page ('m': how many more)
 G_MAP = [g for g in GD if g['page']]   # the guides on the map (overview 'guides', in hub order); 'oi': index there
 for i, g in enumerate(G_MAP):
@@ -917,7 +937,7 @@ for k in GCITE:
     GCITE[k].sort(key=lambda w: (-w['guides'], -len(w['on']), w['citation'].lower()))
 GC_GUIDES = sorted({x[0] for ws in GCITE.values() for w in ws for x in w['on']}, key=lambda i: G_BY_ID[i]['i'])
 # the app's copy: g [[short name, the guide's page here or its original]], c {cluster: [[citation, url, [[g index, page label, url], …]], …]}
-json.dump({'label': GC_LABEL, 'g': [[G_BY_ID[i]['cite_as'], f'/guides/{G_BY_ID[i]["slug"]}/' if G_BY_ID[i]['page'] else G_BY_ID[i]['url']] for i in GC_GUIDES],
+json.dump({'label': GC_LABEL, 'g': [[G_BY_ID[i]['cite_as'], f'/guides/{G_BY_ID[i]["slug"]}/' if G_BY_ID[i]['page'] else G_BY_ID[i]['url'], *([G_BY_ID[i]['superseded']['by']] if G_BY_ID[i]['superseded'] else [])] for i in GC_GUIDES],
            'c': {k: [[w['citation'], w['url'], [[GC_GUIDES.index(gi), l, u] for gi, l, u in w['on']]] for w in ws] for k, ws in sorted(GCITE.items())}},
           open(os.path.join(OUT, 'data', 'guide-cites.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(f'guide-cited references (N3 tier 1, automatic): {sum(map(len, GCITE.values()))} works on {len(GCITE)} clusters, '
@@ -977,7 +997,7 @@ for f in os.listdir(GPHOTO_OUT):
 # ph 48 px photo, in initials, k cluster numbers; each cluster file lists its guides and their pages ('guides')
 overview['guides'] = [{'id': g['id'], 's': g['slug'] or g['id'], **({'pg': 1} if g['page'] else {}), 'a': g['name'], 't': g['title'], 'u': g['url'],
                        'ph': g['ph48'], **({'ph2': g['ph48b']} if g['ph48b'] else {}), 'in': g['initials'],
-                       **({'pw': g['pdf_word']} if g['pdf_word'] else {}), **({'ai': g['ai']['src'][0]} if g['ai'] else {}),
+                       **({'pw': g['pdf_word']} if g['pdf_word'] else {}), **({'sup': g['superseded']['by']} if g['superseded'] else {}), **({'ai': G_AI_FLAG[g['ai']['src'], g['ai']['kind']]} if g['ai'] else {}),
                        'k': [int(k[1:]) for k in g['refs']]} for g in G_MAP]
 print(f'guides: {len(GD)} ({sum(g["page"] for g in GD)} with a page), refs read for {len(G_REFS_SEEN)}, '
       f'{len(CGUIDES)} clusters cite a guide, {sum(1 for g in GD if g["ph48"])} photos or logos, '
@@ -2149,6 +2169,8 @@ def spine_refs_html(k):   # 35b: the checked references of a spine cluster, exac
 # ---------- guides: shared HTML (the hub, the guide pages and the cluster pages' "Expert guides" list; app.js draws the
 # same pieces in the panel). Data: GD, CGUIDES (above, before the cluster files)
 G_STATUS_T = {'checked': 'Checked the proof', 'explains': 'Explains the proof'}
+def glabel(g):   # the status label: hub_status where the entry has one (card and page alike), else the plain wording
+    return g['hub_status'] or G_STATUS_T[g['status']]
 G_BOX_T = 'Expert guides to this part of the proof'   # the section title on cluster pages and in the panel (app.js: keep in step)
 GPATH = {g['slug']: f'/guides/{g["slug"]}/' for g in GD if g['page']}
 def gdate(d):
@@ -2175,44 +2197,60 @@ def gauthor(g, link=True):
     return f'<a href="{H(g["home"])}">{H(g["name"])}</a>' if link and g['home'] else H(g['name'])
 def gposted(g):
     url = g['posted_url']
-    return (f'Originally posted at <a href="{H(url)}">{H(_host(url))}</a>' + (f' on {gdate(g["date"])}' if g['date'] else ''))
-def gversion(g):
-    v = g['versions'][-1] if g['versions'] else None
+    return f'Originally posted at <a href="{H(url)}">{H(_host(url))}</a>'
+def lc1(t):   # the first letter in lower case, for the Markdown lists that run on with ' · ' ("version of 28 Nov 2026")
+    return t[:1].lower() + t[1:]
+def gvdate(g):   # the main date of a guide (owner decision, 29 Nov 2026): the date of the version we read, not the first posting
+    return f'Version of {gdate(g["vdate"])}' if g['vdate'] else ''
+def gver_label(g):   # the number of the version we read, only where the author numbers versions (v1.5, 1.0.1, edition 33, a release tag); '' for a commit, 'head', a page or a post
+    v = g['vlatest']
     if not v or v.get('version') is None:
         return ''
     l = vlabel(v)
-    return f'Version {l}' if re.fullmatch(r'[\d.]+', l) else ''   # a label such as 'post' shows on the guide page only
+    return l if re.fullmatch(r'\d+(?:\.\d+)*', l) else ''
+def gversion(g):
+    l = gver_label(g)
+    return f'Version read: {l}' if l else ''
 def gstatus(g, label=None):
-    return (f'<span class="gst {g["status"]}">{H(label or G_STATUS_T[g["status"]])}</span>'
+    return (f'<span class="gst {g["status"]}">{H(label or glabel(g))}</span>'
             + (f' <q>{H(" ".join(str(g["quote"]).split()))}</q>' if g.get('quote') else ''))
-# the AI label (owner decision, 24 Nov 2026): "AI-assisted (author's statement)" with the author's own words, or for the one
+# the AI label (owner decisions, 24 and 29 Nov 2026): "AI-assisted (author's statement)" with the author's own words, or
+# "AI-written (author's statement)" where those words say AI wrote or generated the text (ai_statement.kind: written), or for the one
 # guide labelled from its commit trailers "AI-assisted (repository history)", saying that it is not the author's statement
-G_AI_T = {'author': "AI-assisted (author's statement)", 'repo': 'AI-assisted (repository history)'}
+G_AI_T = {('author', 'assisted'): "AI-assisted (author's statement)", ('author', 'written'): "AI-written (author's statement)",
+          ('repo', 'assisted'): 'AI-assisted (repository history)'}
+G_AI_SHORT = {('author', 'assisted'): 'AI-assisted', ('author', 'written'): 'AI-written', ('repo', 'assisted'): 'AI-assisted (repository history)'}
 G_AI_REPO = 'This label comes from the repository history (the commit trailers), not from a statement by the author.'
+# a guide whose mapped nodes come from editions its author has since replaced (owner decision 29 Nov 2026, item 22): the nodes stay, with this
+# label wherever they show, linking to the guide that replaces them. The author's statement is guides.yaml superseded.quote
+G_SUP_T = 'from editions the author has since superseded'
+def gsup_link(g, text=G_SUP_T):
+    s = g['superseded']
+    return f'<a class="gsup" href="/guides/{H(s["by"])}/">{H(text)}</a>'
 G_ZERO = 'This guide does not name Lean declarations, so it is not linked to nodes on the map.'
 G_HOW_NONE = 'This guide has no mapped Lean declaration or file in the Alpöge original archive.'
 def gai_tag(g, link=True):   # the short tag (hub entry, cluster pages): links to the statement on the guide page
     if not g['ai']:
         return ''
-    t_ = 'AI-assisted' + (' (repository history)' if g['ai']['src'] == 'repo' else '')
-    tip = H(G_AI_T[g['ai']['src']] + ': ' + g['ai']['quote'])
+    t_ = G_AI_SHORT[g['ai']['src'], g['ai']['kind']]
+    tip = H(G_AI_T[g['ai']['src'], g['ai']['kind']] + ': ' + g['ai']['quote'])
     return (f'<a class="gai" href="{GPATH[g["slug"]]}#ai" title="{tip}">{t_}</a>' if link and g['slug'] in GPATH
             else f'<span class="gai" title="{tip}">{t_}</span>')
 def gai_src(url, loc):
     return f'<a href="{H(url)}">{H(_host(url))}</a>' + (f' ({H(loc)})' if loc else '')
 def gstatus_row(g):   # the guide page's status row: the same pill + quote component as the AI row below it
     q = f'<p><q>{H(" ".join(str(g["quote"]).split()))}</q></p>' if g.get('quote') else ''
-    return (f'<div class="gqrow"><span class="gst {g["status"]}">{H(G_STATUS_T[g["status"]])}</span>'
+    return (f'<div class="gqrow"><span class="gst {g["status"]}">{H(glabel(g))}</span>'
             f'<div class="gqs">{q}</div></div>')
 def gai_html(g):   # the guide page's AI row: label, quote, link (and the author's further statements), one quote per line
     a = g['ai']
     if not a:
         return ''
     if a['src'] == 'repo':
-        return (f'<div class="gqrow"><span class="gai" id="ai">{G_AI_T["repo"]}</span><div class="gqs"><p><q>{H(a["quote"])}</q> (repository history). '
+        return (f'<div class="gqrow"><span class="gai" id="ai">{G_AI_T["repo", a["kind"]]}</span><div class="gqs"><p><q>{H(a["quote"])}</q> (repository history). '
                 f'<a href="{H(a["url"])}">Commit history</a>. {H(G_AI_REPO)}</p></div></div>')
     also = ''.join(f'<p><q>{H(q)}</q> <span class="gsrc">{gai_src(u, l)}</span></p>' for q, u, l in a['also'])
-    return (f'<div class="gqrow"><span class="gai" id="ai">{G_AI_T["author"]}</span><div class="gqs">'
+    return (f'<div class="gqrow"><span class="gai" id="ai">{G_AI_T["author", a["kind"]]}</span><div class="gqs">'
             f'<p><q>{H(a["quote"])}</q> <span class="gsrc">{gai_src(a["url"], a["loc"])}</span></p>{also}</div></div>')
 def gfacts(meta):   # the guide page's facts block: one item per line; an edition citation splits into one line per edition
     items = []
@@ -2224,8 +2262,8 @@ def gai_md(g):
     if not a:
         return ''
     if a['src'] == 'repo':
-        return f'{G_AI_T["repo"]}: "{a["quote"]}" (repository history, {a["url"]}). {G_AI_REPO}'
-    return (f'{G_AI_T["author"]}: "{a["quote"]}" ({a["url"]}' + (f', {a["loc"]}' if a['loc'] else '') + ')'
+        return f'{G_AI_T["repo", a["kind"]]}: "{a["quote"]}" (repository history, {a["url"]}). {G_AI_REPO}'
+    return (f'{G_AI_T["author", a["kind"]]}: "{a["quote"]}" ({a["url"]}' + (f', {a["loc"]}' if a['loc'] else '') + ')'
             + ''.join(f'; "{q}" ({u}' + (f', {l}' if l else '') + ')' for q, u, l in a['also']))
 def gpages_html(pages):
     return ', '.join(f'<a href="{H(u)}">{H(l)}</a>' if u else H(l) for l, u in pages)
@@ -2254,14 +2292,17 @@ def gbox_html(k):   # the cluster page's list: each guide (photo, author, title 
         more = (f', <a href="{GPATH[g["slug"]]}#nodes">{x["m"]} more</a>' if x.get('m') and g['slug'] in GPATH else f' and {x["m"]} more' if x.get('m') else '')
         refs = grefs_html(g, x['p'], x.get('n', []), more)
         li.append('<li>' + guide_presentation('byline', href=H(GPATH.get(g['slug'], g['url'])), avatar=gav(g, 24), author=gauthor(g, False), title=H(g['title']))
-                  + (f'<p class="gpages">{gai_tag(g)}</p>' if g['ai'] else '') + (f'<p class="gpages">{refs}</p>' if refs else '') + '</li>')
+                  + (f'<p class="gpages">{gai_tag(g)}</p>' if g['ai'] else '') + (f'<p class="gpages">{gsup_link(g)}</p>' if g['superseded'] else '')
+                  + (f'<p class="gpages">{refs}</p>' if refs else '') + '</li>')
     return f'<h2 id="guides">{G_BOX_T}</h2><ul class="rows glist">{"".join(li)}</ul><p class="meta"><a href="/guides/">All guides</a></p>'
 def gcite_item(w):   # one guide-cited work: the citation (linked by DOI or arXiv), then "cited on Jaswal, p. 12, …"
     cit = f'<a href="{H(w["url"])}">{H(w["citation"])}</a>' if w['url'] else H(w['citation'])
     on = [f'<a href="{H(u)}">{H(G_BY_ID[gi]["cite_as"])}, {H(l)}</a>' if u else f'{H(G_BY_ID[gi]["cite_as"])}, {H(l)}'
           for gi, l, u in w['on'][:GC_PMAX]]
     more = len(w['on']) - GC_PMAX
-    return guide_presentation('citation', citation=cit, pages=', '.join(on) + (f' and {more} more' if more > 0 else ''))
+    sup = [G_BY_ID[gi] for gi in dict.fromkeys(gi for gi, _, _ in w['on']) if G_BY_ID[gi]['superseded']]   # a citing guide whose nodes are from superseded editions
+    return guide_presentation('citation', citation=cit, pages=', '.join(on) + (f' and {more} more' if more > 0 else '')
+                              + ''.join(f' · {H(g["cite_as"])}: {gsup_link(g)}' for g in sup))
 def gcite_html(k):   # N3 tier 1: the subsection at the end of References
     ws = GCITE.get(k)
     if not ws:
@@ -2735,7 +2776,7 @@ READABLE_GROUP_GUIDES = GUIDE_CATALOGUE.get('readable_group_guides', {})
 # ---------- readable guides on the Sernau map. Groups: readable_group_guides (the list that also puts a guide on its group
 # pages), plus the groups of any files the guide is known to cite. Files: data/sernau/guide-files/<slug>.tsv (module, count; '#'
 # lines are comments), declared on the hub_guides item as readable_files: {unit: what a count counts, note: optional}. Compact-edition
-# guides have no mapping. The Sernau map selects one group at a time: there is no multi-group filter like the original map's
+# guides have no group or map placement (their file lists are compact_files, below). The Sernau map selects one group at a time: there is no multi-group filter like the original map's
 # ?guide=, so a guide with several groups links the map as a whole and each row opens its own group.
 GUIDE_FILES_D = os.path.join(REPO, 'data', 'sernau', 'guide-files')
 def readable_coverage(g, item):   # -> None, or {'groups': [(id, files, cites)], 'files': [(module, cites)], 'unit', 'note'}
@@ -2763,6 +2804,59 @@ HUB_ITEMS = {i['id']: i for i in GUIDE_CATALOGUE.get('hub_guides', [])}
 for g, _ in guide_readings:
     g['coverage'] = readable_coverage(g, HUB_ITEMS[g['id']]) if g['edition'] == 'readable' else None
     assert g['edition'] == 'readable' or not HUB_ITEMS[g['id']].get('readable_files'), f'{g["id"]}: only readable guides have readable_files'
+# ---------- compact guides: the compact files and groups a guide cites (owner decision 29 Nov 2026, item 23). The compact module list is
+# data/sernau/modules-compact.tsv (groups by the readable edition's rule); a guide's list is data/sernau/compact-files/<slug>.tsv
+# (module, count, basis), declared on the hub item as compact_files: {unit, note}. There are no compact group pages or compact map yet,
+# so files link to the pinned compact source on GitHub and groups are plain labels.
+COMPACT_FILES_D = os.path.join(REPO, 'data', 'sernau', 'compact-files')
+COMPACT_MODULES = {}
+for line in open(os.path.join(REPO, 'data', 'sernau', 'modules-compact.tsv'), encoding='utf-8'):
+    if line.startswith('#') or line.startswith('module\t'):
+        continue
+    module, group, path, *_ = line.rstrip('\n').split('\t')
+    assert module not in COMPACT_MODULES
+    COMPACT_MODULES[module] = {'group': group, 'path': path}
+assert len(COMPACT_MODULES) == sernau_data['edition']['compact']['modules'], 'modules-compact.tsv and edition.json disagree on the compact module count'
+COMPACT_SOURCE = f'https://github.com/lsernau/grh-lean/blob/{sernau_data["edition"]["revision"]}/'
+COMPACT_BASIS = {'link': 'hyperlink', 'path': 'exact path', 'declaration': 'declaration name'}
+def compact_coverage(g, item):   # -> None, or {'groups': [(group, files, cites)], 'files': [(module, cites, basis)], 'bases': {basis: files}, 'unit', 'note'}
+    spec, path = item.get('compact_files'), os.path.join(COMPACT_FILES_D, f'{g["slug"]}.tsv')
+    assert bool(spec) == os.path.exists(path), f'{g["id"]}: compact_files and data/sernau/compact-files/{g["slug"]}.tsv go together'
+    assert g['edition'] == 'compact' or not spec, f'{g["id"]}: only compact guides have compact_files'
+    if not spec:
+        return None
+    files = {}
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or line.startswith('module\t'):
+            continue
+        module, n, basis = line.rstrip('\n').split('\t')
+        assert module in COMPACT_MODULES and int(n) > 0 and module not in files and basis in COMPACT_BASIS, f'{g["id"]}: bad row {line!r} in {path}'
+        files[module] = (int(n), basis)
+    per = collections.defaultdict(lambda: [0, 0])
+    for module, (n, _) in files.items():
+        per[COMPACT_MODULES[module]['group']][0] += 1
+        per[COMPACT_MODULES[module]['group']][1] += n
+    ids = sorted(per, key=lambda gr: (-per[gr][1], gr))
+    return {'groups': [(gr, *per[gr]) for gr in ids], 'unit': spec['unit'], 'note': spec.get('note', ''),
+            'bases': dict(collections.Counter(b for _, b in files.values())),
+            'files': sorted(((m, n, b) for m, (n, b) in files.items()), key=lambda r: (ids.index(COMPACT_MODULES[r[0]]['group']), -r[1], r[0]))}
+for g, _ in guide_readings:
+    g['compact'] = compact_coverage(g, HUB_ITEMS[g['id']])
+# Group pages (owner decision 29 Nov 2026): a readable group page lists every readable guide that cites at least one of the group's
+# files, derived from the same per-guide file lists as the guide pages (g['coverage']). Order: trust tier, then how many of the group's
+# files the guide cites (most first), then the hub order. A guide with no file list (Sonoda: groups only) stays on the groups
+# readable_group_guides names, with no count. The hand lists readable_group_guides and the readings' outsideReadings no longer decide
+# what a group page lists (a guide with a file list is on a group only through its files).
+GROUP_GUIDES = {}   # group -> [(guide, files of the group it cites; 0 = listed by hand, no file list)]
+for gr in READABLE_GROUPS:
+    rows = []
+    for rank, g in enumerate(guide_sections['readable_guides']):
+        cov = g['coverage']
+        n = next((nf for grp, nf, _ in cov['groups'] if grp == gr), 0) if cov else 0
+        hand = not HUB_ITEMS[g['id']].get('readable_files') and g['slug'] in READABLE_GROUP_GUIDES.get(gr, [])
+        if n or hand:
+            rows.append((g['tier'], -n, rank, g, n))
+    GROUP_GUIDES[gr] = [(g, n) for *_, g, n in sorted(rows, key=lambda r: r[:3])]
 KNOWN_PATHS |= {group['href'] for group in READABLE_GROUPS.values()}
 # site links added under a page's own text (the drafts are published as written, so these are not part of them)
 RELATED = {'/status/': [('/core/', CORE_NAV), ('/proof-in-numbers/', NUMBERS_NAV),
@@ -2872,6 +2966,11 @@ GUIDES_STUB = ({'title': 'Guides to the Lean proof of the Riemann hypothesis',
                 'h1': 'Guides to the proof by other people', 'path': '/guides/'},
                'Guides, explainers and verification pages about the Lean proof of the Riemann hypothesis, written by other people. '
                'Each entry says whether its author ran checks of the Lean proof or explains it without checking it.\n')
+RELATED_GUIDES = GUIDE_CATALOGUE.get('related_guides', {})
+# where a related link points: a guide page, or for a card without a page (page: false) its anchor on /guides/
+GUIDE_HREF = {**GPATH, **{g['slug']: f'/guides/#{g["id"]}' for g in GD if g['slug'] and not g['page'] and not g.get('map_only')}}
+assert all(slug in GUIDE_HREF and all(other in GUIDE_HREF and other != slug for other in targets)
+           for slug, targets in RELATED_GUIDES.items())
 def gnodes(g):
     return len(g['refs'])
 def gmapq(g):
@@ -2879,37 +2978,43 @@ def gmapq(g):
 def ghub_tail(g):
     if 'edition' in g:
         cov = g.get('coverage')
+        cc = g.get('compact')
         extra = [(f'{len(cov["groups"])} Sernau {"group" if len(cov["groups"]) == 1 else "groups"} on the map', GPATH[g['slug']] + '#groups')] if cov else \
+                [(f'{len(cc["files"]):,} compact files in {len(cc["groups"])} groups cited', GPATH[g['slug']] + '#files')] if cc else \
                 [('No map placement', None)] if g['edition'] == 'compact' else []
+        omap = next((m for m in GD if m['id'] == g['id'] and m.get('map_only')), None)
+        if omap and gnodes(omap):
+            extra.append((f'{gnodes(omap)} nodes on the original map', GPATH[g['slug']] + '#nodes'))
         return [(g['source_label'], g['url']), *extra, *((link['title'], link['url']) for link in g['links'])]
+    if not g['page']:   # its nodes are not on the map (guides.yaml page: false), so the card gives no node count, only its related guides
+        return [(label, GUIDE_HREF[slug]) for slug, label in RELATED_GUIDES.get(g['slug'], {}).items()]
     n = gnodes(g)
     nn = f'{n} {"node" if n == 1 else "nodes"}'
-    tail = [(f'On the map: {nn}', gmapq(g) if g['page'] else None)] if n else [('0 nodes on the map', None)]
-    if g['page']:
-        tail.append(('Guide page ›', GPATH[g['slug']]))
+    tail = [(f'On the map: {nn}', gmapq(g))] if n else [('0 nodes on the map', None)]
+    tail.append(('Guide page ›', GPATH[g['slug']]))
     return tail
 
 def gentry_html(g):
-    meta = ' · '.join(x for x in (gposted(g), H(gversion(g)), f'Licence: {H(g["licence"])}' if g['licence'] else '') if x)
+    meta = ' · '.join(x for x in (gposted(g), gvdate(g), H(gversion(g)), f'Licence: {H(g["licence"])}') if x)
     tail = ' · '.join(f'<a href="{H(url)}">{H(title)}</a>' if url else H(title) for title, url in ghub_tail(g))
-    anchor = f' id="{H(g["id"])}"' if 'edition' in g else ''
+    anchor = f' id="{H(g["id"])}"' if 'edition' in g or not g['page'] else ''
     # Match the card's fragment offset so its title clears the fixed header.
     aliases = ''.join(f'<span id="{H(alias)}" style="scroll-margin-top:84px"></span>' for alias in g.get('aliases', []))
     detail = g.get('detail')
     href = GPATH[g['slug']] if 'edition' in g else g['url']
     return (f'<li class="gentry"{anchor}>{gav(g, 48)}<div class="gbody">{aliases}<p class="gauth">{gauthor(g)}</p>'
             f'<a class="gtitle" href="{H(href)}">{H(g["title"])}</a><p class="gmeta">{meta}</p>'
-            f'<p class="gstl">{gstatus(g, g["hub_status"])}</p>' + (f'<p class="gstl">{gai_tag(g)}</p>' if g['ai'] else '')
+            f'<p class="gstl">{gstatus(g)}</p>' + (f'<p class="gstl">{gai_tag(g)}</p>' if g['ai'] else '')
             + (f'<p>{H(detail)}</p>' if detail else '')
             + (f'<p class="gmeta">{tail}</p>' if tail else '') + '</div></li>')
 
 def gentry_md(g):
-    status = g['hub_status'] or G_STATUS_T[g['status']]
-    bits = [g['byline'] or g['name'] or 'No author named on the page', f'originally posted at {_host(g["posted_url"])}' + (f' on {gdate(g["date"])}' if g['date'] else ''),
-            gversion(g), f'licence: {g["licence"]}' if g['licence'] else '', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
+    status = glabel(g)
+    bits = [g['byline'] or g['name'] or 'No author named on the page', f'originally posted at {_host(g["posted_url"])}',
+            lc1(gvdate(g)), lc1(gversion(g)), f'licence: {g["licence"]}', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
             gai_md(g), g.get('detail')]
     bits.extend(f'[{title}]({url})' if url else title for title, url in ghub_tail(g))
-    anchors = ''.join(f'<a id="{H(anchor)}"></a>' for anchor in [g['id'], *g['aliases']]) if 'edition' in g else ''
+    anchors = ''.join(f'<a id="{H(anchor)}"></a>' for anchor in [g['id'], *g.get('aliases', [])]) if 'edition' in g or not g['page'] else ''
     href = GPATH[g['slug']] if 'edition' in g else g['url']
     return f'- {anchors}[{g["title"]}]({href}) · ' + ' · '.join(b for b in bits if b) + '\n'
 
@@ -2964,15 +3069,12 @@ def dist_txt(k):
 
 GUIDE_TITLES = {g['slug']: g['title'] for g in GD if g['page']}
 GUIDE_TITLES.update({g['slug']: g['title'] for g, _ in guide_readings})
-RELATED_GUIDES = GUIDE_CATALOGUE.get('related_guides', {})
-assert all(slug in GPATH and all(other in GPATH and other != slug for other in targets)
-           for slug, targets in RELATED_GUIDES.items())
 assert all(group in READABLE_GROUPS and all(slug in GPATH for slug in slugs)
            for group, slugs in READABLE_GROUP_GUIDES.items())
 
 def guide_page(g, edition, desc, meta, acts, content, md, *, notice=''):
     path = GPATH[g['slug']]
-    related = [(label, GPATH[slug]) for slug, label in RELATED_GUIDES.get(g['slug'], {}).items()]
+    related = [(label, GUIDE_HREF[slug]) for slug, label in RELATED_GUIDES.get(g['slug'], {}).items()]
     if not g.get('coverage'):   # a guide with a groups block lists its groups there
         related += [(READABLE_GROUPS[group]['label'], READABLE_GROUPS[group]['href'])
                     for group, slugs in READABLE_GROUP_GUIDES.items() if g['slug'] in slugs]
@@ -2992,7 +3094,7 @@ def guide_page(g, edition, desc, meta, acts, content, md, *, notice=''):
             + explore(('/guides/', 'All guides')) + '</div>')
     about = {'@type': 'CreativeWork', 'name': g['title'], 'url': g['url'],
              **({('contributor' if g['byline'] else 'author'): {'@type': 'Person', 'name': g['name'], **({'url': g['home']} if g['home'] else {})}} if g['name'] else {}),
-             **({'datePublished': g['date'].isoformat()} if g['date'] else {}), **({'license': g['licence']} if g['licence'] else {})}
+             **({'datePublished': g['date'].isoformat()} if g['date'] else {}), **({'license': g['licence']} if not g['licence'].startswith('none stated') else {})}
     page(path, title, desc, 'page', body,
          [{'@type': 'WebPage', '@id': SITE + path, 'url': SITE + path, 'name': title, 'about': about, 'isPartOf': {'@id': SITE_ID}},
           crumbs_ld(*trail), ORG], .5, md=md)
@@ -3005,6 +3107,43 @@ for d in os.listdir(G_DIR):   # pages of guides that no longer have one (only fo
             for f in fs:
                 os.remove(os.path.join(r, f))
             os.rmdir(r)
+def gnode_rows_md(g, rows):
+    return ''.join(f'| [{ctitle(k)}]({SITE}{CPATH[k]}) | {dist_txt(k)} | '
+                   + (grefs_md(g, page_groups(ps), g['notes'].get(k, [])) or '–') + f' | {gbasis(g, k)} |\n' for k, ps in rows)
+def gnode_table(g):   # the original-archive node table and the method text of a guide -> (rows, count, table html, how we mapped it); shared by the guide pages and Nelson's readable page
+    rows = sorted(g['refs'].items(), key=lambda kv: (dist.get(kv[0], 99), ctitle(kv[0])))
+    nrow = len(rows)
+    tbl = ('<div class="tablewrap"><table class="gnodes"><thead><tr><th class="gcn">Node</th><th class="gcd">Steps from main theorem</th><th class="gcp">Location</th><th class="gcb">Matched by</th></tr></thead><tbody>'
+           + ''.join(f'<tr><td><a href="{CPATH[k]}">{H(ctitle(k))}</a></td><td>{dist_txt(k)}</td><td>{grefs_html(g, page_groups(ps), g["notes"].get(k, [])) or "–"}</td><td>{H(gbasis(g, k))}</td></tr>' for k, ps in rows)
+           + '</tbody></table></div>') if rows else '<p class="meta">0 nodes on the map.</p>'
+    # a node whose rows all rest on the agent short-name pass (guide-refs basis 'agent'): counted from the basis column, not typed
+    agent_only = sum(1 for k, _ in rows if g['basis'].get(k) and all(b == 'agent' for b in g['basis'][k]))
+    if g['from_refs']:
+        how = ('Each node is a cluster of the map holding a Lean declaration or file that the guide names on that page, found by '
+               + (f'exact match of full names and file paths for {_plural(nrow - agent_only, "node")}, and by a reviewed short-name match alone for {agent_only}.'
+                  if agent_only else 'exact match of full names and file paths.'))
+    else:
+        how = 'Each node is a cluster holding a Lean file or declaration the guide names. Pages are not mapped yet.'
+    if g['from_refs'] and any('agent' in bs for bs in g['basis'].values()):
+        how += (' A checked agent pass then added short-name matches: names that the page writes without their namespace or '
+                'folders, each resolved by a script to one declaration or file of the archive ("short name in text"). '
+                'A second run checked a sample of 20 of them per guide; the ones that failed were removed.')
+    if not nrow:
+        how = G_HOW_NONE
+    if g['manual']:
+        nm = len({k for k, _ in g['manual']})
+        ev = '; '.join(dict.fromkeys(e for _, e in g['manual']))
+        auto = any(k not in {k2 for k2, _ in g['manual']} for k in g['refs'])
+        how = ((how + ' ') if auto else 'The guide names no Lean declaration or file of the archive. ') + \
+              f'{"One node is" if nm == 1 else f"{nm} nodes are"} listed by hand, from the guide\'s own words: {ev}' + ('' if ev.rstrip('"\'”').endswith('.') else '.')
+    if rows:
+        how += ' These matches use the Alpöge original archive.'
+    if any(g['notes'].values()):
+        how += ' Audit notes are Markdown files in the guide\'s repository that name Lean files or declarations; they are listed by file name.'
+    if g['mapping_note']:
+        how += ' ' + g['mapping_note']
+    return rows, nrow, tbl, how
+
 for g in GD:
     if not g['page'] or g.get('map_only'):
         continue
@@ -3028,15 +3167,15 @@ for g in GD:
             if f not in copies:
                 os.remove(os.path.join(fdir, f))
     name = g['name'] or 'No author named'
-    vers = [vlabel(v) + (f' ({gdate(_gdate(v.get("date")))})' if _gdate(v.get('date')) else '') for v in g['versions'] if v.get('version') is not None]
     meta = [gposted(g) + '.']
     if g['edition_citation']:
         meta = [MDIT.renderInline(g['edition_citation'])]
     else:
-        if vers:
-            meta.append(f'{"Version" if len(vers) == 1 else "Versions"} read: {H(", ".join(vers))}.')
-        if g['licence']:
-            meta.append(f'Licence: {H(g["licence"])}.')
+        if gvdate(g):
+            meta.append(f'{H(gvdate(g))}.')
+        if gversion(g):
+            meta.append(f'{H(gversion(g))}.')
+        meta.append(f'Licence: {H(g["licence"])}.')
     mapped_version = g['mapped_version']
     if mapped_version:
         mapped_label = f'Mapped edition ({mapped_version}) on {_host(g["url"])}'
@@ -3046,41 +3185,18 @@ for g in GD:
     else:
         acts = [f'<a class="btn" href="{H(g["url"])}">Read the original</a>']
         mapped_md = ''
+    if g['live_url']:
+        assert g['live_url'].startswith('https://'), f'guide {s}: invalid live_url'
+        acts.append(f'<a class="btn" href="{H(g["live_url"])}">{H(g["live_label"])}</a>')
+        mapped_md += f'[{g["live_label"]}]({g["live_url"]})\n\n'
     if copy:
         copy_label = f'Read our copy ({mapped_version} PDF)' if mapped_version else 'Read our copy'
         copy_act = f'<a class="btn" href="{copy[0]}">{H(copy_label)}</a>'
         acts.insert(0 if mapped_version else len(acts), copy_act)
         acts.append(f'<a class="btn" href="{copy[0]}" download>Download</a>')
-    rows = sorted(g['refs'].items(), key=lambda kv: (dist.get(kv[0], 99), ctitle(kv[0])))
-    nrow = len(rows)
+    rows, nrow, tbl, how = gnode_table(g)
     if nrow:   # a guide that cites no node has no map view
         acts.append(f'<a class="btn primary" href="{H(gmapq(g))}">On the map</a>')
-    tbl = ('<div class="tablewrap"><table class="gnodes"><thead><tr><th class="gcn">Node</th><th class="gcd">Steps from main theorem</th><th class="gcp">Pages</th><th class="gcb">Matched by</th></tr></thead><tbody>'
-           + ''.join(f'<tr><td><a href="{CPATH[k]}">{H(ctitle(k))}</a></td><td>{dist_txt(k)}</td><td>{grefs_html(g, page_groups(ps), g["notes"].get(k, [])) or "–"}</td><td>{H(gbasis(g, k))}</td></tr>' for k, ps in rows)
-           + '</tbody></table></div>') if rows else '<p class="meta">0 nodes on the map.</p>'
-    if g['from_refs']:
-        how = ('Each node is a cluster of the map holding a Lean declaration or file that the guide names on that page, found by '
-               'exact match of full names and file paths.')
-    else:
-        how = 'Each node is a cluster holding a Lean file or declaration the guide names. Pages are not mapped yet.'
-    if g['from_refs'] and any('agent' in bs for bs in g['basis'].values()):
-        how += (' A checked agent pass then added short-name matches: names that the page writes without their namespace or '
-                'folders, each resolved by a script to one declaration or file of the archive ("short name in text"). '
-                'A second run checked a sample of 20 of them per guide; the ones that failed were removed.')
-    if not nrow:
-        how = G_HOW_NONE
-    if g['manual']:
-        nm = len({k for k, _ in g['manual']})
-        ev = '; '.join(dict.fromkeys(e for _, e in g['manual']))
-        auto = any(k not in {k2 for k2, _ in g['manual']} for k in g['refs'])
-        how = ((how + ' ') if auto else 'The guide names no Lean declaration or file of the archive. ') + \
-              f'{"One node is" if nm == 1 else f"{nm} nodes are"} listed by hand, from the guide\'s own words: {ev}' + ('' if ev.rstrip('"\'”').endswith('.') else '.')
-    if rows:
-        how += ' These matches use the Alpöge original archive.'
-    if any(g['notes'].values()):
-        how += ' Audit notes are Markdown files in the guide\'s repository that name Lean files or declarations; they are listed by file name.'
-    if g['mapping_note']:
-        how += ' ' + g['mapping_note']
     if copy:
         l = vlabel(copy[1])
         d_ = gdate(_gdate(copy[1].get('date')))
@@ -3100,12 +3216,22 @@ for g in GD:
     photo_credit = (f'<p class="meta gcredit">{"Logos" if len(psrcs) > 1 else "Photo"}: '
                     + ', '.join(f'<a href="{H(x)}">{H(_host(x))}</a>' for x in psrcs) + '</p>' if g['ph96'] and psrcs else '')
     zero_extra = how.removeprefix(G_HOW_NONE).strip()   # an unmapped guide: one muted line instead of an empty table and method
+    reading_html = reading_md = ''
+    if g['reading']:   # optional page text (Markdown, "## Where to start"), after the card sentence: Eto
+        reading_text = f'{g["detail"]}\n\n{g["reading"].rstrip()}\n' if g['detail'] else g['reading'].rstrip() + '\n'
+        bad = [url for url in re.findall(r'\]\((/[^)#\s]*)', reading_text) if url not in KNOWN_PATHS]
+        assert not bad, f'{g["id"]}: links to pages that do not exist: {bad}'
+        reading_html, reading_md = md_html(reading_text), reading_text + '\n'
+    sup = g['superseded']
+    if sup and nrow:   # the nodes are from editions the author has since replaced: say so above the table and in the method, with his words
+        how += f' The author\'s statement on the earlier materials, which these nodes come from: "{sup["quote"]}"' + (f' ({sup["loc"]})' if sup['loc'] else '') + '.'
+        tbl = f'<p class="meta gsupnote">These {nrow} nodes are {gsup_link(g)}; his compact write-up replaces them.</p>' + tbl
     if nrow:
-        content = (companion_html + f'<h2 id="nodes">Nodes in this guide <span class="n">{nrow}</span></h2>{tbl}'
+        content = (companion_html + reading_html + f'<h2 id="nodes">Nodes in this guide <span class="n">{nrow}</span></h2>{tbl}'
                    f'<h2 id="how">How we mapped it</h2><p>{H(how)}</p>'
                    f'<p>Authors can correct this: post to <a href="{X_FEEDBACK}">@SomTheBuilder</a> on X.</p>{photo_credit}')
     else:
-        content = (companion_html + f'<p class="meta gzero">{H(G_ZERO)}' + (f' {H(zero_extra)}' if zero_extra else '')
+        content = (companion_html + reading_html + f'<p class="meta gzero">{H(G_ZERO)}' + (f' {H(zero_extra)}' if zero_extra else '')
                    + f' Authors can correct this: post to <a href="{X_FEEDBACK}">@SomTheBuilder</a> on X.</p>{photo_credit}')
     desc = meta_desc((f'{name}: a guide to the Lean proof of the Riemann hypothesis, on the map: the {nrow} '
                       f'{"cluster" if nrow == 1 else "clusters"} it cites, with the pages that cite each. ' if nrow else
@@ -3113,22 +3239,46 @@ for g in GD:
     original_label = 'First edition' if mapped_version else 'Original'
     md = (f'# {g["title"]}\n\nEdition covered: Alpöge original proof.\n\n{g["byline"] or name}' + (f' ({g["home"]})' if g['home'] and not g['byline'] else '') + f'. {original_label}: {g["posted_url"]}'
           + (f' · {g["edition_citation"]}' if g['edition_citation'] else
-             (f' · posted {gdate(g["date"])}' if g['date'] else '') + (f' · versions read: {", ".join(vers)}' if vers else '')
-             + (f' · licence: {g["licence"]}' if g['licence'] else '')) + '\n\n'
-          + G_STATUS_T[g['status']] + (f': "{" ".join(str(g["quote"]).split())}"' if g.get('quote') else '') + '\n\n'
+             (f' · {lc1(gvdate(g))}' if gvdate(g) else '') + (f' · version read: {gver_label(g)}' if gver_label(g) else '')
+             + f' · licence: {g["licence"]}') + '\n\n'
+          + glabel(g) + (f': "{" ".join(str(g["quote"]).split())}"' if g.get('quote') else '') + '\n\n'
           + (gai_md(g) + '\n\n' if g['ai'] else '')
           + mapped_md + (f'Our copy: {SITE}{copy[0]}\n\n' if copy else '') + (f'On the map: {SITE}{gmapq(g)}\n\n' if nrow else f'{G_ZERO}\n\n')
-          + companion_md
-          + ((f'## Nodes in this guide ({nrow})\n\n| Node | Steps from main theorem | Pages | Matched by |\n|---|---|---|---|\n'
-              + ''.join(f'| [{ctitle(k)}]({SITE}{CPATH[k]}) | {dist_txt(k)} | '
-                        + (grefs_md(g, page_groups(ps), g['notes'].get(k, [])) or '–') + f' | {gbasis(g, k)} |\n' for k, ps in rows)
+          + companion_md + reading_md
+          + ((f'## Nodes in this guide ({nrow})\n\n'
+              + (f'These {nrow} nodes are [{G_SUP_T}]({SITE}/guides/{sup["by"]}/); his compact write-up replaces them.\n\n' if sup else '')
+              + '| Node | Steps from main theorem | Location | Matched by |\n|---|---|---|---|\n'
+              + gnode_rows_md(g, rows)
               + f'\n## How we mapped it\n\n{how}\n\n') if nrow else (f'{zero_extra}\n\n' if zero_extra else ''))
           + f'Authors can correct this: post to @SomTheBuilder on X ({X_FEEDBACK}).\n'
           + (f'\n{"Logos" if len(psrcs) > 1 else "Photo"}: {", ".join(psrcs)}\n' if photo_credit else ''))
     guide_page(g, 'Alpöge original proof', desc, meta, acts, content, md)
 
 G_EDITION = {'original': 'Alpöge original proof', 'readable': 'Sernau readable edition', 'compact': 'Sernau compact edition'}
-G_NO_MAP = 'This guide follows the compact edition, which has no placement on the map here: the Sernau map covers the readable edition only.'
+G_NO_FILES = ('This guide names no file or declaration of the compact edition, so it has no list of files cited and no placement on the map '
+              '(the Sernau map covers the readable edition only).')
+G_COMPACT_NOTE = 'The site has no pages or map for the compact edition yet. Each file links to the pinned compact source on GitHub; the groups are labels only.'
+def compact_blocks(g):   # the compact guide page's "Files cited" block -> (html, markdown)
+    cov = g['compact']
+    groups, files, bases = cov['groups'], cov['files'], cov['bases']
+    nfile, ncite = len(files), sum(n for _, n, _ in files)
+    kinds = ', '.join(f'{k:,} by {COMPACT_BASIS[b]}' for b, k in sorted(bases.items(), key=lambda kv: -kv[1]))
+    lead = (f'The files of the compact edition at revision {sernau_data["edition"]["revision"][:8]} that this guide cites, in the groups of that edition '
+            f'(the first two parts of the module name, as for the readable edition). A citation here is {cov["unit"]}. '
+            f'{_plural(nfile, "file")} in {_plural(len(groups), "group")}, {_plural(ncite, "citation")}: {kinds}. {cov["note"]} {G_COMPACT_NOTE}')
+    rows = ''.join(f'<tr><td>{H(gr)}</td><td>{nf:,}</td><td>{nc:,}</td></tr>' for gr, nf, nc in groups)
+    table = ('<div class="tablewrap"><table class="gnodes"><thead><tr><th class="gcn">Group</th><th class="gcd">Files cited</th>'
+             f'<th class="gcp">Citations</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    frows = ''.join(f'<tr><td><a href="{H(COMPACT_SOURCE + COMPACT_MODULES[m]["path"])}">{H(m)}</a></td><td>{n:,}</td>'
+                    f'<td>{H(COMPACT_MODULES[m]["group"])}</td><td>{H(COMPACT_BASIS[b])}</td></tr>' for m, n, b in files)
+    table += (f'<details class="refs" id="file-list" style="scroll-margin-top:84px"><summary>Files cited ({nfile:,})</summary><div class="tablewrap"><table class="gnodes"><thead><tr>'
+              f'<th class="gcn">File</th><th class="gcd">Citations</th><th class="gcp">Group</th><th class="gcb">Matched by</th></tr></thead><tbody>{frows}</tbody></table></div></details>')
+    html = f'<h2 id="files" style="scroll-margin-top:84px">Files cited <span class="n">{nfile:,}</span></h2><p>{H(lead)}</p>{table}'
+    md = (f'\n## Files cited ({nfile:,})\n\n{lead}\n\n| Group | Files cited | Citations |\n|---|---|---|\n'
+          + ''.join(f'| {gr} | {nf:,} | {nc:,} |\n' for gr, nf, nc in groups)
+          + '\n| File | Citations | Group | Matched by |\n|---|---|---|---|\n'
+          + ''.join(f'| [{m}]({COMPACT_SOURCE + COMPACT_MODULES[m]["path"]}) | {n:,} | {COMPACT_MODULES[m]["group"]} | {COMPACT_BASIS[b]} |\n' for m, n, b in files))
+    return html, md_abs(md)
 def gmap_one(group):   # the Sernau map with one group selected
     return f'{SERNAU_MAP}?group={READABLE_GROUPS[group]["slug"]}'
 def coverage_blocks(g):   # the readable guide page's groups (and cited files) block -> (html, markdown)
@@ -3165,24 +3315,28 @@ def coverage_blocks(g):   # the readable guide page's groups (and cited files) b
 for g, reading in guide_readings:
     edition = G_EDITION[g['edition']]
     meta = [gposted(g) + '.']
+    if gvdate(g):
+        meta.append(f'{H(gvdate(g))}.')
     label = gversion(g)
     if label:
         meta.append(f'{H(label)}.')
-    if g['licence']:
-        meta.append(f'Licence: {H(g["licence"])}.')
+    meta.append(f'Licence: {H(g["licence"])}.')
     cov = g['coverage']
+    omap = next((m for m in GD if m['id'] == g['id'] and m.get('map_only')), None)   # a readable guide that also cites the original archive (Nelson): its node list
     acts = [f'<a class="btn{"" if cov else " primary"}" href="{H(g["url"])}">{H(g["source_label"])}</a>']
     if cov:   # one group: the map opens on it; several: the whole map (see the note above readable_coverage)
         acts.append(f'<a class="btn primary" href="{H(gmap_one(cov["groups"][0][0]) if len(cov["groups"]) == 1 else SERNAU_MAP)}">On the map</a>')
+    if omap:
+        acts.append(f'<a class="btn" href="{H(gmapq(omap))}">On the original map</a>')
     sources = ''.join(f'- [{link["title"]}]({link["url"]})\n' for link in g['links'])
     text = f'{g["detail"]}\n\n{reading.rstrip()}\n'
     if sources:
         text += '\n## Source links\n\n' + sources
     bad = [url for url in re.findall(r'\]\((/[^)#\s]*)', text) if url not in KNOWN_PATHS]
     assert not bad, f'{g["id"]}: links to pages that do not exist: {bad}'
-    md = md_abs(f'# {g["title"]}\n\n{g["name"]} · {edition} · {G_STATUS_T[g["status"]]}'
-                + (f' · {gdate(g["date"])}' if g['date'] else '') + (f' · {label}' if label else '')
-                + (f' · Licence: {g["licence"]}' if g['licence'] else '')
+    md = md_abs(f'# {g["title"]}\n\n{g["name"]} · {edition} · {glabel(g)}'
+                + (f' · {gvdate(g)}' if gvdate(g) else '') + (f' · {label}' if label else '')
+                + f' · Licence: {g["licence"]}'
                 + f'\n\n[{g["source_label"]}]({g["url"]})\n\n'
                 + (gai_md(g).replace('(' + g['ai']['url'], '([source](' + g['ai']['url'] + ')', 1) + '\n\n' if g['ai'] else '')
                 + f'{text}\n[All guides](/guides/)\n')
@@ -3191,12 +3345,27 @@ for g, reading in guide_readings:
         html_, md_ = coverage_blocks(g)
         content += html_
         md += md_
+    if omap:   # the same node table and method as the original-archive guide pages
+        orows, onrow, otbl, ohow = gnode_table(omap)
+        olead = ('The sheets of the original route, the 25 November snapshot of the workbook, cite these nodes of the Alpöge original map. '
+                 'The groups and files above are those of the readable edition.')
+        content += (f'<h2 id="nodes">Nodes in this guide <span class="n">{onrow}</span></h2><p>{H(olead)}</p>{otbl}'
+                    f'<h2 id="how">How we mapped it</h2><p>{H(ohow)}</p>'
+                    f'<p>Authors can correct this: post to <a href="{X_FEEDBACK}">@SomTheBuilder</a> on X.</p>')
+        md += (f'\n## Nodes in this guide ({onrow})\n\n{olead}\n\n| Node | Steps from main theorem | Location | Matched by |\n|---|---|---|---|\n'
+               + gnode_rows_md(omap, orows) + f'\n## How we mapped it\n\n{ohow}\n\nAuthors can correct this: post to @SomTheBuilder on X ({X_FEEDBACK}).\n')
+    elif g['compact']:
+        html_, md_ = compact_blocks(g)
+        content += html_
+        md += md_
     elif g['edition'] == 'compact':
-        content += f'<p class="meta gzero">{H(G_NO_MAP)}</p>'
-        md += f'\n{G_NO_MAP}\n'
-    if g['own_photo'] and g['photo_source'] and g['ph96']:
-        content += f'<p class="meta gcredit">Photo: <a href="{H(g["photo_source"])}">{H(_host(g["photo_source"]))}</a></p>'
-        md += f'\nPhoto: {g["photo_source"]}\n'
+        content += f'<p class="meta gzero">{H(G_NO_FILES)}</p>'
+        md += f'\n{G_NO_FILES}\n'
+    if g['photo_source'] and g['ph96']:   # an own photo or one borrowed with portrait_from: credit the source entry's photo_source
+        psrcs = [x for x in (g['photo_source'], g['photo_source_also'] if g['ph96b'] else None) if x]
+        content += (f'<p class="meta gcredit">{"Logos" if len(psrcs) > 1 else "Photo"}: '
+                    + ', '.join(f'<a href="{H(x)}">{H(_host(x))}</a>' for x in psrcs) + '</p>')
+        md += f'\n{"Logos" if len(psrcs) > 1 else "Photo"}: {", ".join(psrcs)}\n'
     guide_page(g, edition, meta_desc(f'{g["name"]}. {g["detail"]}'), meta, acts, content, md)
 
 # ---------- text list of original clusters by distance
@@ -3370,8 +3539,10 @@ def render_readable(path, title, desc, kind, body, md=None, noindex=False):
          img=readable_image, edition='sernau', view=kind, noindex=noindex)
 
 build_sernau_pages(sernau_data, render_readable, share_slot=SHARE_SLOT,
-                   group_guides={group: {slug: (GPATH[slug], GUIDE_TITLES[slug]) for slug in slugs}
-                                 for group, slugs in READABLE_GROUP_GUIDES.items()})
+                   group_guides={group: {g['slug']: (GPATH[g['slug']], GUIDE_TITLES[g['slug']]) for g, _ in rows}
+                                 for group, rows in GROUP_GUIDES.items()},
+                   group_cites={group: {g['slug']: n for g, n in rows} for group, rows in GROUP_GUIDES.items()},
+                   group_shorts={group: {g['slug']: g['group_name'] for g, _ in rows} for group, rows in GROUP_GUIDES.items()})
 
 # Embed shells are static. The selected view and filters live in the query string.
 for normal, embed_path in EMBED_PATHS.items():

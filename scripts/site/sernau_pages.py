@@ -162,6 +162,23 @@ def edge_list(group, neighbors, data, incoming):
     return f'<ul class="sr-edge-list">{"".join(items)}</ul>' if items else '<p class="sr-muted">None among the readable groups.</p>'
 
 
+def cites_count(n):
+    """The count on a group page's guide row: how many of the group's files the guide cites."""
+    return f"{number(n)} {'file' if n == 1 else 'files'}" if n else ""
+
+
+def guide_rows(resources, md=False):
+    """The guides that cite a group, one row each: 'short name · title' as the link, the file count at the right.
+    resources: (href, short name, title, files cited; 0 = listed by hand, no count)."""
+    if md:
+        return "\n".join(f"- [{short} · {title}]({href})" + (f" · {cites_count(n)}" if n else "") for href, short, title, n in resources)
+    rows = "".join(
+        f'<li><a href="{esc(href)}"><span class="t">{esc(short)} · {esc(title)}</span>'
+        + (f'<span class="end">{cites_count(n)}</span>' if n else "") + "</a></li>"
+        for href, short, title, n in resources)
+    return f'<ul class="rows sr-guide-rows">{rows}</ul>'
+
+
 def group_content(group, data, share_slot, resources, reading):
     groups = {g["id"]: g for g in data["groups"]}
     modules = [data["modules"][name] for name in group["modules"]]
@@ -180,7 +197,8 @@ def group_content(group, data, share_slot, resources, reading):
   <p><code>{esc(group["id"])}</code> · {provenance(group)}</p>
   <p>{scope}</p>
   <p class="sr-actions">{link(MAP + "?group=" + quote(group["slug"]), "Locate on the map →", ' class="sr-primary"')}</p>
-  <p class="meta">{" · ".join(link(href, label) for href, label in resources)}</p>
+  <div class="sr-guides"><h2>Guides that cite this group</h2>{guide_rows(resources)}</div>
+  <p class="meta">{link("/status/#shorter-editions", "Verification of the shorter editions")}</p>
   {share_slot}
 </section>
 <div class="sr-overview-notes">
@@ -410,7 +428,7 @@ def readable_card(out, groups, edition):
     return "/og/sernau.png?v=" + sha256(dest.read_bytes()).hexdigest()[:10]
 
 
-def build_sernau_pages(data, render, *, share_slot, group_guides):
+def build_sernau_pages(data, render, *, share_slot, group_guides, group_cites, group_shorts):
     """Supply the shared writer with readable page content and its Markdown mirrors."""
     groups_md = "\n".join(f'- [{g["label"]}]({g["href"]}) · `{g["id"]}`' for g in data["groups"])
     totals = data["edition"]["totals"]
@@ -438,9 +456,11 @@ def build_sernau_pages(data, render, *, share_slot, group_guides):
     for group in groups.values():
         reading = data["readings"]["groups"].get(group["id"])
         guides = group_guides.get(group["id"], {})
-        outside = reading_resources(reading, guides) if reading else list(guides.values())
-        resources = [*outside, ("/status/#shorter-editions", "Verification of the shorter editions")]
-        resources_md = " · ".join(f"[{label}]({href})" for href, label in resources)
+        cites = group_cites.get(group["id"], {})   # guide slug -> how many of this group's files it cites (0: no file list)
+        shorts = group_shorts.get(group["id"], {})
+        resources = [(href, shorts[slug], label, cites.get(slug, 0)) for slug, (href, label) in guides.items()]   # already in page order
+        resources_md = ("## Guides that cite this group\n\n" + guide_rows(resources, True)
+                        + "\n\n[Verification of the shorter editions](/status/#shorter-editions)")
         members = []
         for name in group["modules"]:
             module = data["modules"][name]
