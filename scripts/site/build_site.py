@@ -2776,6 +2776,21 @@ HUB_ITEMS = {i['id']: i for i in GUIDE_CATALOGUE.get('hub_guides', [])}
 for g, _ in guide_readings:
     g['coverage'] = readable_coverage(g, HUB_ITEMS[g['id']]) if g['edition'] == 'readable' else None
     assert g['edition'] == 'readable' or not HUB_ITEMS[g['id']].get('readable_files'), f'{g["id"]}: only readable guides have readable_files'
+# Group pages (owner decision 29 Nov 2026): a readable group page lists every readable guide that cites at least one of the group's
+# files, derived from the same per-guide file lists as the guide pages (g['coverage']). Order: trust tier, then how many of the group's
+# files the guide cites (most first), then the hub order. A guide with no file list (Sonoda: groups only) stays on the groups
+# readable_group_guides names, with no count. The hand lists readable_group_guides and the readings' outsideReadings no longer decide
+# what a group page lists (a guide with a file list is on a group only through its files).
+GROUP_GUIDES = {}   # group -> [(guide, files of the group it cites; 0 = listed by hand, no file list)]
+for gr in READABLE_GROUPS:
+    rows = []
+    for rank, g in enumerate(guide_sections['readable_guides']):
+        cov = g['coverage']
+        n = next((nf for grp, nf, _ in cov['groups'] if grp == gr), 0) if cov else 0
+        hand = not HUB_ITEMS[g['id']].get('readable_files') and g['slug'] in READABLE_GROUP_GUIDES.get(gr, [])
+        if n or hand:
+            rows.append((g['tier'], -n, rank, g, n))
+    GROUP_GUIDES[gr] = [(g, n) for *_, g, n in sorted(rows, key=lambda r: r[:3])]
 KNOWN_PATHS |= {group['href'] for group in READABLE_GROUPS.values()}
 # site links added under a page's own text (the drafts are published as written, so these are not part of them)
 RELATED = {'/status/': [('/core/', CORE_NAV), ('/proof-in-numbers/', NUMBERS_NAV),
@@ -3396,8 +3411,9 @@ def render_readable(path, title, desc, kind, body, md=None, noindex=False):
          img=readable_image, edition='sernau', view=kind, noindex=noindex)
 
 build_sernau_pages(sernau_data, render_readable, share_slot=SHARE_SLOT,
-                   group_guides={group: {slug: (GPATH[slug], GUIDE_TITLES[slug]) for slug in slugs}
-                                 for group, slugs in READABLE_GROUP_GUIDES.items()})
+                   group_guides={group: {g['slug']: (GPATH[g['slug']], GUIDE_TITLES[g['slug']]) for g, _ in rows}
+                                 for group, rows in GROUP_GUIDES.items()},
+                   group_cites={group: {g['slug']: n for g, n in rows} for group, rows in GROUP_GUIDES.items()})
 
 # Embed shells are static. The selected view and filters live in the query string.
 for normal, embed_path in EMBED_PATHS.items():
