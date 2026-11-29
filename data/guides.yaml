@@ -1,100 +1,74 @@
-# Outside guides and explainers (tracker C9, items 68a to 68c). Written 23 Nov 2026.
-# NOT YET USED BY THE GENERATOR: build_site.py does not read this file. The /guides/ page (68e, 68f) and the
-# "explained elsewhere" cluster box (69b) come later.
+# Catalogue of outside guides for /guides/, the guide pages, the map and the cluster pages. Read by
+# scripts/site/build_site.py (guides:, hub_guides:, related_guides:, readable_group_guides:). The per-guide TSVs in
+# data/guide-refs/ say which clusters each guide cites; data/sernau/guide-files/ holds the readable files a guide cites.
 #
-# Fields per entry:
-#   author         a mapping since 24 Nov 2026 (see "Fields added on 24 Nov 2026" below). as_listed keeps the 23 Nov text.
-#   title         exact title on the page
-#   url            the page that was opened
-#   date           ISO date printed on the page, or the first public date found; date_note says what the date is
-#   type           kind of page
-#   language       en
-#   parts_covered  which parts of the proof the guide covers (from research/guides/candidates-2026-11-23.md,
-#                  where every page was read on 23 Nov; not re-read entry by entry on this pass)
-#   status         verified: the author ran or certifies checks of the Lean proof himself or itself.
-#                  explains-only: the author explains or maps the proof and ran no check of the archive.
-#   status_quote   exact words from the page that support the status
-#   tier           A or B, as in the candidates file
-#   clusters       tier A only (tracker 69a, 23 Nov 2026): ids of the clusters that hold the Lean files or declarations
-#                  the guide cites, as found by exact name. A short list or an empty one means the guide gives few
-#                  names, not that it covers little. Tier B entries have none yet.
-#   clusters_basis one line on how the list was made. Evidence table: research/guides/cluster-map-2026-11-23.tsv
+# guides:  (original archive; one entry per guide, in no particular order: the build sorts them)
+#   id, slug         id is the key of the guide-refs TSV. slug is the URL name: /guides/<slug>/ and /alpoge/?guide=<slug>
+#   page             true: the guide has its own page and is on the map. false: a card on /guides/ only (tamnd)
+#   listed           false: kept here but skipped everywhere (dropped_note says why). Absent counts as true
+#   trust_tier       1, 2 or 3 on every entry. Sets the order inside each section of /guides/, and of the guide lists on the
+#                    map and cluster pages: tier first, then the newest version, snapshot or posting date; `order` only
+#                    breaks ties. Definition fixed by the owner on 29 Nov 2026: it is about who puts their name to the
+#                    text, not about how much AI helped (AI use is disclosed on each card and does not change the tier).
+#                    1 = an established mathematician or a recognised institution puts their name to the text: faculty or a
+#                        researcher at a university or institute (for example Waterloo, IHES, MIT, Aarhus), or the Lean FRO
+#                        and Mathlib Initiative statement.
+#                    2 = named authors whose mathematical standing is less established: PhD students, engineers, company
+#                        founders, independent researchers and non-mathematicians.
+#                    3 = anonymous or organisation-only authorship, or the author states that no human has reviewed or
+#                        checked the text.
+#   order            tie-break inside a tier and date (1 first)
+#   author           {name, home, photo, photo_source, ...}. name_source, name_note, role, role_source, role_note and
+#                    photo_note record the evidence and are not shown. photo: file in research/guides/photos-src/ (or
+#                    data/guide-photos/); null: an initials badge. photo_also / photo_source_also: a second logo.
+#                    photo_crop: [left, top, size] of a square in the original. home_also: a second home link
+#   byline           replaces the author line on the card and page (organisation or joint credit)
+#   cite_as          short name in "cited on Jaswal, p. 12" lists; default the last word of author.name
+#   title, guide_title   guide_title: the guide's own title where the page's differs
+#   url, posted_at   url: the page that was opened. posted_at {url, date}: where and when first posted; date may be a
+#                    mapping {value, unconfirmed: true}, which the page then leaves out
+#   date, snapshot_date   shown date (older entries) and the date of the pinned snapshot; both only order and display
+#   format           pdf | web | repo
+#   licence          as stated, or "none stated"; licence_note quotes the source (not shown)
+#   host_copy        true: the licence allows a pinned copy, served when a version has `local` (a file) and a matching md5
+#   versions         list of {version, date, url, ...}: versions read, shown as "Version(s) read". Also read: file_url (the PDF
+#                    that page links point at), local (path of our pinned file), md5 (checked against it), keep_hosted.
+#                    commit, sha256, pages and note record the pin and are not shown
+#   mapped_version   the `version` the guide-refs rows were mapped from (its url must equal the entry's url)
+#   status           checked | explains. (The build still accepts the old verified and explains-only.)
+#   status_quote     the author's words that support the status; status_quote_url, status_quote_also and status_note
+#                    say where and add caveats (not shown)
+#   hub_status       the label shown for the status on the card, where the plain "Checked the proof" or "Explains the
+#                    proof" would say too much or too little
+#   hub_detail       one sentence on the card
+#   ai_statement     {quote, url, also: [{quote, url}], source}: the author's own verbatim words about AI use, with where
+#                    they are (url may carry a location note, e.g. '(page 2)'). Shown as "AI-assisted (author's
+#                    statement)". source: repository-history marks the one label that rests on commit trailers.
+#                    null: searched, nothing found. Absent: not recorded. ai_note says what was searched (not shown)
+#   companion_reading   {title, url, description}, or a list of them: shown on the page above the node table
+#   edition_citation    markdown that replaces the facts lines of the page (posted, versions, licence)
+#   mapping_note     added to "How we mapped it"
+#   clusters         only for a guide with no TSV in data/guide-refs/, or a hub item that is also mapped on the original map
+#   Descriptive only, not read by the build: type, language, parts_covered, title_note, date_note, retrieved,
+#   changed_since_*, dropped_note.
 #
-# Fields added on 24 Nov 2026 (lane 1, "guide facts"; design: research/plans/guides-design.md sections 1, 4, 6).
-# Every value comes from the author's own pages; the report with sources is research/guides/lane1-facts-2026-11-24.md.
-#   slug           short URL name: /guides/<slug>/ and /?guide=<slug>
-#   cite_as        optional short name in the cluster pages' "Cited by expert guides" lists ("Jaswal, p. 12"); default the
-#                  last word of author.name
-#   page           true: the guide has its own page. false: a line on /guides/ only (tamnd)
-#   listed         false: kept here but skipped by the build everywhere (hub, pages, sitemap, refs, photos); dropped_note says why
-#   order          hub order, 1 first. Rule: group 1 = authors with a university maths post, group 2 = other named
-#                  authors, group 3 = organisations and unnamed pages; newest first inside each group
-#   author.as_listed    the 23 Nov value, kept
-#   author.name         as the author writes it on a page they control
-#   author.name_source  that page; name_note says what else is there
-#   author.handle       GitHub handle, where the guide is a repository
-#   author.unconfirmed  false when the name is confirmed by the author's own page; true would mean a guess
-#   author.home         the author's home page (an organisation entry has home and home_also)
-#   author.role, role_source, role_note   the post as stated, where, and a caveat. null if none stated
-#   author.order_group  1, 2 or 3, as in the order rule
-#   author.photo        local copy of the original, research/guides/photos-src/<slug>.<ext>, not resized. null if none found
-#   author.photo_source the page the photo is on; photo_url the image file; photo_note size and caveats.
-#                       Organisations: the logo, with photo_also / photo_source_also for the second one
-#   posted_at      {url, date}: where and when first posted, date as printed (note says how it was found)
-#   format         pdf | web | repo: what the mapped object is
-#   licence        as stated, or "none stated"; licence_note quotes the source
-#   host_copy      true only if the licence allows redistribution (we may serve a pinned copy)
-#   versions       list of {version, date, url, ...}: versions read. md5, commit, pages, file where known
-#   title_latest   (Adriazola only) the title of the newest manuscript, when it differs from `title`
-#   changed_since_2026-11-23   what differed on 24 Nov from the 23 Nov entry. Existing fields are not edited, so a
-#                  field above (date, status_note, type) may be stale where this note says so
+# hub_guides:  (cards and pages for the Sernau readable and compact editions, and Eto's original-archive page)
+#   edition          original | readable | compact
+#   detail           the card sentence; reading: the page text in Markdown, starting "## Where to start" and "## Edition
+#                    and scope", other sections after; links: [{title, url}] on the card
+#   source_label     text of the first card link (default "Read at source")
+#   anchor_aliases   extra anchors on /guides/ for the card
+#   portrait_from    slug of a guide whose photo this one borrows. Without it the item may carry its own author.photo
+#                    (a GitHub avatar kept in data/guide-photos/, photo_source the profile)
+#   readable_files   (readable edition) {unit, note}: the guide cites Lean files of the readable edition, counted in
+#                    data/sernau/guide-files/<slug>.tsv (module, count). `unit` says what a count counts. The page then
+#                    shows its groups (readable_group_guides plus the files' groups), the files and an "On the map" link
+#   The other fields are as in guides:.
 #
-# Fields added on 24 Nov 2026 with the 13 new guides (lane 1: research/guides/new-2026-11-24/lane1-facts.md;
-# decisions: research/guides/new-2026-11-24/owner-decisions.md). Status may be written checked | explains (the build
-# reads both vocabularies).
-#   ai_statement   {quote, url, also: [{quote, url}]}: the author's own verbatim statement about AI or language-model use,
-#                  with where it is (url may carry a location note after the address, e.g. '(page 2)'). Shown as
-#                  "AI-assisted (author's statement)" with the quote and a link: guide page, hub tag, node panel, hover.
-#                  null if the author says nothing (never inferred). source: repository-history marks the one entry whose
-#                  label rests on the repository's commit trailers, not on the author's words (Epstein); it is shown as
-#                  "AI-assisted (repository history)" and says so
-#   ai_note        what was searched, or where the statement lives
-#   status_quote_url, status_quote_also, status_note   where the status quote is, further quotes, caveats
-#   author.photo   for Dixit, Xu, dial481, Qui Vincit and Toledo this is the author's own avatar, not a photograph
-#                  (owner decision: use it, cited like the others; it was lane 1's photo_candidate). The build writes
-#                  48 and 96 px WebP copies with no EXIF or GPS data
-#   author.name_basis    set when the name rests on a GitHub profile name field
-#   author.photo_crop   [left, top, size] of a square in the original, for a photo where the face is small (Plascencia)
-#   versions[].file_url  the address of the PDF the page links point at, where it differs from url (our copy replaces them)
-#   retrieved      date every field was read
+# related_guides:        {slug: {other slug: label}}, the "Related reading" links on a guide page
+# readable_group_guides: {Sernau group: [guide slugs]}, the guides listed on that group's page
 #
-# A field that could not be confirmed is written as a mapping with `unconfirmed: true`, plus the best value known
-# and where it came from. Pages were opened on 23 Nov 2026 (read with a page-reading tool that returns a summary,
-# so quotes are as returned; GitHub details come from the GitHub API) and again on 24 Nov 2026 (raw HTML, GitHub API,
-# a headless browser for pages that need scripts).
-#
-# Fields added on 29 Nov 2026 (guides round 3; owner decisions).
-#   trust_tier     1, 2 or 3 on every entry in guides: and hub_guides:. It sets the order inside each section of /guides/ (and the
-#                  order of the guide lists on the map and cluster pages): tier first, then the newest version, snapshot or posting
-#                  date first; `order` and order_group now only break ties. Not the older A/B `tier` of the candidates file.
-#                  Definition fixed by the owner on 29 Nov 2026 (round 4); it is about who puts their name to the text, not
-#                  about how much AI helped. AI use is disclosed on each card and does not change the tier.
-#                  1 = an established mathematician or a recognised institution puts their name to the text: faculty or a
-#                      researcher at a university or institute (for example Waterloo, IHES, MIT, Aarhus), or the Lean FRO
-#                      and Mathlib Initiative statement.
-#                  2 = named authors whose mathematical standing is less established: PhD students, engineers, company
-#                      founders, independent researchers and non-mathematicians.
-#                  3 = anonymous or organisation-only authorship, or the author states that no human has reviewed or
-#                      checked the text.
-#   author.photo   a hub_guides item without portrait_from may carry its own, as in guides: (here a GitHub avatar kept in
-#                  data/guide-photos/, photo_source the GitHub profile). Only for an account the guide itself links to.
-#   readable_files (hub_guides, readable edition) {unit, note}: the guide cites Lean files of Sernau's readable edition, listed
-#                  with counts in data/sernau/guide-files/<slug>.tsv (module, count). `unit` says what a count counts. The guide
-#                  page then shows its groups (from readable_group_guides plus the files' groups), the files and an "On the map"
-#                  link. Without it the page lists only its readable_group_guides groups.
-#
-# Not added: the 15 "maybe" entries (tier C), and Terence Tao's blog post (labelled B in the candidates file
-# but "context, not an explainer"; the candidates file has 5 rows marked B, the tracker says 4).
+# A value that could not be confirmed is written as a mapping with `unconfirmed: true`, plus the best value known.
 
 guides:
 
@@ -132,7 +106,7 @@ guides:
     type: guide (PDF) and verification hub
     language: en
     parts_covered: "Zeta case only. Deduces RH from inequality (M) plus two Dirichlet-character estimates; (M) is not proved there, its proof is taken from the Lean development. Part I strategy, Part II step checks. The page also links other people's checks."
-    status: verified
+    status: checked
     status_quote: "This page links to my own check of that Lean proof and to checks made by others. ... All four checks finished with no errors."
     hub_status: Explains the proof and links separate verification
     hub_detail: The 265-page v2 working draft covers the zeta-function case. It takes the main inequality from Lean. Rubinstein reports his separate machine checks of the original archive on the same site.
@@ -159,7 +133,6 @@ guides:
       pages: 265
       note: 'Title page: ''Version 2. Working draft, 22 November 2026''. The file was rebuilt on 23 Nov 2026 (PDF creation date 23 Nov 05:10 GMT) with no change of version label.'
     changed_since_2026-11-23: The v2 PDF carries a 23 Nov 2026 build date (file last-modified 23 Nov 05:10 GMT) under the same 'Version 2, 22 November' label. The landing page was last modified 23 Nov 13:08 GMT. Page text read on 24 Nov matches the 23 Nov entry. Re-pin the PDF by hash.
-    tier: A
     clusters: [k0292, k0417, k0422, k0430, k0437, k0451, k0464, k0485, k0641, k0682, k0685,
       k0688, k0693, k0694, k0695, k0697, k0701, k0751, k0752, k0754, k0775, k0782, k0971, k1084,
       k1091, k1098, k1108, k1110, k1114, k1117, k1628, k1633, k1636, k1638, k1640, k1642, k1651,
@@ -192,7 +165,7 @@ guides:
     type: verification page
     language: en
     parts_covered: "Verification only, no explanation of the mathematics: compile, axioms, nanoda, con-leche, lean4lean, comparator. Scope: 'GRH here means Dirichlet L-functions: all moduli and all characters.'"
-    status: verified
+    status: checked
     status_quote: "The published Lean source compiles without errors"
     status_note: The 25 November 2026 MIT update reports that all original-archive checks finished, including the default and paranoid kernels and the v4.36.0 Comparator run from exports against the canonical challenge.
     hub_detail: The MIT log reports that Comparator v4.36.0 passed on the original archive on 25 November, using exported proof data and the canonical challenge export. Sutherland ran the checks with Claude Code.
@@ -214,8 +187,6 @@ guides:
       date: '2026-11-24'
       url: https://math.mit.edu/~drew/grh/
       note: '''Page last updated 2026-11-24 03:30 UTC''.'
-    changed_since_2026-11-23: 'Page last updated 2026-11-24 03:30 UTC (was 2026-11-22 16:20). Status stays ''verified''. The summary now says every module has been replayed through the Lean kernel, nanoda and con-leche accept the full export, Comparator v4.33.0 reports ''Your solution is okay!'', and Lean''s paranoid kernel accepts it. Still in progress: the lake comparator (v4.36.0) run. The status_note above (default and paranoid kernels pending) is out of date.'
-    tier: A
     clusters: [k0677]
     clusters_basis: "The page names Main.lean and its five theorems (Main is in k0677). Its checks cover every module but name no other, so only k0677 is listed."
 
@@ -249,7 +220,7 @@ guides:
     type: official certification statement
     language: en
     parts_covered: "Verification: the four criteria (the statement is correct; the library compiles; the code proves the correct statement; the Lean proof is valid)."
-    status: verified
+    status: checked
     status_quote: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct"
     posted_at:
       url: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
@@ -264,7 +235,6 @@ guides:
       date: '2026-11-21'
       url: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
       note: No update note on the page. Wayback snapshots with different content digests exist for 21 to 24 Nov; text read on 24 Nov matches the 23 Nov entry.
-    tier: A
     clusters: [k0677]
     clusters_basis: "The statement names no Lean file. It certifies that the theorem proved in the library is Mathlib's RiemannHypothesis, which Main.lean proves (cluster k0677). No other cluster is listed."
 
@@ -294,7 +264,7 @@ guides:
     type: preprint (Zenodo, CC BY 4.0)
     language: en
     parts_covered: "States the five Main.lean theorems in ordinary notation; the reduction to an inequality excluding zeros right of 1/2; the analytic argument; where the inequality comes from; the Tate-Shafarevich bound for Tate twists."
-    status: explains-only
+    status: explains
     status_quote: "The theorems and their proofs are Alpöge's, and the guide is a reading of his archive."
     status_note: "The guide relays Sutherland's check ('A. Sutherland has compiled the archive and reports that Lean's kernel and two independent kernels accept it'); it ran none itself."
     posted_at:
@@ -319,7 +289,6 @@ guides:
       md5: 3024933685553636c1f9b8e93af708a5
       doi: 10.5281/zenodo.24432579
       note: 'The v2 record prints ''Published November 21, 2026 | Version v2'' and lists ''Nov 21, 2026'' in its version table. Its technical metadata reads ''Created November 22, 2026''. All versions: DOI 10.5281/zenodo.24410056.'
-    tier: A
     clusters: [k0040, k0158, k0162, k0173, k0212, k0248, k0286, k0296, k0302, k0417, k0419,
       k0430, k0437, k0443, k0462, k0463, k0464, k0466, k0477, k0484, k0485, k0525, k0630, k0641,
       k0648, k0650, k0655, k0677, k0680, k0682, k0683, k0685, k0688, k0695, k0697, k0701, k0706,
@@ -363,7 +332,7 @@ guides:
     type: manuscript (297 pages) and repository, CC BY 4.0
     language: en
     parts_covered: "Conventional-mathematics reconstruction: strategy, dependency map (packages PC-1 to PC-7), external theorems. Incomplete."
-    status: explains-only
+    status: explains
     status_quote: "The correspondence between the manuscript and the archive remains partial."
     status_note: The author reports ten local companion deductions. Two archive-dependent files await a build against the full original archive.
     ai_statement:
@@ -422,7 +391,6 @@ guides:
     changed_since_2026-11-25: 'The 297-page manuscript is the active hosted version. All manuscript page mappings were verified against it. The 268-page copy stays available at its dated address.'
     changed_since_2026-11-24: 'Head 1da722e (24 Nov 09:19 UTC): manuscript/main.pdf is now 268 pages, revised 24 November 2026; mapped and served from that version (N7).'
     changed_since_2026-11-23: 'New 225-page manuscript (manuscript/main.pdf, 23 Nov) under a new title; the 66-page text the clusters were mapped from is now the ''earlier manuscript''. Repository head 33583b74 (2026-11-24 00:08 UTC). Status stays ''explains-only'': the status_quote is still in the README (''This repository did not build or replay the archive itself.''), and the README says the manuscript ''does not yet constitute a proof of the Riemann hypothesis independent of the Lean development''. The 23 Nov evening note says the open-statement list in the manuscript is incomplete.'
-    tier: A
     clusters: [k0677]
     clusters_basis: "Prose reconstruction that mostly uses short, namespace-free Lean names, which cannot be matched to files exactly. It cites lean/src/Main.lean line 4 and the five Main.lean theorems by name (Main is in k0677). Only k0677 is listed."
 
@@ -458,7 +426,7 @@ guides:
     type: status dashboard, guide, book, atlas (0BSD)
     language: en
     parts_covered: "Overall route in 7 steps, the theorem, who checked what; an atlas of 14 components and 107 declarations; two 'deformalization' notes (twisted cokernels, local nilpotence)."
-    status: explains-only
+    status: explains
     status_quote: "It is not a proof, not a referee report and not an endorsement, and it is not an official companion to the announcement."
     status_note: "It does one small check of its own: the README says 'The logical skeleton of the argument compiles in Lean 4.35.0 with no axioms (10 axiom-free declarations)'. It runs no check of the archive; it reports checks by others."
     posted_at:
@@ -483,7 +451,6 @@ guides:
       note: Committed 2026-11-24 05:14 UTC.
     changed_since_2026-11-23: 'The site and repository grew after the mapped commit: a third deformalization note (Descent to a layer of the cyclotomic tower, 70 Lean declarations, commit ae05a37f, 24 Nov), a 17-chapter book, a link to a separate proof atlas (https://nasqret.github.io/riemann-proof-atlas/), and fixes to notes 1 and 2. The status_quote is still on the page. The 11-page guide is unchanged in description.'
     changed_since_2026-11-28: 'The author’s README now lists the atlas, the guide, the 25 November condensed-proof note, the book and the blueprint as "Earlier materials, made for the original announcement and superseded by the write-up" (README at commit 94466c30, 28 Nov). The map rows here are still those of commit e9bdf8f4 and are unchanged.'
-    tier: A
     clusters: [k0302, k0415, k0595, k0641, k0677, k0682, k0688, k0694, k0695, k0697, k1091,
       k1092, k1108, k1112, k1114, k1148, k1209, k1633, k1636, k1703, k1989, k2342, k2358, k2401,
       k2404, k2409, k2431, k2440, k2463, k2466, k2467, k2569]
@@ -520,7 +487,7 @@ guides:
     type: blueprint (461 statements in 4 chapters; no licence stated)
     language: en
     parts_covered: "Five main theorems and the reduction to 'no L-function vanishes for Re s > 1/2'; proof outline; shared foundations; published results used."
-    status: explains-only
+    status: explains
     status_quote: "This is a reader's account of Alpöge's proof, not his own exposition of it."
     status_note: "Also: 'A node here says nothing about whether the formal proof of it is correct.' and 'No build of the formal proof was used, because the project is too large to build on the machine where this was written.'"
     posted_at:
@@ -538,7 +505,6 @@ guides:
       url: https://github.com/chrisflav/riemann-blueprint/tree/137d9760
       note: Head and last push, 2026-11-21 21:18 UTC. The clusters were mapped from this commit.
     changed_since_2026-11-23: Repository unchanged since 21 Nov 21:18 UTC. The README still says 461 statements in four chapters; the live blueprint site (rendered on 24 Nov) lists ten chapters and 2,816 objects, and the last commits say 'nine chapters'. Re-check counts before quoting them.
-    tier: A
     clusters: [k0029, k0030, k0032, k0040, k0105, k0107, k0131, k0155, k0162, k0164, k0172,
       k0173, k0174, k0194, k0203, k0210, k0218, k0223, k0226, k0233, k0240, k0241, k0250, k0251,
       k0256, k0260, k0266, k0268, k0272, k0275, k0277, k0279, k0284, k0293, k0299, k0302, k0306,
@@ -604,7 +570,7 @@ guides:
     type: verification log with scripts
     language: en
     parts_covered: "Source hash, static audit, compile, axioms, kernel replay, nanoda. Not an explanation."
-    status: verified
+    status: checked
     status_quote: "All 175,187 modules compile with no errors"
     status_note: "Also: 'The checks are run by Claude Code (an AI agent) on the account owner's university compute allocation; every result here comes from our own runs.'"
     posted_at:
@@ -620,7 +586,6 @@ guides:
       url: https://mrubinst.github.io/grh-lean-verification/
       note: 'One live page, no version numbers. Page last-modified 22 Nov 2026 13:03 GMT; status line ''At 10:10 UTC (21 Nov): all four checks are complete''. The exposition paper that was briefly in this repository moved to its own repository on 22 Nov.'
     changed_since_2026-11-23: Author now confirmed (see name_note). Status and quote unchanged.
-    tier: B
 
   - id: baez-azimuth-masullo
     trust_tier: 1
@@ -646,7 +611,7 @@ guides:
     type: blog post (Azimuth), mostly about another claim by Masullo
     language: en
     parts_covered: "One-line strategy: the proof 'transplants Stepanov's proof from finite fields to number fields' and uses heavy machinery from automorphic forms. Links Rubinstein's and Adriazola's guides."
-    status: explains-only
+    status: explains
     status_quote: "If you also want a sketch of the Alpöge / Claude attempt, check out these:"
     status_note: "He neither verified the proof nor explains it in depth. He calls his own account 'very tentative' and says he is 'not an expert on number theory'. The Mathstodon post quoted in the candidates file ('I don't think anybody knows yet if it's right') was not re-opened on this pass."
     posted_at:
@@ -662,7 +627,6 @@ guides:
       url: https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/
       note: 'Page metadata: published 2026-11-22 00:47 UTC, modified 2026-11-22 20:16 UTC. No update note in the text.'
     changed_since_2026-11-23: None. Status quote and the 'transplants Stepanov's proof' line are on the page. He links Adriazola's guide under the older title 'An end-to-end reconstruction of the Alpöge–Claude route to the Riemann hypothesis'.
-    tier: B
 
   - id: aaronson-shtetl-optimized
     trust_tier: 2
@@ -691,7 +655,7 @@ guides:
     type: blog post with update
     language: en
     parts_covered: "Verification and trust (con-leche, kernel bugs). No proof strategy."
-    status: explains-only
+    status: explains
     status_quote: "The proof has now been verified independently by the Lean community, using con-leche"
     status_note: "He reports verification by others and ran no check. The post explains no mathematics; it is here for the trust discussion. Only the first 100,000 of about 178,000 characters of the page were read."
     posted_at:
@@ -707,7 +671,6 @@ guides:
       url: https://scottaaronson.blog/?p=10344
       note: 'Update dated ''Nov 21'' in the text. Page metadata: published 2026-11-20 18:29 UTC, modified 2026-11-22 01:25 UTC.'
     changed_since_2026-11-23: None in status. The whole page was read on 24 Nov (about 181,000 characters); the status_quote is on it. Page was modified 2026-11-22 01:25 UTC.
-    tier: B
 
   - id: tamnd-riemann-handbook
     trust_tier: 3
@@ -742,7 +705,7 @@ guides:
     type: site with levels L0 to L3 (about 50 steps, CC BY 4.0)
     language: en
     parts_covered: "L0 the proof in one page; L1 a chapter per part; L2 a step per lemma; L3 one Lean declaration. 'All 50 steps are drafted.'"
-    status: explains-only
+    status: explains
     status_quote: "This site has not checked the claim yet."
     status_note: "Trust report on 23 Nov: compile, axioms and second-kernel checks 'not run'; whether the written steps match the Lean code: 'No person has checked them yet.' The candidates file notes this text predates the 21 Nov certification: re-read before describing it."
     posted_at:
@@ -759,7 +722,6 @@ guides:
       url: https://riemann.tamnd.com
       note: '''Updated 2026-11-21'' on the page; repository last pushed 2026-11-23 11:04 UTC. Not pinned to a release.'
     changed_since_2026-11-23: None. Status quote ('This site has not checked the claim yet.') and the 'not run' items are still on the page; the text still predates the 21 Nov certification.
-    tier: B
 
   # ---------------- Added 24 Nov 2026 (13 new guides, lane 1) ----------------
 
@@ -1642,20 +1604,20 @@ hub_guides:
       photo: null
       photo_source: null
     title: GRH via exercises
-    url: https://github.com/ultronozm/grh-workbook/tree/aee295e4c644784335166ab2ce892f9111bfa29c          # CHANGED (was 8590e35e...)
+    url: https://github.com/ultronozm/grh-workbook/tree/aee295e4c644784335166ab2ce892f9111bfa29c
     date: '2026-11-25'
-    snapshot_date: '2026-11-28'                                                                             # CHANGED (was 2026-11-27)
+    snapshot_date: '2026-11-28'
     language: English
-    licence: CC BY 4.0                                                                                      # NEW (LICENSE file, README "Licence"); optional, see notes.md Q3
+    licence: CC BY 4.0
     status: explains
-    ai_statement:                                                                                           # CHANGED: quote and url
+    ai_statement:
       quote: The sheets are drafts written and refereed by AI agents.
       url: https://raw.githubusercontent.com/ultronozm/grh-workbook/aee295e4c644784335166ab2ce892f9111bfa29c/20261125T012000--grh-workbook__guide.org
-    versions:                                                                                               # NEW (skill: add a versions item on a re-pin)
+    versions:
       - {version: "commit aee295e", date: '2026-11-28', url: "https://github.com/ultronozm/grh-workbook/tree/aee295e4c644784335166ab2ce892f9111bfa29c", commit: aee295e4c644784335166ab2ce892f9111bfa29c, note: "Head at 28 Nov 2026 17:50 UTC. Mapped rows come from the frozen original-route sheets, unchanged since 8590e35."}
       - {version: "commit 8590e35", date: '2026-11-27', url: "https://github.com/ultronozm/grh-workbook/tree/8590e35eb9a6e8cd07d546bd5b3b115ebac9672a", commit: 8590e35eb9a6e8cd07d546bd5b3b115ebac9672a, note: "First pin (27 Nov 2026 16:25 UTC)."}
-    detail: Exercise sheets presenting the shorter proof, with models, a flowchart, an overview with a table of the identities between lifts and a first-pass reading path, and a list of statements taken on trust.    # CHANGED
-    reading: |                                                                                              # CHANGED
+    detail: Exercise sheets presenting the shorter proof, with models, a flowchart, an overview with a table of the identities between lifts and a first-pass reading path, and a list of statements taken on trust.
+    reading: |
       ## Where to start
 
       Read the overview first. It gives the proof in a paragraph, shows how the Parts depend on each other, suggests a first pass through the chapters, collects the identities between lifts in one table, and lists the statements taken from Lean without proof. Then use the workbook index and flowchart to choose a sequence of exercises. The sheets introduce ingredients in simple cases.
@@ -1663,7 +1625,7 @@ hub_guides:
       ## Edition and scope
 
       The 28 November snapshot is in English. It follows Sernau’s readable edition at `72fead1`, and cites Rubinstein’s outline among its sources. Parts VI–IX present the whole proof, according to the status file. The earlier route through the original archive is preserved as a frozen snapshot, and the nodes listed on the map come from that snapshot. The workbook explains the proof; it is not an independent verification.
-    links:                                                                                                  # CHANGED: SHA, plus one new link
+    links:
       - {title: Workbook website, url: "https://ultronozm.github.io/grh-workbook/"}
       - {title: Pinned status, url: "https://raw.githubusercontent.com/ultronozm/grh-workbook/aee295e4c644784335166ab2ce892f9111bfa29c/STATUS.md"}
       - {title: Original-route snapshot (frozen, source of the map), url: "https://ultronozm.github.io/grh-workbook/original-route/index.html"}
