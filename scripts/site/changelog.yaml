@@ -4,6 +4,23 @@
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
 - date: 2026-11-29
+  title: Community branch replay fix and a further original-archive re-check
+  items:
+    - "Status and Timeline record that the community repository’s `main` branch failed a stock kernel replay from PR #5768 (issue #7560), and that PR #8358, merged on 28 Nov at 13:53 UTC, fixed it. Contributors report that stock `leanchecker`, nanoda, con-leche and con-ron accept `main`; we have not rerun these checks. The failure never affected the original archive or Sernau’s `72fead10`."
+    - "How we know adds one contributor’s report of 29 Nov: a sandboxed from-source build of the original archive whose 175,187 `.olean` files match MIT’s list byte for byte, with `con-leche` accepting all five theorems. It is one person’s report and did not compare an export hash."
+  links:
+    - label: Dated entry on Timeline
+      url: /timeline/#nov-28
+    - label: PR #8358, the fix
+      url: https://github.com/leanprover-community/riemann-hypothesis/pull/8358
+    - label: Issue #7560
+      url: https://github.com/leanprover-community/riemann-hypothesis/issues/7560
+    - label: Contributor re-check on How we know
+      url: /how-we-know/#who-ran-the-checks
+    - label: Issue #10689
+      url: https://github.com/leanprover-community/riemann-hypothesis/issues/10689
+
+- date: 2026-11-29
   title: Eight reading guide additions and updates
   items:
     - "Guides adds the 1,617-page original-archive roadmap organized by Jizhou Guo and written by AI models. The book states that the text has not been reviewed by a human expert. The book’s Lean citations map to 959 clusters."
