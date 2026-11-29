@@ -1795,7 +1795,7 @@ hub_guides:
     links:
       - {title: Workbook website, url: "https://ultronozm.github.io/grh-workbook/"}
       - {title: Pinned status, url: "https://raw.githubusercontent.com/ultronozm/grh-workbook/aee295e4c644784335166ab2ce892f9111bfa29c/STATUS.md"}
-      - {title: Original-route snapshot (frozen, source of the map), url: "https://ultronozm.github.io/grh-workbook/original-route/index.html"}
+      - {title: "Original-route snapshot (frozen, source of the map)", url: "https://ultronozm.github.io/grh-workbook/original-route/index.html"}
 
 
   - id: bolan-grh-manuscript
@@ -1984,7 +1984,7 @@ hub_guides:
       The methods describe automated checks of Lean citations and a separate AI reading of the prose. Naskręcki marks his earlier atlas, guide, 25 November note, book and blueprint as superseded by this write-up. The Explorer’s entry for the [earlier atlas of Alpöge’s original archive](/guides/naskrecki/) keeps its original-archive citations. Earlier editions stay at their commits, for example [edition 11](https://github.com/nasqret/riemann-rev/blob/a2d6c1fa0400fd8b15271d4947a1299d07e4bd1f/writeup/handout.pdf) (1,352 pages).
     links:
       - {title: Methods and credits, url: "https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/README.md"}
-      - {title: Light reading edition without Lean links (1,152 pages), url: "https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/reading/reading-handout.pdf"}
+      - {title: "Light reading edition without Lean links (1,152 pages)", url: "https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/reading/reading-handout.pdf"}
 
 
   - id: ye-yu-grh
@@ -2101,7 +2101,7 @@ hub_guides:
       The repository and PDF do not say whether AI helped write the text; Jin's own post says he used Gemini and GPT. Jin also says he ran an audit with his "Yui" natural-language auditing system; we have found no outside review of the manuscript. On 28 November, Jin revised the manuscript from 322 to 331 pages and added an errata section to the README. It lists corrections to the determinant multiplier in Section 11.11, the final branching count, equation (119), the proof of equation (67), the first-descent argument, Appendices B, D and E.3, the Selmer and auxiliary-prime arguments in Section 9, and the theta exchange in Section 11. The README says the equation numbers refer to the 322-page edition at `163ad1f1`. The Section 11.11 error was reported by two readers (@RayzorYv and @cyjin-yl) and is [issue 4](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/issues/4). Page numbers in this guide refer to the 331-page edition.
     links:
       - {title: Repository at the pinned commit, url: "https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/tree/4ea3ce7ca4e48c3408f410def6fb268158d5fbca"}
-      - {title: Download pinned manuscript (PDF, 331 pages), url: "https://raw.githubusercontent.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/4ea3ce7ca4e48c3408f410def6fb268158d5fbca/proof-of-GRH.pdf"}
+      - {title: "Download pinned manuscript (PDF, 331 pages)", url: "https://raw.githubusercontent.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/4ea3ce7ca4e48c3408f410def6fb268158d5fbca/proof-of-GRH.pdf"}
       - {title: README with revision and errata, url: "https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/4ea3ce7ca4e48c3408f410def6fb268158d5fbca/README.md#revision-and-errata"}
       - {title: Errata issue 4 (Section 11.11), url: "https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/issues/4"}
       - {title: "Author's announcement (MathHelm)", url: "https://mathhelm.org/t/402"}
