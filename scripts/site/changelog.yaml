@@ -5,6 +5,7 @@
 
 - date: 2026-11-29
   title: Community branch replay fix, more contributor re-checks and four new FAQ entries
+  published_at: 2026-11-29T15:11:00Z
   items:
     - "Status and Timeline record that the community repository’s `main` branch failed a stock kernel replay from PR #5768 (issue #7560), and that PR #8358, merged on 28 Nov at 13:53 UTC, fixed it. Contributors report that stock `leanchecker`, nanoda, con-leche and con-ron accept `main`; we have not rerun these checks. The failure never affected the original archive or Sernau’s `72fead10`."
     - "How we know adds one contributor’s report of 29 Nov: a sandboxed from-source build of the original archive whose 175,187 `.olean` files match MIT’s list byte for byte, with `con-leche` accepting all five theorems. It is one person’s report and did not compare an export hash."
