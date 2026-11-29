@@ -16,7 +16,10 @@
 #                    2 = named authors whose mathematical standing is less established: PhD students, engineers, company
 #                        founders, independent researchers and non-mathematicians.
 #                    3 = anonymous or organisation-only authorship, or the author states that no human has reviewed or
-#                        checked the text.
+#                        checked the text. The "no human has reviewed or checked" clause applies only when no established
+#                        mathematician or recognised institution puts their name to the text (Nelson and both Naskrecki
+#                        entries stay tier 1 although their texts are AI-written and not yet refereed by a human).
+#   tier_note        why a tier was set where the definition needed a judgment (not shown)
 #   order            tie-break inside a tier and date (1 first)
 #   author           {name, home, photo, photo_source, ...}. name_source, name_note, role, role_source, role_note and
 #                    photo_note record the evidence and are not shown. photo: file in research/guides/photos-src/ (or
@@ -637,7 +640,8 @@ guides:
     changed_since_2026-11-23: None. Status quote and the 'transplants Stepanov's proof' line are on the page. He links Adriazola's guide under the older title 'An end-to-end reconstruction of the Alpöge–Claude route to the Riemann hypothesis'.
 
   - id: aaronson-shtetl-optimized
-    trust_tier: 2
+    trust_tier: 1
+    tier_note: Computer science faculty at UT Austin (Schlumberger Centennial Chair of Computer Science), counted as an established university post. Moved from tier 2 on 29 Nov 2026 (owner decision).
     hub_status: Discusses verification by others
     slug: aaronson
     page: true
@@ -650,7 +654,7 @@ guides:
       home: https://www.scottaaronson.com/
       role: Schlumberger Centennial Chair of Computer Science, The University of Texas at Austin; director of its Quantum Information Center
       role_source: https://www.scottaaronson.com/
-      role_note: A computer-science post, not a mathematics post. Placed in group 2 on that reading. Move to group 1 if computer science counts as a university maths post.
+      role_note: A computer-science post, not a mathematics post. Counted as an established university post on 29 Nov 2026 (see tier_note); order_group stays 2, which only breaks ties.
       order_group: 2
       photo: research/guides/photos-src/aaronson.gif
       photo_source: https://www.scottaaronson.com/
