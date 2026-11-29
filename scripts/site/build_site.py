@@ -2868,6 +2868,11 @@ GUIDES_STUB = ({'title': 'Guides to the Lean proof of the Riemann hypothesis',
                 'h1': 'Guides to the proof by other people', 'path': '/guides/'},
                'Guides, explainers and verification pages about the Lean proof of the Riemann hypothesis, written by other people. '
                'Each entry says whether its author ran checks of the Lean proof or explains it without checking it.\n')
+RELATED_GUIDES = GUIDE_CATALOGUE.get('related_guides', {})
+# where a related link points: a guide page, or for a card without a page (page: false) its anchor on /guides/
+GUIDE_HREF = {**GPATH, **{g['slug']: f'/guides/#{g["id"]}' for g in GD if g['slug'] and not g['page'] and not g.get('map_only')}}
+assert all(slug in GUIDE_HREF and all(other in GUIDE_HREF and other != slug for other in targets)
+           for slug, targets in RELATED_GUIDES.items())
 def gnodes(g):
     return len(g['refs'])
 def gmapq(g):
@@ -2878,8 +2883,8 @@ def ghub_tail(g):
         extra = [(f'{len(cov["groups"])} Sernau {"group" if len(cov["groups"]) == 1 else "groups"} on the map', GPATH[g['slug']] + '#groups')] if cov else \
                 [('No map placement', None)] if g['edition'] == 'compact' else []
         return [(g['source_label'], g['url']), *extra, *((link['title'], link['url']) for link in g['links'])]
-    if not g['page']:   # its nodes are not on the map (guides.yaml page: false), so the card gives no node count
-        return []
+    if not g['page']:   # its nodes are not on the map (guides.yaml page: false), so the card gives no node count, only its related guides
+        return [(label, GUIDE_HREF[slug]) for slug, label in RELATED_GUIDES.get(g['slug'], {}).items()]
     n = gnodes(g)
     nn = f'{n} {"node" if n == 1 else "nodes"}'
     tail = [(f'On the map: {nn}', gmapq(g))] if n else [('0 nodes on the map', None)]
@@ -2889,7 +2894,7 @@ def ghub_tail(g):
 def gentry_html(g):
     meta = ' · '.join(x for x in (gposted(g), H(gversion(g)), f'Licence: {H(g["licence"])}' if g['licence'] else '') if x)
     tail = ' · '.join(f'<a href="{H(url)}">{H(title)}</a>' if url else H(title) for title, url in ghub_tail(g))
-    anchor = f' id="{H(g["id"])}"' if 'edition' in g else ''
+    anchor = f' id="{H(g["id"])}"' if 'edition' in g or not g['page'] else ''
     # Match the card's fragment offset so its title clears the fixed header.
     aliases = ''.join(f'<span id="{H(alias)}" style="scroll-margin-top:84px"></span>' for alias in g.get('aliases', []))
     detail = g.get('detail')
@@ -2906,7 +2911,7 @@ def gentry_md(g):
             gversion(g), f'licence: {g["licence"]}' if g['licence'] else '', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
             gai_md(g), g.get('detail')]
     bits.extend(f'[{title}]({url})' if url else title for title, url in ghub_tail(g))
-    anchors = ''.join(f'<a id="{H(anchor)}"></a>' for anchor in [g['id'], *g['aliases']]) if 'edition' in g else ''
+    anchors = ''.join(f'<a id="{H(anchor)}"></a>' for anchor in [g['id'], *g.get('aliases', [])]) if 'edition' in g or not g['page'] else ''
     href = GPATH[g['slug']] if 'edition' in g else g['url']
     return f'- {anchors}[{g["title"]}]({href}) · ' + ' · '.join(b for b in bits if b) + '\n'
 
@@ -2961,15 +2966,12 @@ def dist_txt(k):
 
 GUIDE_TITLES = {g['slug']: g['title'] for g in GD if g['page']}
 GUIDE_TITLES.update({g['slug']: g['title'] for g, _ in guide_readings})
-RELATED_GUIDES = GUIDE_CATALOGUE.get('related_guides', {})
-assert all(slug in GPATH and all(other in GPATH and other != slug for other in targets)
-           for slug, targets in RELATED_GUIDES.items())
 assert all(group in READABLE_GROUPS and all(slug in GPATH for slug in slugs)
            for group, slugs in READABLE_GROUP_GUIDES.items())
 
 def guide_page(g, edition, desc, meta, acts, content, md, *, notice=''):
     path = GPATH[g['slug']]
-    related = [(label, GPATH[slug]) for slug, label in RELATED_GUIDES.get(g['slug'], {}).items()]
+    related = [(label, GUIDE_HREF[slug]) for slug, label in RELATED_GUIDES.get(g['slug'], {}).items()]
     if not g.get('coverage'):   # a guide with a groups block lists its groups there
         related += [(READABLE_GROUPS[group]['label'], READABLE_GROUPS[group]['href'])
                     for group, slugs in READABLE_GROUP_GUIDES.items() if g['slug'] in slugs]

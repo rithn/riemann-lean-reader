@@ -65,7 +65,8 @@
 #                    shows its groups (readable_group_guides plus the files' groups), the files and an "On the map" link
 #   The other fields are as in guides:.
 #
-# related_guides:        {slug: {other slug: label}}, the "Related reading" links on a guide page
+# related_guides:        {slug: {other slug: label}}, the "Related reading" links on a guide page. A card without a page
+#                        (page: false) may be a key, with its links on the card, and a target, linking to its card
 # readable_group_guides: {Sernau group: [guide slugs]}, the guides listed on that group's page
 #
 # A value that could not be confirmed is written as a mapping with `unconfirmed: true`, plus the best value known.
@@ -1517,7 +1518,8 @@ guides:
     edition_citation: "Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap) on 21 Nov 2026. Version read: [45 at zenodo.org](https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf) (28 Nov 2026). Licence: CC BY 4.0."
     retrieved: '2026-11-29'
 
-# Related site pages for guide entries, keyed by guide slug.
+# Related site pages for guide entries, keyed by guide slug. A card without a page (tamnd) may be a key and a target:
+# its card carries the links, and a link to it goes to its card on /guides/.
 related_guides:
   lean-statement:
     sutherland: Sutherland’s independent checks at MIT
@@ -1527,20 +1529,31 @@ related_guides:
     rubinstein-check: Rubinstein’s independent checks at Waterloo
   rubinstein-check:
     sutherland: Sutherland’s independent checks at MIT
+    lean-statement: Lean FRO and Mathlib Initiative certification
     rubinstein-sernau: Rubinstein’s outline of the shortened proof
   chojecki:
     chojecki-sernau: Chojecki’s exposition of the compact edition
   naskrecki:
     naskrecki-sernau: Naskręcki’s reading of the compact edition
+  bolan:
+    sonoda-readable: Sonoda’s source-linked theorem graph
+    grh-lean-handbook: The GRH Lean Handbook
+    ye-yu: Ye Yu’s AI-generated exposition
   sonoda-readable:
     grh-lean-handbook: The GRH Lean Handbook
     ye-yu: Ye Yu’s AI-generated exposition
+    bolan: Bolan’s 436-page manuscript on the proof
   grh-lean-handbook:
     sonoda-readable: Sonoda’s source-linked theorem graph
     ye-yu: Ye Yu’s AI-generated exposition
+    bolan: Bolan’s 436-page manuscript on the proof
+    tamnd: Tam Nguyen Duc’s earlier written proof of the original archive
+  tamnd:
+    grh-lean-handbook: Tam Nguyen Duc’s GRH Lean Handbook for the readable edition
   ye-yu:
     sonoda-readable: Sonoda’s source-linked theorem graph
     grh-lean-handbook: The GRH Lean Handbook
+    bolan: Bolan’s 436-page manuscript on the proof
   adriazola:
     adriazola-sernau: Adriazola’s reconstruction from Sernau’s readable edition
   adriazola-sernau:
@@ -1566,6 +1579,7 @@ related_guides:
   jin-compact:
     chojecki-sernau: Chojecki’s exposition of the compact edition
   chojecki-sernau:
+    chojecki: Chojecki’s exposition of the original archive
     jin-compact: Jin’s manuscript from the compact edition
     naskrecki-sernau: Naskręcki’s compact-edition write-up
 
