@@ -2140,3 +2140,89 @@ entries:
     credit: null
     kind: null
   added: '2026-11-29'
+- id: maynard-numberphile
+  tag: reaction
+  kind: video
+  headline: No-one was close to solving The Riemann Hypothesis
+  name: James Maynard
+  source: YouTube
+  date: '2026-11-27'
+  date_precision: day
+  date_verified: true
+  description: 'Numberphile interview: confident the proof is correct; finds “nuggets” in it, such as a remarkably simple proof of Deligne’s work; says
+    no one was close.'
+  description_status: final
+  url: https://www.youtube.com/watch?v=FMJrEzK1wz4
+  role: University of Oxford, Fields Medal 2022
+  quote: there’s certain nuggets that you can extract from the proof … remarkably simple proof of Deligne’s work using completely different and new ideas
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: buzzard-more-or-less
+  tag: reaction
+  kind: podcast
+  headline: Has AI solved the Riemann Hypothesis?
+  name: Kevin Buzzard
+  source: BBC Radio 4
+  date: '2026-11-28'
+  date_precision: day
+  date_verified: true
+  description: More or Less episode. Says the proof checks in Lean, that we do not yet understand it, and that it is not incomprehensible.
+  description_status: final
+  url: https://www.bbc.co.uk/programmes/w3ct999r
+  role: Imperial College London
+  quote: We don’t understand this proof today, but give us a month, and we will have had some serious insights about what is going on. This proof is not
+    incomprehensible.
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: sutherland-pretrained-pod
+  tag: reaction
+  kind: video
+  headline: The MIT Mathematician Who Verified Claude’s Riemann Proof
+  name: Andrew Sutherland
+  source: YouTube
+  date: '2026-11-25'
+  date_precision: day
+  date_verified: true
+  description: The Pretrained Pod interview. Says nobody completely understands the proof’s details and that it is the result of a human-AI collaboration.
+  description_status: final
+  url: https://www.youtube.com/watch?v=DHNFtd0yfds
+  role: MIT
+  quote: it’s fair to say we don’t understand the details of this proof. There’s nobody who completely understands that.
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
+- id: france24-tech24-padilla
+  tag: media
+  kind: video
+  headline: ‘Where do we go next?’ Mathematics after AI cracks the Riemann hypothesis
+  name: Peter O’Brien
+  source: YouTube
+  date: '2026-11-22'
+  date_precision: day
+  date_verified: true
+  description: FRANCE 24 Tech 24 interview with physicist Tony Padilla, who calls the result incredible but says checking it can take years.
+  description_status: final
+  url: https://www.youtube.com/watch?v=fvN_vCRuBec
+  role: FRANCE 24 English presenter
+  quote: it’s an incredible result. It’s an incredible bit of work … this can take years
+  image:
+    file: null
+    source_url: null
+    licence: null
+    credit: null
+    kind: null
+  added: '2026-11-29'
