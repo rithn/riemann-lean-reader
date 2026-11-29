@@ -739,7 +739,7 @@ def gnorm(g, i):
             'companion_reading': g.get('companion_reading'),
             'edition_citation': g.get('edition_citation'), 'source_label': g.get('source_label') or 'Read at source',
             'mapping_note': g.get('mapping_note'),
-            'detail': g.get('hub_detail'), 'hub_status': g.get('hub_status'),
+            'detail': g.get('hub_detail'), 'hub_status': g.get('hub_status'), 'reading': g.get('reading'),
             'ai': _gai(g), 'tier': tier, 'newest': newest, 'vlatest': vlatest, 'vdate': vdate,
             'clusters': [k for k in (g.get('clusters') or []) if k in CL]}
 # A readable hub guide may also cite the original archive; add it to the original map
@@ -3119,12 +3119,18 @@ for g in GD:
     photo_credit = (f'<p class="meta gcredit">{"Logos" if len(psrcs) > 1 else "Photo"}: '
                     + ', '.join(f'<a href="{H(x)}">{H(_host(x))}</a>' for x in psrcs) + '</p>' if g['ph96'] and psrcs else '')
     zero_extra = how.removeprefix(G_HOW_NONE).strip()   # an unmapped guide: one muted line instead of an empty table and method
+    reading_html = reading_md = ''
+    if g['reading']:   # optional page text (Markdown, "## Where to start"), after the card sentence: Eto
+        reading_text = f'{g["detail"]}\n\n{g["reading"].rstrip()}\n' if g['detail'] else g['reading'].rstrip() + '\n'
+        bad = [url for url in re.findall(r'\]\((/[^)#\s]*)', reading_text) if url not in KNOWN_PATHS]
+        assert not bad, f'{g["id"]}: links to pages that do not exist: {bad}'
+        reading_html, reading_md = md_html(reading_text), reading_text + '\n'
     if nrow:
-        content = (companion_html + f'<h2 id="nodes">Nodes in this guide <span class="n">{nrow}</span></h2>{tbl}'
+        content = (companion_html + reading_html + f'<h2 id="nodes">Nodes in this guide <span class="n">{nrow}</span></h2>{tbl}'
                    f'<h2 id="how">How we mapped it</h2><p>{H(how)}</p>'
                    f'<p>Authors can correct this: post to <a href="{X_FEEDBACK}">@SomTheBuilder</a> on X.</p>{photo_credit}')
     else:
-        content = (companion_html + f'<p class="meta gzero">{H(G_ZERO)}' + (f' {H(zero_extra)}' if zero_extra else '')
+        content = (companion_html + reading_html + f'<p class="meta gzero">{H(G_ZERO)}' + (f' {H(zero_extra)}' if zero_extra else '')
                    + f' Authors can correct this: post to <a href="{X_FEEDBACK}">@SomTheBuilder</a> on X.</p>{photo_credit}')
     desc = meta_desc((f'{name}: a guide to the Lean proof of the Riemann hypothesis, on the map: the {nrow} '
                       f'{"cluster" if nrow == 1 else "clusters"} it cites, with the pages that cite each. ' if nrow else
@@ -3137,7 +3143,7 @@ for g in GD:
           + glabel(g) + (f': "{" ".join(str(g["quote"]).split())}"' if g.get('quote') else '') + '\n\n'
           + (gai_md(g) + '\n\n' if g['ai'] else '')
           + mapped_md + (f'Our copy: {SITE}{copy[0]}\n\n' if copy else '') + (f'On the map: {SITE}{gmapq(g)}\n\n' if nrow else f'{G_ZERO}\n\n')
-          + companion_md
+          + companion_md + reading_md
           + ((f'## Nodes in this guide ({nrow})\n\n| Node | Steps from main theorem | Location | Matched by |\n|---|---|---|---|\n'
               + ''.join(f'| [{ctitle(k)}]({SITE}{CPATH[k]}) | {dist_txt(k)} | '
                         + (grefs_md(g, page_groups(ps), g['notes'].get(k, [])) or '–') + f' | {gbasis(g, k)} |\n' for k, ps in rows)

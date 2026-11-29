@@ -56,13 +56,14 @@
 #                    on commit trailers ("AI-assisted (repository history)", kind assisted).
 #                    null: searched, nothing found. Absent: not recorded. ai_note says what was searched (not shown)
 #   companion_reading   {title, url, description}, or a list of them: shown on the page above the node table
+#   reading          optional Markdown shown on the page after the facts ("## Where to start"), with hub_detail as its first paragraph
 #   edition_citation    markdown that replaces the facts lines of the page (posted at, date, version, licence)
 #   mapping_note     added to "How we mapped it"
 #   clusters         only for a guide with no TSV in data/guide-refs/, or a hub item that is also mapped on the original map
 #   Descriptive only, not read by the build: type, language, parts_covered, title_note, date_note, retrieved,
 #   changed_since_*, dropped_note, clusters_basis (how the mapping was made; kept only where it is the sole record).
 #
-# hub_guides:  (cards and pages for the Sernau readable and compact editions, and Eto's original-archive page)
+# hub_guides:  (cards and pages for the Sernau readable and compact editions)
 #   edition          original | readable | compact
 #   detail           the card sentence; reading: the page text in Markdown, starting "## Where to start" and "## Edition
 #                    and scope", other sections after; links: [{title, url}] on the card
@@ -811,6 +812,65 @@ guides:
       - quote: I also apologize to the reader for the condensed and imperfect exposition here, as most of the text from Section 2 onwards was largely written by AI.
         url: https://www.ihes.fr/~rzhang/files/GRH%20note.pdf (page 2)
     retrieved: '2026-11-24'
+
+  - id: eto-reading-alpoge
+    trust_tier: 2
+    slug: eto
+    page: true
+    listed: true
+    author:
+      name: Tokuhiro Eto
+      name_source: https://hexagonmath.org/2611.01087v1
+      name_note: "The Hexagon record reads 'Contributed by Tokuhiro Eto'; the PDF title page reads 'TOKUHIRO ETO'."
+      home: null
+      role: null
+      role_source: null
+      role_note: Not stated on the record page. The PDF address block gives Institut Camille Jordan (ICJ UMR5208), Université Claude Bernard Lyon 1 and CNRS, Villeurbanne, with no position. Tier left at 2 (no change requested).
+      photo: null
+      photo_source: null
+    title: Reading Alpöge’s Proof of the Riemann Hypothesis
+    url: https://hexagonmath.org/2611.01087v1
+    posted_at:
+      url: https://hexagonmath.org/2611.01087v1
+      date: '2026-11-26'
+      note: "The Hexagon record header reads 'Version 1 / Nov 26, 2026 / CC BY 4.0'."
+    type: illustrated exposition (Hexagon deposit, 34 pages)
+    language: en
+    format: pdf
+    status: explains
+    status_quote: The full original Lean development has not been independently verified by the author.
+    status_quote_url: https://hexagonmath.org/2611.01087v1 (Provenance statement)
+    status_note: The paper explains the proof and describes a small Lean project that checks a conditional reduction. It says 'Code-checked' means checked by AI agents, not by a human and not by Lean (PDF page 30).
+    hub_detail: An illustrated, AI-assisted exposition using elementary examples to explain divisibility, amplification and cost control. Its appendix describes a conditional Lean reduction.
+    ai_statement:
+      kind: assisted
+      quote: This expository paper was produced with extensive assistance from AI tools, primarily Anthropic’s Claude (Fable 5.2 and Opus 5.5) through Claude Code, with additional critical review and editorial feedback from OpenAI’s ChatGPT.
+      url: https://hexagonmath.org/2611.01087v1 (Provenance statement)
+      also:
+      - quote: This AI-assisted exposition aims at mathematical understanding rather than completeness or independent verification.
+        url: https://hexagonmath.org/2611.01087v1 (Abstract)
+    ai_note: Read on saved copies of the Hexagon record page and the 34-page v1 PDF fetched on 26 Nov 2026 (/private/tmp/riemann-approved-2-4-sources/eto.html, eto.pdf; md5 208cfd1c724833503ee0bf8143c44685 and 0c9b69937f4bfc0f525a9a41f8044a4e), not yet in research/guides/sources/. The record page also carries a Hexagon tag, 'Primarily AI-generated text'. The PDF section 9 says the drafting was 'carried out with AI agents'. Classified as assisted because the author says AI tools assisted and that he directed, reviewed and edited the text.
+    licence: CC BY 4.0
+    licence_note: "Hexagon record header: 'Version 1 / Nov 26, 2026 / CC BY 4.0' (saved copy of 26 Nov 2026)."
+    host_copy: false
+    versions:
+    - version: '1'
+      date: '2026-11-26'
+      url: https://hexagonmath.org/2611.01087v1
+      pages: 34
+      md5: 0c9b69937f4bfc0f525a9a41f8044a4e
+      note: The 34-page PDF as fetched on 26 Nov 2026 (copy /private/tmp/riemann-approved-2-4-sources/eto.pdf, not yet in research/guides/sources/). The monitor logs of 28 and 29 Nov record v1 only.
+    mapping_note: A search of the saved v1 PDF found no file path or declaration name from the archive. It names the mirror jsmorph/rh at commit ecd09ff as the code it read.
+    retrieved: '2026-11-26'
+    reading: |
+      ## Where to start
+
+      Begin with the illustrations and examples of divisibility, then follow the author’s explanation of how amplification and cost control enter the proof. The appendix describes checks of a conditional reduction. The v1 title page credits AI assistance.
+
+      ## Follow the Lean argument
+
+      Use the Explorer’s [route through Alpöge’s original archive](/route/) to follow the dependencies from the final Lean statements. For reports of checks of the archive, see [How we know](/how-we-know/).
+
   - id: zahid-alpoge-rh-exposition
     trust_tier: 3
     slug: zahid
@@ -1865,35 +1925,6 @@ hub_guides:
       - {title: Methods and credits, url: "https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/README.md"}
       - {title: Light reading edition without Lean links (1,152 pages), url: "https://github.com/nasqret/riemann-rev/blob/94466c3027bc5308174604f6f1be070c655e90ac/writeup/reading/reading-handout.pdf"}
 
-
-  - id: eto-reading-alpoge
-    trust_tier: 2
-    slug: eto
-    page: true
-    edition: original
-    author: Tokuhiro Eto
-    title: Reading Alpöge’s Proof of the Riemann Hypothesis
-    url: https://hexagonmath.org/2611.01087v1
-    date: '2026-11-26'
-    status: explains
-    ai_statement:
-      kind: assisted
-      quote: This expository paper was produced with extensive assistance from AI tools, primarily Anthropic’s Claude (Fable 5.2 and Opus 5.5) through Claude Code, with additional critical review and editorial feedback from OpenAI’s ChatGPT.
-      url: https://hexagonmath.org/2611.01087v1 (Provenance statement)
-      also:
-      - quote: This AI-assisted exposition aims at mathematical understanding rather than completeness or independent verification.
-        url: https://hexagonmath.org/2611.01087v1 (Abstract)
-    ai_note: Read on saved copies of the Hexagon record page and the 34-page v1 PDF fetched on 26 Nov 2026 (/private/tmp/riemann-approved-2-4-sources/eto.html, eto.pdf; md5 208cfd1c724833503ee0bf8143c44685 and 0c9b69937f4bfc0f525a9a41f8044a4e), not yet in research/guides/sources/. The record page also carries a Hexagon tag, 'Primarily AI-generated text'. The PDF section 9 says the drafting was 'carried out with AI agents'. Classified as assisted because the author says AI tools assisted and that he directed, reviewed and edited the text.
-    versions: [{version: '1'}]
-    detail: An illustrated, AI-assisted exposition using elementary examples to explain divisibility, amplification and cost control. Its appendix describes a conditional Lean reduction.
-    reading: |
-      ## Where to start
-
-      Begin with the illustrations and examples of divisibility, then follow the author’s explanation of how amplification and cost control enter the proof. The appendix describes checks of a conditional reduction. The v1 title page credits AI assistance.
-
-      ## Follow the Lean argument
-
-      Use the Explorer’s [route through Alpöge’s original archive](/route/) to follow the dependencies from the final Lean statements. For reports of checks of the archive, see [How we know](/how-we-know/).
 
   - id: ye-yu-grh
     trust_tier: 3
