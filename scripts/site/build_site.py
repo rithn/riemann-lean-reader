@@ -722,6 +722,7 @@ def gnorm(g, i):
     stamps = [_gdate(x) for x in [g.get('snapshot_date'), gfield(pa, 'date')[0] if pa.get('date') else gfield(g, 'date')[0],
                                   *(v.get('date') for v in vers)]]
     newest = max((d for d in stamps if d), default=datetime.date.min)
+    vlatest = max(enumerate(vers), key=lambda iv: (_gdate(iv[1].get('date')) or datetime.date.min, iv[0]))[1] if vers else None   # the version read last: the latest date, the later item on a tie
     return {'photo_also': ph2, 'photo_source_also': ph2src, 'home_also': a.get('home_also') if isinstance(a, dict) else None,'id': gid, 'i': i, 'slug': slug_, 'page': bool(g.get('page')) and bool(slug_),
             'name': name if name and aok else None, 'byline': g.get('byline'), 'home': home, 'photo': photo, 'photo_source': psrc,
             'title': title + ('' if tok else ' (title not confirmed)'), 'url': mapped['url'] if mapped else url,
@@ -737,7 +738,7 @@ def gnorm(g, i):
             'edition_citation': g.get('edition_citation'), 'source_label': g.get('source_label') or 'Read at source',
             'mapping_note': g.get('mapping_note'),
             'detail': g.get('hub_detail'), 'hub_status': g.get('hub_status'),
-            'ai': _gai(g), 'tier': tier, 'newest': newest,
+            'ai': _gai(g), 'tier': tier, 'newest': newest, 'vlatest': vlatest,
             'clusters': [k for k in (g.get('clusters') or []) if k in CL]}
 # A readable hub guide may also cite the original archive; add it to the original map
 # without creating a second hub card or standalone page.
@@ -2176,12 +2177,15 @@ def gauthor(g, link=True):
 def gposted(g):
     url = g['posted_url']
     return (f'Originally posted at <a href="{H(url)}">{H(_host(url))}</a>' + (f' on {gdate(g["date"])}' if g['date'] else ''))
-def gversion(g):
-    v = g['versions'][-1] if g['versions'] else None
+def gver_label(g):   # the number of the version we read, only where the author numbers versions (v1.5, 1.0.1, edition 33, a release tag); '' for a commit, 'head', a page or a post
+    v = g['vlatest']
     if not v or v.get('version') is None:
         return ''
     l = vlabel(v)
-    return f'Version {l}' if re.fullmatch(r'[\d.]+', l) else ''   # a label such as 'post' shows on the guide page only
+    return l if re.fullmatch(r'\d+(?:\.\d+)*', l) else ''
+def gversion(g):
+    l = gver_label(g)
+    return f'Version read: {l}' if l else ''
 def gstatus(g, label=None):
     return (f'<span class="gst {g["status"]}">{H(label or glabel(g))}</span>'
             + (f' <q>{H(" ".join(str(g["quote"]).split()))}</q>' if g.get('quote') else ''))
@@ -2915,7 +2919,7 @@ def gentry_html(g):
 def gentry_md(g):
     status = glabel(g)
     bits = [g['byline'] or g['name'] or 'No author named on the page', f'originally posted at {_host(g["posted_url"])}' + (f' on {gdate(g["date"])}' if g['date'] else ''),
-            gversion(g), f'licence: {g["licence"]}' if g['licence'] else '', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
+            gversion(g).lower(), f'licence: {g["licence"]}' if g['licence'] else '', status + (f': "{ " ".join(str(g["quote"]).split())}"' if g.get('quote') else ''),
             gai_md(g), g.get('detail')]
     bits.extend(f'[{title}]({url})' if url else title for title, url in ghub_tail(g))
     anchors = ''.join(f'<a id="{H(anchor)}"></a>' for anchor in [g['id'], *g.get('aliases', [])]) if 'edition' in g or not g['page'] else ''
@@ -3034,13 +3038,12 @@ for g in GD:
             if f not in copies:
                 os.remove(os.path.join(fdir, f))
     name = g['name'] or 'No author named'
-    vers = [vlabel(v) + (f' ({gdate(_gdate(v.get("date")))})' if _gdate(v.get('date')) else '') for v in g['versions'] if v.get('version') is not None]
     meta = [gposted(g) + '.']
     if g['edition_citation']:
         meta = [MDIT.renderInline(g['edition_citation'])]
     else:
-        if vers:
-            meta.append(f'{"Version" if len(vers) == 1 else "Versions"} read: {H(", ".join(vers))}.')
+        if gversion(g):
+            meta.append(f'{H(gversion(g))}.')
         if g['licence']:
             meta.append(f'Licence: {H(g["licence"])}.')
     mapped_version = g['mapped_version']
@@ -3122,7 +3125,7 @@ for g in GD:
     original_label = 'First edition' if mapped_version else 'Original'
     md = (f'# {g["title"]}\n\nEdition covered: Alpöge original proof.\n\n{g["byline"] or name}' + (f' ({g["home"]})' if g['home'] and not g['byline'] else '') + f'. {original_label}: {g["posted_url"]}'
           + (f' · {g["edition_citation"]}' if g['edition_citation'] else
-             (f' · posted {gdate(g["date"])}' if g['date'] else '') + (f' · versions read: {", ".join(vers)}' if vers else '')
+             (f' · posted {gdate(g["date"])}' if g['date'] else '') + (f' · version read: {gver_label(g)}' if gver_label(g) else '')
              + (f' · licence: {g["licence"]}' if g['licence'] else '')) + '\n\n'
           + glabel(g) + (f': "{" ".join(str(g["quote"]).split())}"' if g.get('quote') else '') + '\n\n'
           + (gai_md(g) + '\n\n' if g['ai'] else '')

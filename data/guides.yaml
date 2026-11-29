@@ -35,8 +35,10 @@
 #   licence          as stated, or "none stated"; licence_note quotes the source (not shown)
 #   host_copy        true: the licence allows a pinned copy, served when a version has `local` (a file) and a matching md5.
 #                    false: link to the original only (also where there is no single usable local copy)
-#   versions         list of {version, date, url, ...}: versions read, shown as "Version(s) read". Also read: file_url (the PDF
-#                    that page links point at), local (path of our pinned file), md5 (checked against it), keep_hosted.
+#   versions         list of {version, date, url, ...}: versions read. The latest one (by date) is the version read. A line
+#                    "Version read: 1.5" shows only where the author numbers that version (1.5, 1.0.1, a release tag), not for
+#                    a commit, head, page or post. Also read: file_url (the PDF that page links point at), local (path of our
+#                    pinned file), md5 (checked against it), keep_hosted.
 #                    commit, sha256, pages and note record the pin and are not shown
 #   mapped_version   the `version` the guide-refs rows were mapped from (its url must equal the entry's url)
 #   status           checked | explains. (The build still accepts the old verified and explains-only.)
@@ -770,7 +772,7 @@ guides:
       note: 'The PDF prints ''Date: November 22, 2026''. His home page lists the note as ''A preliminary note on GRH, November 2026''. File Last-Modified 22 Nov 2026 20:33 GMT.'
     format: pdf
     licence_note: No licence text in the IHES PDF or on the home page; Hexagon v2 lists CC BY 4.0.
-    edition_citation: "Originally posted at [ihes.fr](https://www.ihes.fr/~rzhang/files/GRH%20note.pdf) on 22 Nov 2026. Versions read: IHES copy (22 Nov 2026), [Hexagon v2](https://hexagonmath.org/2611.00809v2) (22 Nov 2026, 76 pages). Licence: none stated on the IHES copy; CC BY 4.0 on Hexagon v2."
+    edition_citation: "Originally posted at [ihes.fr](https://www.ihes.fr/~rzhang/files/GRH%20note.pdf) on 22 Nov 2026. Version read: [Hexagon v2](https://hexagonmath.org/2611.00809v2). Licence: none stated on the IHES copy; CC BY 4.0 on Hexagon v2."
     companion_reading:
       - title: On the Alpöge/Claude proof of the Riemann Hypothesis -- with Robin Zhang (IHES)
         url: https://www.youtube.com/watch?v=tS8Ro66Zu1I
@@ -1024,7 +1026,7 @@ guides:
     licence: MIT (write-up, scripts, analyses, site); CC BY 4.0 (the two journal papers, Part I and Part II)
     licence_note: 'Site: ''This write-up and the repository are released under the MIT License. The Lean proof itself is Levent Alpöge''s and is not covered by that licence.'' README License section: ''MIT for scripts, analyses, and site files; CC BY 4.0 for the journal papers''. No LICENSE file (GitHub API: none). The Zenodo record for Part I returned HTTP 403 to us, so its licence is unconfirmed.'
     host_copy: false
-    edition_citation: "Originally posted at [ishaan2006.github.io](https://ishaan2006.github.io/rh-lean-reproduction/) on 21 Nov 2026. Versions read: [1.0](https://github.com/ishaan2006/rh-lean-reproduction/releases/tag/v1.0) (21 Nov 2026), [1.1](https://github.com/ishaan2006/rh-lean-reproduction/releases/tag/v1.1) (23 Nov 2026), [1.2](https://github.com/ishaan2006/rh-lean-reproduction/releases/tag/v1.2) (23 Nov 2026), [head 5725b932](https://github.com/ishaan2006/rh-lean-reproduction/tree/5725b932) (23 Nov 2026). PDFs read: [readable account](https://ishaan2006.github.io/rh-lean-reproduction/rh_lean_proof_readable.pdf), [Part I](https://ishaan2006.github.io/rh-lean-reproduction/analytic_reduction_grh.pdf), [Part II](https://ishaan2006.github.io/rh-lean-reproduction/arithmetic_construction_grh.pdf). Licence: MIT (write-up, scripts, analyses, site); CC BY 4.0 (the two journal papers, Part I and Part II)"
+    edition_citation: "Originally posted at [ishaan2006.github.io](https://ishaan2006.github.io/rh-lean-reproduction/) on 21 Nov 2026. PDFs read: [readable account](https://ishaan2006.github.io/rh-lean-reproduction/rh_lean_proof_readable.pdf), [Part I](https://ishaan2006.github.io/rh-lean-reproduction/analytic_reduction_grh.pdf), [Part II](https://ishaan2006.github.io/rh-lean-reproduction/arithmetic_construction_grh.pdf). Licence: MIT (write-up, scripts, analyses, site); CC BY 4.0 (the two journal papers, Part I and Part II)"
     versions:
     - version: v1.0
       date: '2026-11-21'
@@ -1138,7 +1140,7 @@ guides:
     licence: Apache-2.0
     licence_note: 'README: ''The analysis, scripts and graphs here are Apache-2.0. The submission they describe belongs to its author and was published without a license.'''
     host_copy: false
-    edition_citation: "Originally posted at [github.com](https://github.com/jae-63/rh-alpoge-blueprint) on 20 Nov 2026. Version read: [commit 0434143d](https://github.com/jae-63/rh-alpoge-blueprint/tree/0434143d80c94d491e2228e234507d38dfcb57d7) (20 Nov 2026). Licence: Apache-2.0"
+    edition_citation: "Originally posted at [github.com](https://github.com/jae-63/rh-alpoge-blueprint) on 20 Nov 2026. Licence: Apache-2.0"
     versions:
     - version: commit 0434143d
       date: '2026-11-20'
@@ -1326,7 +1328,7 @@ guides:
     licence: MIT
     licence_note: 'LICENSE: ''MIT License. Copyright (c) 2026 Riemann Hypothesis Rosetta contributors''. README: the cited proof, datasets and peer publications carry their own terms. The repository is large (many result files): linking is enough.'
     host_copy: false
-    edition_citation: "Originally posted at [github.com](https://github.com/dial481/riemann-hypothesis-rosetta) on 22 Nov 2026. Version read: [head 5f0eda07](https://github.com/dial481/riemann-hypothesis-rosetta/tree/5f0eda079ffeb168a7d6455b017927b52f3e8e39) (23 Nov 2026). Licence: MIT"
+    edition_citation: "Originally posted at [github.com](https://github.com/dial481/riemann-hypothesis-rosetta) on 22 Nov 2026. Licence: MIT"
     versions:
     - version: head
       date: '2026-11-23'
@@ -1549,7 +1551,7 @@ guides:
     parts_covered: The whole argument of the original archive in mathematical prose, from the five final statements down to the three inputs (window bound, Green, the HypsAlt witness). 500 pages of main text, a 995-page appendix of longer proofs and an index from each numbered statement to the Lean declarations that prove it, with modules and source lines. 65 proofs are given in outline.
     clusters_basis: Exact Lean declaration names (3,248 rows) and module names (11 rows) found on pages of the pinned PDF, validated against the archive's declaration list. 1,885 rows come from the appendix, 1,374 from the pages of the index of Lean declarations. Page numbers are physical PDF pages.
     mapping_note: Rows come from the appendix and the index (physical pages 503 to 1606). Main-text pages cite declarations only through the index at the end, so a row's page is the page where the declaration is named, not the numbered statement that it proves.
-    edition_citation: "Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap) on 21 Nov 2026. Version read: [45 at zenodo.org](https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf) (28 Nov 2026). Licence: CC BY 4.0."
+    edition_citation: "Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap) on 21 Nov 2026. Version read: [45](https://zenodo.org/records/24623004/files/rh-lean-roadmap-book-v45.pdf). Licence: CC BY 4.0."
     retrieved: '2026-11-29'
 
 # Related site pages for guide entries, keyed by guide slug. A card without a page (tamnd) may be a key and a target:
