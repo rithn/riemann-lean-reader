@@ -50,7 +50,7 @@
 #   mapping_note     added to "How we mapped it"
 #   clusters         only for a guide with no TSV in data/guide-refs/, or a hub item that is also mapped on the original map
 #   Descriptive only, not read by the build: type, language, parts_covered, title_note, date_note, retrieved,
-#   changed_since_*, dropped_note.
+#   changed_since_*, dropped_note, clusters_basis (how the mapping was made; kept only where it is the sole record).
 #
 # hub_guides:  (cards and pages for the Sernau readable and compact editions, and Eto's original-archive page)
 #   edition          original | readable | compact
@@ -134,11 +134,6 @@ guides:
       pages: 265
       note: 'Title page: ''Version 2. Working draft, 22 November 2026''. The file was rebuilt on 23 Nov 2026 (PDF creation date 23 Nov 05:10 GMT) with no change of version label.'
     changed_since_2026-11-23: The v2 PDF carries a 23 Nov 2026 build date (file last-modified 23 Nov 05:10 GMT) under the same 'Version 2, 22 November' label. The landing page was last modified 23 Nov 13:08 GMT. Page text read on 24 Nov matches the 23 Nov entry. Re-pin the PDF by hash.
-    clusters: [k0292, k0417, k0422, k0430, k0437, k0451, k0464, k0485, k0641, k0682, k0685,
-      k0688, k0693, k0694, k0695, k0697, k0701, k0751, k0752, k0754, k0775, k0782, k0971, k1084,
-      k1091, k1098, k1108, k1110, k1114, k1117, k1628, k1633, k1636, k1638, k1640, k1642, k1651,
-      k1655, k1658, k1666, k1852, k1867, k1965, k1977, k2334, k2431, k2461]
-    clusters_basis: "Lean files the guide cites in its text (version 2 PDF): full paths under lean/src/ and bare file names that occur once in the archive, each mapped to its cluster with site/data/modules.json. Cited names that match no file are left out. Declaration names are not mapped, so the list may be incomplete."
 
   - id: sutherland-grh-verification
     trust_tier: 1
@@ -290,19 +285,6 @@ guides:
       md5: 3024933685553636c1f9b8e93af708a5
       doi: 10.5281/zenodo.24432579
       note: 'The v2 record prints ''Published November 21, 2026 | Version v2'' and lists ''Nov 21, 2026'' in its version table. Its technical metadata reads ''Created November 22, 2026''. All versions: DOI 10.5281/zenodo.24410056.'
-    clusters: [k0040, k0158, k0162, k0173, k0212, k0248, k0286, k0296, k0302, k0417, k0419,
-      k0430, k0437, k0443, k0462, k0463, k0464, k0466, k0477, k0484, k0485, k0525, k0630, k0641,
-      k0648, k0650, k0655, k0677, k0680, k0682, k0683, k0685, k0688, k0695, k0697, k0701, k0706,
-      k0722, k0754, k0757, k0760, k0770, k0775, k0791, k0793, k0794, k0802, k0834, k0840, k0903,
-      k0916, k0918, k0924, k0954, k0957, k0961, k0965, k0971, k1034, k1087, k1091, k1108, k1112,
-      k1114, k1116, k1117, k1120, k1122, k1133, k1134, k1135, k1138, k1141, k1148, k1164, k1176,
-      k1183, k1186, k1187, k1188, k1193, k1198, k1252, k1348, k1363, k1606, k1620, k1626, k1627,
-      k1628, k1630, k1633, k1634, k1635, k1636, k1638, k1640, k1642, k1651, k1658, k1665, k1666,
-      k1667, k1668, k1685, k1691, k1703, k1841, k1842, k1852, k1857, k1862, k1867, k1896, k1898,
-      k1906, k1907, k1914, k1917, k1965, k1985, k1989, k2001, k2002, k2016, k2019, k2023, k2045,
-      k2047, k2066, k2208, k2225, k2246, k2273, k2282, k2335, k2358, k2401, k2404, k2409, k2413,
-      k2427, k2431, k2440, k2461, k2463, k2467, k2572, k2592, k2628, k2647]
-    clusters_basis: "Files the guide cites by path with line numbers (version 2 PDF, record 24432579): its folder abbreviations expanded, '.../' paths matched to one file, and bare file names that occur once in the archive, each mapped with site/data/modules.json. 310 of 329 checkable name-and-file pairs matched a declaration in the resolved file; the rest are parse noise. Cited paths that match no file are left out."
 
   - id: adriazola-reconstruction
     trust_tier: 1
@@ -392,8 +374,6 @@ guides:
     changed_since_2026-11-25: 'The 297-page manuscript is the active hosted version. All manuscript page mappings were verified against it. The 268-page copy stays available at its dated address.'
     changed_since_2026-11-24: 'Head 1da722ef (24 Nov 09:19 UTC): manuscript/main.pdf is now 268 pages, revised 24 November 2026; mapped and served from that version (N7).'
     changed_since_2026-11-23: 'New 225-page manuscript (manuscript/main.pdf, 23 Nov) under a new title; the 66-page text the clusters were mapped from is now the ''earlier manuscript''. Repository head 33583b74 (2026-11-24 00:08 UTC). Status stays ''explains-only'': the status_quote is still in the README (''This repository did not build or replay the archive itself.''), and the README says the manuscript ''does not yet constitute a proof of the Riemann hypothesis independent of the Lean development''. The 23 Nov evening note says the open-statement list in the manuscript is incomplete.'
-    clusters: [k0677]
-    clusters_basis: "Prose reconstruction that mostly uses short, namespace-free Lean names, which cannot be matched to files exactly. It cites lean/src/Main.lean line 4 and the five Main.lean theorems by name (Main is in k0677). Only k0677 is listed."
 
   - id: naskrecki-riemann-rev
     trust_tier: 1
@@ -452,10 +432,6 @@ guides:
       note: Committed 2026-11-24 05:14 UTC.
     changed_since_2026-11-23: 'The site and repository grew after the mapped commit: a third deformalization note (Descent to a layer of the cyclotomic tower, 70 Lean declarations, commit ae05a37f, 24 Nov), a 17-chapter book, a link to a separate proof atlas (https://nasqret.github.io/riemann-proof-atlas/), and fixes to notes 1 and 2. The status_quote is still on the page. The 11-page guide is unchanged in description.'
     changed_since_2026-11-28: 'The author’s README now lists the atlas, the guide, the 25 November condensed-proof note, the book and the blueprint as "Earlier materials, made for the original announcement and superseded by the write-up" (README at commit 94466c30, 28 Nov). The map rows here are still those of commit e9bdf8f4 and are unchanged.'
-    clusters: [k0302, k0415, k0595, k0641, k0677, k0682, k0688, k0694, k0695, k0697, k1091,
-      k1092, k1108, k1112, k1114, k1148, k1209, k1633, k1636, k1703, k1989, k2342, k2358, k2401,
-      k2404, k2409, k2431, k2440, k2463, k2466, k2467, k2569]
-    clusters_basis: "All 107 Lean declarations in the atlas (data/model.json at e9bdf8f4) matched to files by full name, or by suffix within the stated module for 4 private names (64 files). See research/lean-reader/xref/blueprint_matches.tsv."
 
   - id: merten-riemann-blueprint
     trust_tier: 2
