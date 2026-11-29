@@ -378,7 +378,7 @@ guides:
       md5: f4ceaf99e9daec789377df13d543290a
       keep_hosted: true
       sha256: 1c7b5773b01ce7a03d687ffc617f5dbeeeb7cda06662c92a7904ceba8f24843b
-      note: 'Repository head 1da722e, 2026-11-24 09:19 UTC (8 commits after 33583b7). The manuscript reads ''revised 24 November 2026''. The route notes moved to archive/route-notes/ (same file); supporting .md files moved to docs/ and archive/. Pinned and mapped on 24 Nov (research/guides/n4/N4-NOTES.md); riemannHypothesis is now on p. 6 (was p. 7).'
+      note: 'Repository head 1da722ef, 2026-11-24 09:19 UTC (8 commits after 33583b74). The manuscript reads ''revised 24 November 2026''. The route notes moved to archive/route-notes/ (same file); supporting .md files moved to docs/ and archive/. Pinned and mapped on 24 Nov (research/guides/n4/N4-NOTES.md); riemannHypothesis is now on p. 6 (was p. 7).'
     - version: manuscript/main.pdf (297 pages)
       date: '2026-11-25'
       url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/9eefc08b0819728d4dd2ef0568b49a61251af111/manuscript/main.pdf
@@ -389,7 +389,7 @@ guides:
       sha256: 3a74db3e6204cc9e36c9d6289082ad6f303a8486f3746670f4bfdacfad0ee55e
       note: Section 17.4.3 follows the original cohomological argument for K1. Section 18.7 traces one family through the estimates to the final deduction and records remaining checks.
     changed_since_2026-11-25: 'The 297-page manuscript is the active hosted version. All manuscript page mappings were verified against it. The 268-page copy stays available at its dated address.'
-    changed_since_2026-11-24: 'Head 1da722e (24 Nov 09:19 UTC): manuscript/main.pdf is now 268 pages, revised 24 November 2026; mapped and served from that version (N7).'
+    changed_since_2026-11-24: 'Head 1da722ef (24 Nov 09:19 UTC): manuscript/main.pdf is now 268 pages, revised 24 November 2026; mapped and served from that version (N7).'
     changed_since_2026-11-23: 'New 225-page manuscript (manuscript/main.pdf, 23 Nov) under a new title; the 66-page text the clusters were mapped from is now the ''earlier manuscript''. Repository head 33583b74 (2026-11-24 00:08 UTC). Status stays ''explains-only'': the status_quote is still in the README (''This repository did not build or replay the archive itself.''), and the README says the manuscript ''does not yet constitute a proof of the Riemann hypothesis independent of the Lean development''. The 23 Nov evening note says the open-statement list in the manuscript is incomplete.'
     clusters: [k0677]
     clusters_basis: "Prose reconstruction that mostly uses short, namespace-free Lean names, which cannot be matched to files exactly. It cites lean/src/Main.lean line 4 and the five Main.lean theorems by name (Main is in k0677). Only k0677 is listed."
@@ -454,7 +454,7 @@ guides:
     clusters: [k0302, k0415, k0595, k0641, k0677, k0682, k0688, k0694, k0695, k0697, k1091,
       k1092, k1108, k1112, k1114, k1148, k1209, k1633, k1636, k1703, k1989, k2342, k2358, k2401,
       k2404, k2409, k2431, k2440, k2463, k2466, k2467, k2569]
-    clusters_basis: "All 107 Lean declarations in the atlas (data/model.json at e9bdf8f) matched to files by full name, or by suffix within the stated module for 4 private names (64 files). See research/lean-reader/xref/blueprint_matches.tsv."
+    clusters_basis: "All 107 Lean declarations in the atlas (data/model.json at e9bdf8f4) matched to files by full name, or by suffix within the stated module for 4 private names (64 files). See research/lean-reader/xref/blueprint_matches.tsv."
 
   - id: merten-riemann-blueprint
     trust_tier: 2
@@ -500,7 +500,7 @@ guides:
     licence_note: No LICENSE file; the GitHub API reports no licence.
     host_copy: false
     versions:
-    - version: commit 137d976
+    - version: commit 137d9760
       date: '2026-11-21'
       url: https://github.com/chrisflav/riemann-blueprint/tree/137d9760
       note: Head and last push, 2026-11-21 21:18 UTC. The clusters were mapped from this commit.
@@ -537,7 +537,7 @@ guides:
       k2440, k2444, k2449, k2454, k2463, k2476, k2493, k2494, k2498, k2520, k2524, k2541, k2542,
       k2543, k2544, k2545, k2552, k2554, k2556, k2559, k2560, k2562, k2566, k2570, k2571, k2572,
       k2592, k2601, k2610, k2621, k2630, k2631, k2634, k2636, k2647]
-    clusters_basis: "All 1,193 Lean names in the blueprint (repo at 137d976) that match a file by full name (952 files). One name, RiemannHypothesis, is a Mathlib name and is left out. See research/lean-reader/xref/blueprint_matches.tsv."
+    clusters_basis: "All 1,193 Lean names in the blueprint (repo at 137d9760) that match a file by full name (952 files). One name, RiemannHypothesis, is a Mathlib name and is left out. See research/lean-reader/xref/blueprint_matches.tsv."
 
   # ---------------- Tier B ----------------
 
@@ -1402,7 +1402,7 @@ guides:
       url: https://rh.antieau.workers.dev/book/rh-after-alpoge-20261124-2210Z.pdf
       commit: fdf90a072358c9ec4746266894beb328ba5c0405
       pages: 4388
-      note: The PDF title page identifies build 24 November 2026 at 22:10 UTC from manuscript commit 5ecd23e419. The public GitHub snapshot fdf90a072358 identifies that manuscript revision.
+      note: The PDF title page identifies build 24 November 2026 at 22:10 UTC from manuscript commit 5ecd23e4. The public GitHub snapshot fdf90a07 identifies that manuscript revision.
     status: explains
     status_quote: Completion and independent mathematical review remain.
     status_quote_url: https://rh.antieau.workers.dev/status.html
@@ -1588,9 +1588,9 @@ hub_guides:
     trust_tier: 1
     readable_files:
       unit: a place in the sheets that names the file or one of its declarations
-      note: Counted in the 27 November snapshot (commit 8590e35). The 28 November re-pin (aee295e) changed some sheets and has not been counted again.
+      note: Counted in the 27 November snapshot (commit 8590e35e). The 28 November re-pin (aee295e4) changed some sheets and has not been counted again.
     clusters: [k0173, k0244, k0248, k0403, k0437, k0463, k0466, k0630, k0648, k0650, k0685, k0695, k0701, k0760, k0762, k0768, k0770, k0774, k0779, k0791, k0793, k0798, k0876, k0896, k0903, k0971, k1057, k1087, k1102, k1110, k1112, k1114, k1116, k1117, k1119, k1138, k1141, k1143, k1148, k1165, k1169, k1176, k1183, k1186, k1188, k1193, k1198, k1362, k1363, k1381, k1625, k1628, k1630, k1633, k1636, k1638, k1640, k1642, k1651, k1655, k1660, k1681, k1691, k1703, k1705, k1841, k1896, k1907, k1917, k2273, k2282, k2404, k2440, k2461, k2463, k2467, k2503, k2545, k2571, k2572]
-    clusters_basis: "Exact declaration names in the frozen original-route sheets (identical at 8590e35 and aee295e); evidence: research/guides/n-1127/nelson-original-map.tsv (re-run at aee295e: research/guides/staging/nelson-exercises/nelson-original-map.tsv)."
+    clusters_basis: "Exact declaration names in the frozen original-route sheets (identical at 8590e35e and aee295e4); evidence: research/guides/n-1127/nelson-original-map.tsv (re-run at aee295e4: research/guides/staging/nelson-exercises/nelson-original-map.tsv)."
     slug: nelson-exercises
     page: true
     edition: readable
@@ -1614,8 +1614,8 @@ hub_guides:
       quote: The sheets are drafts written and refereed by AI agents.
       url: https://raw.githubusercontent.com/ultronozm/grh-workbook/aee295e4c644784335166ab2ce892f9111bfa29c/20261125T012000--grh-workbook__guide.org
     versions:
-      - {version: "commit aee295e", date: '2026-11-28', url: "https://github.com/ultronozm/grh-workbook/tree/aee295e4c644784335166ab2ce892f9111bfa29c", commit: aee295e4c644784335166ab2ce892f9111bfa29c, note: "Head at 28 Nov 2026 17:50 UTC. Mapped rows come from the frozen original-route sheets, unchanged since 8590e35."}
-      - {version: "commit 8590e35", date: '2026-11-27', url: "https://github.com/ultronozm/grh-workbook/tree/8590e35eb9a6e8cd07d546bd5b3b115ebac9672a", commit: 8590e35eb9a6e8cd07d546bd5b3b115ebac9672a, note: "First pin (27 Nov 2026 16:25 UTC)."}
+      - {version: "commit aee295e4", date: '2026-11-28', url: "https://github.com/ultronozm/grh-workbook/tree/aee295e4c644784335166ab2ce892f9111bfa29c", commit: aee295e4c644784335166ab2ce892f9111bfa29c, note: "Head at 28 Nov 2026 17:50 UTC. Mapped rows come from the frozen original-route sheets, unchanged since 8590e35e."}
+      - {version: "commit 8590e35e", date: '2026-11-27', url: "https://github.com/ultronozm/grh-workbook/tree/8590e35eb9a6e8cd07d546bd5b3b115ebac9672a", commit: 8590e35eb9a6e8cd07d546bd5b3b115ebac9672a, note: "First pin (27 Nov 2026 16:25 UTC)."}
     detail: Exercise sheets presenting the shorter proof, with models, a flowchart, an overview with a table of the identities between lifts and a first-pass reading path, and a list of statements taken on trust.
     reading: |
       ## Where to start
@@ -1624,7 +1624,7 @@ hub_guides:
 
       ## Edition and scope
 
-      The 28 November snapshot is in English. It follows Sernau’s readable edition at `72fead1`, and cites Rubinstein’s outline among its sources. Parts VI–IX present the whole proof, according to the status file. The earlier route through the original archive is preserved as a frozen snapshot, and the nodes listed on the map come from that snapshot. The workbook explains the proof; it is not an independent verification.
+      The 28 November snapshot is in English. It follows Sernau’s readable edition at `72fead10`, and cites Rubinstein’s outline among its sources. Parts VI–IX present the whole proof, according to the status file. The earlier route through the original archive is preserved as a frozen snapshot, and the nodes listed on the map come from that snapshot. The workbook explains the proof; it is not an independent verification.
     links:
       - {title: Workbook website, url: "https://ultronozm.github.io/grh-workbook/"}
       - {title: Pinned status, url: "https://raw.githubusercontent.com/ultronozm/grh-workbook/aee295e4c644784335166ab2ce892f9111bfa29c/STATUS.md"}
@@ -1663,7 +1663,7 @@ hub_guides:
 
       ## Edition and scope
 
-      This snapshot follows Sernau’s readable edition at `72fead1` and incorporates arguments from the Lean community revision at `120962b4`; Appendix A identifies those passages. The manuscript explains the proof; it is not an independent verification.
+      This snapshot follows Sernau’s readable edition at `72fead10` and incorporates arguments from the Lean community revision at `120962b4`; Appendix A identifies those passages. The manuscript explains the proof; it is not an independent verification.
     links:
       - {title: Download pinned manuscript (PDF), url: "https://raw.githubusercontent.com/mjtb49/GRH/7fcfd68898/manuscript.pdf"}
 
@@ -1840,7 +1840,7 @@ hub_guides:
         commit: b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2
         sha256: f270caf27c84cc198597f74589b0433cf774ade566dd71e55d393b00957d51f4
         md5: 1bd7b8d0801fef30d783b6fca6a1a59f
-        note: "Title page names Ye Yu only. The 27 Nov first version (commit 9dd9b7c7dc11, sha256 bf43a857f478...) named Levent Alpoge and Claude as authors."
+        note: "Title page names Ye Yu only. The 27 Nov first version (commit 9dd9b7c7, sha256 bf43a857f478...) named Levent Alpoge and Claude as authors."
     ai_statement:
       quote: "All natural-language expositions, translations, and notes were generated by large language models (LLMs) and may contain logical errors, omissions, or mistranslations."
       url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md (IMPORTANT DISCLAIMER box, third bullet)"
@@ -1918,7 +1918,7 @@ hub_guides:
 
       ## Attribution and errata
 
-      The repository and PDF do not say whether AI helped write the text; Jin's own post says he used Gemini and GPT. Jin also says he ran an audit with his "Yui" natural-language auditing system; we have found no outside review of the manuscript. On 28 November, Jin revised the manuscript from 322 to 331 pages and added an errata section to the README. It lists corrections to the determinant multiplier in Section 11.11, the final branching count, equation (119), the proof of equation (67), the first-descent argument, Appendices B, D and E.3, the Selmer and auxiliary-prime arguments in Section 9, and the theta exchange in Section 11. The README says the equation numbers refer to the 322-page edition at `163ad1f`. The Section 11.11 error was reported by two readers (@RayzorYv and @cyjin-yl) and is [issue 4](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/issues/4). Page numbers in this guide refer to the 331-page edition.
+      The repository and PDF do not say whether AI helped write the text; Jin's own post says he used Gemini and GPT. Jin also says he ran an audit with his "Yui" natural-language auditing system; we have found no outside review of the manuscript. On 28 November, Jin revised the manuscript from 322 to 331 pages and added an errata section to the README. It lists corrections to the determinant multiplier in Section 11.11, the final branching count, equation (119), the proof of equation (67), the first-descent argument, Appendices B, D and E.3, the Selmer and auxiliary-prime arguments in Section 9, and the theta exchange in Section 11. The README says the equation numbers refer to the 322-page edition at `163ad1f1`. The Section 11.11 error was reported by two readers (@RayzorYv and @cyjin-yl) and is [issue 4](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/issues/4). Page numbers in this guide refer to the 331-page edition.
     links:
       - {title: Repository at the pinned commit, url: "https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/tree/4ea3ce7ca4e48c3408f410def6fb268158d5fbca"}
       - {title: Download pinned manuscript (PDF, 331 pages), url: "https://raw.githubusercontent.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/4ea3ce7ca4e48c3408f410def6fb268158d5fbca/proof-of-GRH.pdf"}
