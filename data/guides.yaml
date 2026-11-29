@@ -497,9 +497,10 @@ guides:
       role_source: null
       role_note: Not stated on his profile.
       order_group: 2
-      photo: null
-      photo_source: null
-      photo_note: The GitHub profile shows only the default generated avatar (an identicon). No photo found. Use initials.
+      photo: data/guide-photos/blueprint-github.png
+      photo_source: https://github.com/chrisflav
+      photo_url: https://avatars.githubusercontent.com/u/136261474?v=4
+      photo_note: "GitHub profile avatar of the account chrisflav, 420 x 420 px PNG, downloaded 29 Nov 2026 (round 5, owner decision: use GitHub avatars for authors with no photo). It is GitHub's auto-generated identicon, not a picture the user set."
     title: "riemann-blueprint: A reading blueprint of the Lean formalisation claiming RH and GRH for Dirichlet L-functions"
     url: https://github.com/chrisflav/riemann-blueprint
     date: "2026-11-21"
@@ -901,8 +902,10 @@ guides:
       role_source: null
       role_note: 'None stated. The author''s own commit message reads ''Author: Arham Zahid (no affiliation or e-mail)''.'
       order_group: 2
-      photo: null
-      photo_note: GitHub profile shows only the default generated identicon. Use initials.
+      photo: data/guide-photos/zahid-github.png
+      photo_source: https://github.com/arhamzahid235711
+      photo_url: https://avatars.githubusercontent.com/u/126711864?v=4
+      photo_note: "GitHub profile avatar of the account arhamzahid235711, 420 x 420 px PNG, downloaded 29 Nov 2026 (round 5, owner decision: use GitHub avatars for authors with no photo). It is GitHub's auto-generated identicon, not a picture the user set."
     title: An exposition of Alpöge’s Lean proof of the Riemann Hypothesis, I and II
     posted_at:
       url: https://github.com/arhamzahid235711/alpoge-rh-exposition
@@ -1756,8 +1759,10 @@ hub_guides:
       role: Professor of mathematics at Aarhus University
       role_source: https://pure.au.dk/portal/en/persons/paul.nelson%40math.au.dk/
       order_group: 1
-      photo: null
-      photo_source: null
+      photo: data/guide-photos/nelson-exercises-github.png
+      photo_source: https://github.com/ultronozm
+      photo_url: https://avatars.githubusercontent.com/u/63298781?v=4
+      photo_note: "GitHub profile avatar of the account ultronozm, 420 x 420 px PNG, downloaded 29 Nov 2026 (round 5, owner decision: use GitHub avatars for authors with no photo). It is GitHub's auto-generated identicon, not a picture the user set."
     title: GRH via exercises
     url: https://github.com/ultronozm/grh-workbook/tree/aee295e4c644784335166ab2ce892f9111bfa29c
     date: '2026-11-25'
@@ -1801,8 +1806,10 @@ hub_guides:
       role: PhD candidate in mathematics at the University of Toronto
       role_source: https://github.com/mjtb49
       order_group: 2
-      photo: null
-      photo_source: null
+      photo: data/guide-photos/bolan-github.png
+      photo_source: https://github.com/mjtb49
+      photo_url: https://avatars.githubusercontent.com/u/37122897?v=4
+      photo_note: "GitHub profile avatar of the account mjtb49, 420 x 420 px PNG, downloaded 29 Nov 2026 (round 5, owner decision: use GitHub avatars for authors with no photo). It is GitHub's auto-generated identicon, not a picture the user set."
     title: The Alpöge–Claude argument for Dirichlet GRH
     url: https://github.com/mjtb49/GRH/tree/7fcfd68898
     source_label: Pinned repository and author’s note
@@ -1980,7 +1987,11 @@ hub_guides:
       name_source: https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md
       home: https://github.com/sdyy1990
       order_group: 2
-      # No photo (hub_guides: initials only). No employer or role shown.
+      photo: data/guide-photos/ye-yu-github.png
+      photo_source: https://github.com/sdyy1990
+      photo_url: https://avatars.githubusercontent.com/u/3855682?v=4
+      photo_note: "GitHub profile avatar of the account sdyy1990, 420 x 420 px PNG, downloaded 29 Nov 2026 (round 5, owner decision: use GitHub avatars for authors with no photo). It is GitHub's auto-generated identicon, not a picture the user set."
+      # No employer or role shown.
     title: "The Generalized Riemann Hypothesis: A Self-Contained Natural-Language Proof"
     url: https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/GRH_Proof_EN.pdf
     date: '2026-11-27'
