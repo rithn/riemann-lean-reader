@@ -39,9 +39,9 @@ SRC_BUNDLES = next((a.split('=', 1)[1] if '=' in a else os.path.join(OUT, 'src',
 # research/references/n3/ on every build where it exists (RH_N3 points elsewhere), so a new batch of judgments needs only
 # a rebuild; the script rewrites data/guide-cited-refs.tsv and data/references-n3.yaml only when their content changes.
 # Without research/ the committed copies are read. Run before data/c/ is cleared: merge.py reads cluster titles there.
-# MERGE NOTE (branch feature/guides-mech-sonnet): data/guide-cited-refs.tsv here was generated from research/references/n3-r7/
-# (r7-refs/n3-merged, 11 more guides). Merging this branch requires installing research/plans/guides-mechanical/r7-refs/n3-merged/
-# into research/references/n3/ first; otherwise a build without RH_N3=./data regenerates the file from the old n3 files.
+# NOTE: data/guide-cited-refs.tsv was generated from the extended n3 inputs (11 more guides); they were installed into
+# research/references/n3/ on 29 Nov (previous files in research/references/n3-backup-2026-11-29/), so regenerating from n3/ gives
+# the same file. RH_N3=./data skips regeneration and reads the committed files.
 N3_D = os.environ.get('RH_N3') or os.path.join(ROOT, 'research', 'references', 'n3')
 if os.path.exists(os.path.join(N3_D, 'candidates.tsv')):
     subprocess.run([sys.executable, '-I', os.path.join(REPO, 'scripts', 'refs', 'guide_cited_refs.py'), '--n3', N3_D], check=True)
