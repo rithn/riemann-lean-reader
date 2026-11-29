@@ -14,6 +14,15 @@ target_queries:
   - generalized riemann hypothesis proof
 structured_data: FAQPage
 as_of: "29 Nov 2026"
+fold_sections:
+  - claude-transcript
+  - checker-soundness-bugs
+  - which-documents
+  - human-written-proof
+  - wrong-statement
+  - division-by-zero
+  - zfc
+  - tau-ceti
 ---
 
 # Frequently asked questions about the Lean proof of the Riemann hypothesis
@@ -56,7 +65,7 @@ No. On 24 Nov at 03:01 UTC he wrote: "People seem to be reading this as me sayin
 
 Source: [24 Nov post](https://x.com/__alpoge__/status/2125062170207457583), [23 Nov post](https://x.com/__alpoge__/status/2124987173439209561)
 
-### Has Alpöge released the Claude transcript or prompts?
+### Has Alpöge released the Claude transcript or prompts? {#claude-transcript}
 
 No. As of 29 Nov 2026 we have found no release of the conversation, the prompts or any logs of his work with Claude. Alpöge’s website and his four-page note provide the Lean archive and the note itself. Neither includes a transcript or prompts, and the posts of his that we have read (23 and 24 Nov, quoted on [status](/status/)) do not release any. The note does include a dated timeline of 20 steps. He introduces it with: “So here is a rough timeline Claude provided after a thorough search.”
 
@@ -133,7 +142,7 @@ Named people at several universities ran the checks, using independent checker p
 
 Source: [Sutherland's verification page](https://math.mit.edu/~drew/grh/)
 
-### Have proof checkers had soundness bugs?
+### Have proof checkers had soundness bugs? {#checker-soundness-bugs}
 
 Yes, and a public list exists. D. J. Bernstein’s page “False computer-checked proofs” (version 20261125) links to reports of soundness bugs, which at least potentially let false statements pass, in several proof checkers. For Lean 3 and Lean 4 in default usage, excluding the nanoda checker and `native_decide`, it counts 23 reports, the latest dated 20 Sep 2026. Its counts for other systems include 20 for Isabelle and 111 for Coq/Rocq. The page advises that running a proof through several checkers can help, though “sometimes bugs are shared by multiple checkers”. It does not mention the Riemann hypothesis or this proof, and it lists reports of bugs, not false results that were published. The Lean proof here was accepted by several independently implemented kernels, and its statement was compared with Mathlib’s, not just compiled. See [how we know](/how-we-know/).
 
@@ -155,25 +164,25 @@ The proof is the Lean code. Only the original archive and Sernau’s two shorter
 
 Source: [Adriazola’s README](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/c062bca17a28940ea2d203b3c629f784158457ed/README.md), [Ye Yu’s README](https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md), [Hexagon](https://hexagonmath.org/), [Bloom](https://x.com/thomasfbloom/status/2126606908500947431)
 
-### Has a human-written proof been published in response?
+### Has a human-written proof been published in response? {#human-written-proof}
 
 Not as far as we have found. The written accounts of Alpöge’s proof that we list, such as Rubinstein’s 45-page outline and the long manuscripts by Adriazola, Jin and Ye Yu, explain the Lean proof. Several were written with AI models, and none is an independent proof. See [Which documents are the proof?](#which-documents). Alessandro Masullo’s human-written draft claiming the generalised Riemann hypothesis was posted on 20 Nov, the same day as Alpöge’s release, and is a separate claim. See [What about the Masullo proof?](#masullo).
 
 Source: [guides](/guides/), [Ravi Vakil’s blog](https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/)
 
-### If Lean only checks proofs, can it prove the wrong statement?
+### If Lean only checks proofs, can it prove the wrong statement? {#wrong-statement}
 
 In general, yes. Lean checks that a proof proves the statement written in the code, not that the statement says what a mathematician means. That is why the statement was checked separately. The main theorem, `riemannHypothesis`, is stated with Mathlib’s own definition of the Riemann hypothesis, which the joint statement says "has been carefully vetted by experts in Lean and number theory." Two independent tools, Comparator and `con-leche --compare`, confirmed that the theorem proved in the archive is the statement in a file that imports only Mathlib, and Sutherland reports the same from `con-ron --compare`. All five theorems matched. Whether Mathlib’s definition is the right one is what the experts’ vetting covers. See [Do mathematicians still need to confirm that the Lean code proves the real Riemann hypothesis?](#real-riemann-hypothesis) and [How we know](/how-we-know/#statement-match).
 
 Source: [Joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), [Sutherland](https://math.mit.edu/~drew/grh/)
 
-### Does Lean think 1/0 = 0?
+### Does Lean think 1/0 = 0? {#division-by-zero}
 
 Yes. In Lean and Mathlib, division by zero is defined to give 0, and Mathlib has the theorem `inv_zero : 0⁻¹ = 0`. Kevin Buzzard explained in 2020 that this "just means that Lean’s / symbol doesn’t mean mathematical division", that it leads to no contradictions, and that mathematicians do not notice it because they never divide by 0. Lemmas about cancelling a division, such as `mul_inv_cancel₀`, require the divisor to be nonzero. A similar convention applies to the zeta function at its pole: Mathlib gives it a conventional value there, and the statement of the Riemann hypothesis excludes `s = 1` for that reason.
 
 Source: [Xena Project, "Division by zero in type theory: a FAQ"](https://xenaproject.wordpress.com/2020/07/05/division-by-zero-in-type-theory-a-faq/), [Mathlib `inv_zero` and `mul_inv_cancel₀`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GroupWithZero/Defs.html), [Sutherland](https://math.mit.edu/~drew/grh/)
 
-### Is the Lean proof a proof in ZFC?
+### Is the Lean proof a proof in ZFC? {#zfc}
 
 Not literally. Lean’s logic is a different theory from ZFC, and it is somewhat stronger. Mario Carneiro’s analysis of Lean’s type theory shows it consistent relative to ZFC plus the existence of n inaccessible cardinals for every n, which he calls "a relatively weak large cardinal assumption". He notes that Lean supports models of ZFC with n inaccessible cardinals, so this is optimal. The con-leche checker’s own correctness proof uses a model in set theory: ZF without infinity and choice, plus an ω-chain of Grothendieck universes. So "Lean accepted it" does not by itself show that the argument can be carried out in ZFC. The Riemann hypothesis is equivalent to a sequence of elementary inequalities about whole numbers (Lagarias, 2002), which makes it a statement of arithmetic. We have not seen an analysis of whether this particular proof can be carried out in ZFC, and we make no such claim for the Dirichlet statements.
 
