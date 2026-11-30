@@ -1800,7 +1800,7 @@
 "2026-11-26"
 ],
 "/cluster/k0437-chain-size-windows-and-a-bridge-to-a-growth-bound-with-rh/":[
-"73a4b743312c",
+"ed4b6b89f9e0",
 "2026-11-30"
 ],
 "/cluster/k0438-mean-height-descent-divisor-inequalities-and-hook-log-bounds/":[
@@ -1900,7 +1900,7 @@
 "2026-11-30"
 ],
 "/cluster/k0462-size-bounds-for-lattices-from-sums-over-places/":[
-"ddee1d1452df",
+"fc1f44ff3e17",
 "2026-11-30"
 ],
 "/cluster/k0463-unitary-group-mass-formula-flags-witt-extension-uniqueness/":[
@@ -1992,7 +1992,7 @@
 "2026-11-29"
 ],
 "/cluster/k0485-clearing-denominators-slopes-and-height-bounds-for-lattices/":[
-"50dcab510e28",
+"29dad627d49c",
 "2026-11-30"
 ],
 "/cluster/k0486-counting-partners-and-star-frame-coherence-over-local-data/":[
@@ -2760,7 +2760,7 @@
 "2026-11-26"
 ],
 "/cluster/k0677-main-theorem-statements-plus-the-explicit-formula-for/":[
-"4f82c5af15c5",
+"e390a62e55a8",
 "2026-11-30"
 ],
 "/cluster/k0677-main-theorem-statements-plus-the-explicit-formula-for/lean/":[
@@ -3444,7 +3444,7 @@
 "2026-11-29"
 ],
 "/cluster/k0842-positivity-unit-groups-and-cohomology-stability-over-number/":[
-"78cf507479f3",
+"64fe5b2c7453",
 "2026-11-30"
 ],
 "/cluster/k0843-schur-orthogonality-and-energy-bounds-for-group/":[
@@ -3922,7 +3922,7 @@
 "2026-11-30"
 ],
 "/cluster/k0957-tate-duality-for-crystalline-representations-and-hodge-tate/":[
-"854339123ebc",
+"4cdd602bab9d",
 "2026-11-30"
 ],
 "/cluster/k0958-integral-duality-wach-module-conclusions-and-lifting-theory/":[
@@ -4458,7 +4458,7 @@
 "2026-11-29"
 ],
 "/cluster/k1091-bernoulli-numbers-for-dirichlet-characters-plus-the-final/":[
-"a69a722c8a2f",
+"9f5d760f817c",
 "2026-11-30"
 ],
 "/cluster/k1091-bernoulli-numbers-for-dirichlet-characters-plus-the-final/lean/":[
@@ -4532,7 +4532,7 @@
 "2026-11-30"
 ],
 "/cluster/k1108-kummer-theory-torsion-modules-over-z-l-and-poitou-tate/":[
-"c9c1ecaf7c9a",
+"91a5341b1264",
 "2026-11-30"
 ],
 "/cluster/k1109-prime-spectra-charts-and-gluing-of-irreducible-components/":[
@@ -4540,7 +4540,7 @@
 "2026-11-30"
 ],
 "/cluster/k1110-class-number-bounds-from-discriminants-and-ideal-counting/":[
-"b6f5a4480dce",
+"d08bbed2c24d",
 "2026-11-30"
 ],
 "/cluster/k1111-matrix-algebras-burnside-schur-and-determinant-patching/":[
@@ -4560,7 +4560,7 @@
 "2026-11-29"
 ],
 "/cluster/k1115-galois-cohomology-lengths-l-data-and-fields-of-totally-real/":[
-"1f26f9370e7b",
+"30154e0578dd",
 "2026-11-30"
 ],
 "/cluster/k1116-height-and-vanishing-characters-orders-and-a-quadratic-field/":[
@@ -4580,7 +4580,7 @@
 "2026-11-29"
 ],
 "/cluster/k1120-group-homology-of-gl-n-stable-range-and-class-counting/":[
-"eefb062cb3d9",
+"8b507511e00b",
 "2026-11-30"
 ],
 "/cluster/k1121-local-rings-of-characteristic-p-and-frames-of-2-or-3/":[
@@ -6618,7 +6618,7 @@
 "2026-11-29"
 ],
 "/cluster/k1628-host-number-field-data-genus-mass-and-family-derivation/":[
-"f68032de65e6",
+"693383692207",
 "2026-11-30"
 ],
 "/cluster/k1629-size-data-parameter-choices-and-lattice-length-bounds/":[
@@ -6626,7 +6626,7 @@
 "2026-11-26"
 ],
 "/cluster/k1630-local-formal-group-data-ties-and-served-orbits-at-inert/":[
-"1049679869b6",
+"7ab45289cecb",
 "2026-11-30"
 ],
 "/cluster/k1631-automorphic-forms-tied-to-lattices-hecke-identities-and/":[
@@ -6638,11 +6638,11 @@
 "2026-11-29"
 ],
 "/cluster/k1633-small-order-primes-thin-scales-and-family-conditions-on/":[
-"0c898b396db5",
+"26e45a2e76c3",
 "2026-11-30"
 ],
 "/cluster/k1634-numerical-comparison-mertens-type-bounds-and-sum-over/":[
-"36b715162c4c",
+"9f7ac432265b",
 "2026-11-30"
 ],
 "/cluster/k1635-finite-class-sets-of-lattices-at-a-level-and-prime-counting/":[
@@ -6650,7 +6650,7 @@
 "2026-11-29"
 ],
 "/cluster/k1636-explicit-parameter-choices-scale-ranks-and-host-conditions/":[
-"4a5ab60c065e",
+"23e9db2e265f",
 "2026-11-30"
 ],
 "/cluster/k1637-lattice-geometry-data-cm-types-and-shimura-sheaves-for/":[
@@ -6658,7 +6658,7 @@
 "2026-11-29"
 ],
 "/cluster/k1638-family-parameters-size-data-and-stable-lattices-for/":[
-"cc9499d1f259",
+"b65a32caafdf",
 "2026-11-30"
 ],
 "/cluster/k1639-tied-families-comparison-maps-and-local-lattice-data-at/":[
@@ -6694,7 +6694,7 @@
 "2026-11-29"
 ],
 "/cluster/k1647-lattice-bases-and-integrality-for-families-of-automorphic/":[
-"d010f18d1fac",
+"eb257ab5170d",
 "2026-11-30"
 ],
 "/cluster/k1648-lattice-heights-and-slope-steps-for-column-data/":[
@@ -6710,7 +6710,7 @@
 "2026-11-29"
 ],
 "/cluster/k1651-size-data-places-and-constants-for-families-of-lattices/":[
-"3084d753f619",
+"2cbb95ca07f3",
 "2026-11-30"
 ],
 "/cluster/k1652-column-matrices-over-local-fields-and-chain-top-laws/":[
@@ -6726,7 +6726,7 @@
 "2026-11-29"
 ],
 "/cluster/k1655-standard-lattices-volumes-and-mass-ratios/":[
-"0785bdbcf2d7",
+"ca74a5381515",
 "2026-11-30"
 ],
 "/cluster/k1656-unimodular-genus-weak-approximation-and-decorated-lattices/":[
@@ -6746,7 +6746,7 @@
 "2026-11-29"
 ],
 "/cluster/k1660-closed-family-classes-and-selections-of-parameters/":[
-"f0b8787cc658",
+"a14f42cd6477",
 "2026-11-30"
 ],
 "/cluster/k1661-moving-lattices-at-conjugate-primes-laws-for-true-chains/":[
@@ -6770,7 +6770,7 @@
 "2026-11-29"
 ],
 "/cluster/k1666-divisibility-and-indefinite-realisation-error-bounds/":[
-"6c94bb24d33b",
+"462ee94f5f3d",
 "2026-11-30"
 ],
 "/cluster/k1667-true-columns-row-integrality-and-ambient-forms/":[
@@ -6918,7 +6918,7 @@
 "2026-11-29"
 ],
 "/cluster/k1703-third-place-theta-lifts-row-side-determination-and-selection/":[
-"67d8d9c76ab5",
+"8c050a0df809",
 "2026-11-30"
 ],
 "/cluster/k1704-third-place-theta-lifts-alternate-realisations-and-ties/":[
@@ -7514,7 +7514,7 @@
 "2026-11-30"
 ],
 "/cluster/k1852-indefinite-data-packages-and-passage-statements/":[
-"85ba2557de9c",
+"0e67c3205633",
 "2026-11-30"
 ],
 "/cluster/k1853-topology-and-periods-on-adelic-unitary-groups/":[
@@ -7574,7 +7574,7 @@
 "2026-11-30"
 ],
 "/cluster/k1867-block-data-base-change-and-period-identities/":[
-"597fd7934ebd",
+"d8aaf674b42d",
 "2026-11-30"
 ],
 "/cluster/k1868-class-presentations-and-hilbert-modules-of-adelic-forms/":[
@@ -7694,7 +7694,7 @@
 "2026-11-30"
 ],
 "/cluster/k1897-twisted-level-values-and-scalars-for-conjugate-theta-lifts/":[
-"cbc2d3e290f5",
+"2e73c9c487c0",
 "2026-11-30"
 ],
 "/cluster/k1898-flag-unipotent-groups-fourier-jacobi-measures-and/":[
@@ -8336,7 +8336,7 @@
 "2026-11-29"
 ],
 "/cluster/k2050-adelic-unitary-groups-frames-and-glued-lattices/":[
-"4e41bd759443",
+"1c3514703a91",
 "2026-11-30"
 ],
 "/cluster/k2051-theta-comparison-constants-and-cusp-form-data/":[
@@ -9944,7 +9944,7 @@
 "2026-11-29"
 ],
 "/cluster/k2440-newforms-galois-representations-and-twist-lemmas-from/":[
-"bd9ed46336da",
+"c19b4d131c05",
 "2026-11-30"
 ],
 "/cluster/k2441-automorphy-of-galois-representations-over-cm-fields-and/":[
@@ -10812,10 +10812,10 @@
 "45636a24500c"
 ],
 "/guides/adriazola/":[
-"ed42b057c6d1",
+"d87d22e26c44",
 "2026-11-30",
-"4c757b37d34e",
-"14c62547fc16"
+"300603b953c8",
+"e81e5f7f9ef3"
 ],
 "/guides/antieau/":[
 "3ea6a3a586a9",
@@ -16610,7 +16610,7 @@
 "ea983b2c4d25"
 ],
 "data:":[
-"840ac3d85433",
+"5b8ec4a92e3c",
 "2026-11-30"
 ]
 }
