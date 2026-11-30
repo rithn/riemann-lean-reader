@@ -363,12 +363,12 @@ guides:
     ai_statement:
       kind: assisted
       quote: I used Claude, GPT and Kimi in the reconstruction and manuscript preparation.
-      url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/9eefc08b0819728d4dd2ef0568b49a61251af111/README.md#the-argument-and-its-reconstruction
+      url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bb26c706899e6ca66facfe5fde6b586009c2350/README.md#the-argument-and-its-reconstruction
     companion_reading:
       title: Passage-to-Lean review materials
-      url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/9eefc08b0819728d4dd2ef0568b49a61251af111/review
+      url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/7bb26c706899e6ca66facfe5fde6b586009c2350/review
       description: The author links 60 manuscript passages to the original Lean archive and records open correspondences and mathematical inputs.
-    mapping_note: Manuscript page links use the 297-page edition revised 25 November 2026. Audit notes link to the repository revision used for the original mapping.
+    mapping_note: Manuscript page links (17 rows) point at commit 9eefc08b, the 297-page edition revised 25 November 2026; the manuscript at the repository head (7bb26c70, 30 Nov 2026) is the same file, so its page numbers are the same. They do not point at the 268-page revision 1da722ef. Audit notes and other repository files (the rest of the rows) link to 1da722ef, the revision used for the original mapping.
     title_latest: The Alpöge Proof of the Riemann Hypothesis
     title_latest_note: Title in the 25 November manuscript and CITATION.cff. The earlier 21 November route notes carry the original title.
     posted_at:
@@ -414,6 +414,14 @@ guides:
       md5: 1cd1e5cb930997d391b8681e4a460192
       sha256: 3a74db3e6204cc9e36c9d6289082ad6f303a8486f3746670f4bfdacfad0ee55e
       note: Section 17.4.3 follows the original cohomological argument for K1. Section 18.7 traces one family through the estimates to the final deduction and records remaining checks.
+    - version: v2026-11-28
+      date: '2026-11-28'
+      url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bb26c706899e6ca66facfe5fde6b586009c2350/manuscript/main.pdf
+      raw: https://raw.githubusercontent.com/jimjamzola/RH-Alpoge-Reconstruction/7bb26c706899e6ca66facfe5fde6b586009c2350/manuscript/main.pdf
+      commit: 7bb26c706899e6ca66facfe5fde6b586009c2350
+      md5: 1cd1e5cb930997d391b8681e4a460192
+      sha256: 3a74db3e6204cc9e36c9d6289082ad6f303a8486f3746670f4bfdacfad0ee55e
+      note: 'Repository head on 30 Nov 2026 (7bb26c70); release tag v2026-11-28 (commit 85c185bd), Zenodo record 10.5281/zenodo.24642418. manuscript/main.pdf is byte-identical to the 297-page file at 9eefc08b (git blob ab2f73b5; last changed 25 Nov 19:06 UTC), so the manuscript has no new revision since 25 November. The README now calls it the reconstruction from the original archive (297 pages) and names two further manuscripts: the 117-page one for Sernau’s readable edition and the 73-page JustRH account.'
     changed_since_2026-11-25: 'The 297-page manuscript is the active hosted version. All manuscript page mappings were verified against it. The 268-page copy stays available at its dated address.'
     changed_since_2026-11-24: 'Head 1da722ef (24 Nov 09:19 UTC): manuscript/main.pdf is now 268 pages, revised 24 November 2026; mapped and served from that version (N7).'
     changed_since_2026-11-23: 'New 225-page manuscript (manuscript/main.pdf, 23 Nov) under a new title; the 66-page text the clusters were mapped from is now the ''earlier manuscript''. Repository head 33583b74 (2026-11-24 00:08 UTC). Status stays ''explains-only'': the status_quote is still in the README (''This repository did not build or replay the archive itself.''), and the README says the manuscript ''does not yet constitute a proof of the Riemann hypothesis independent of the Lean development''. The 23 Nov evening note says the open-statement list in the manuscript is incomplete.'
@@ -1651,9 +1659,9 @@ guides:
     posted_at:
       url: https://github.com/rh-lean-roadmap/rh-lean-roadmap
       date: '2026-11-21'
-      note: The repository's first commit (21 Nov 07:28 UTC) added a reading guide and roadmap; the first book commit (9f7c45ed) followed at 20:15 UTC. The book in the repository is v46 (28 Nov 21:02 UTC); the page still cites the Zenodo version v45 of 28 Nov.
+      note: The repository's first commit (21 Nov 07:28 UTC) added a reading guide and roadmap; the first book commit (9f7c45ed) followed at 20:15 UTC. The book in the repository, and the PDF on the author's site, is still v46 (28 Nov 21:02 UTC). Zenodo has v46.1 of 30 Nov, an editorial revision of v46; the homepage and README (last modified 28 Nov) still cite v45.
     licence: CC BY 4.0
-    licence_note: 'README: "Text, web pages and video (docs/, paper/, web/, video/, index.html, this README): CC BY 4.0." The Zenodo record (v45) says CC BY 4.0. Not hosted here; the page links to the book PDF at the pinned commit. The Zenodo record still holds v45, not the v46 text.'
+    licence_note: 'README: "Text, web pages and video (docs/, paper/, web/, video/, index.html, this README): CC BY 4.0." The Zenodo records (v45, v46.1) say CC BY 4.0. Not hosted here; the page links to the book PDF on Zenodo (v46.1).'
     host_copy: false
     versions:
     - version: v45
@@ -1677,21 +1685,28 @@ guides:
       sha256: 0d8804eb3bce98e21b9fdfce1db758250dd189be69704ccccefc8eb5fd152e3a
       pages: 1687
       note: 'Commit 50ebae81 (28 Nov 21:02:40 UTC, "Book v46: ten outline proofs written out in full"); PDF built 28 Nov 21:00 UTC, 12,301,939 bytes. Zenodo has v45 only (doi 10.5281/zenodo.24623004, concept 10.5281/zenodo.24562450). Main text pages 1 to 500, appendix of longer proofs from page 501, index of Lean declarations from page 1566, bibliography from page 1677. The page links open the same file on the author’s site (rh-lean-roadmap.github.io, sha256 checked identical on 29 Nov); the pinned commit is in raw and commit.'
+    - version: v46.1
+      date: '2026-11-30'
+      url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/
+      file_url: https://zenodo.org/records/24670844/files/rh-lean-roadmap-book-v46.1.pdf
+      doi: 10.5281/zenodo.24670844
+      md5: 92a80df1aa37dfd46c1bf9c8880a8e3a
+      sha256: 81fc52069349022bdf5d798f79bcf8ddb32a1da10361986bcf73f41c2207836a
+      pages: 1687
+      note: 'Zenodo version v46.1, published 30 Nov 2026 (record 24670844, concept 10.5281/zenodo.24562450), 12,174,707 bytes, PDF built 30 Nov 04:51 UTC. Its notes say it incorporates GitHub v46 (base source: commit 50ebae81) and is an editorial revision of 30 Nov that "shortens the authorship note and rewrites 36 repeated proof transitions", with formulas, labels and citations unchanged. Same 1,687 pages; 42 pages differ from v46 in wording only (we compared the page texts: every Lean declaration name on every page is identical, so the page numbers of our citation rows hold). The "About this text" paragraph (page 7) loses two sentences: "The text has not been reviewed by a human expert." and "This project is independent of Alpöge and Anthropic." (now: "The exposition is an independent project based on Alpöge’s archive."); a search of the whole text finds none of "human expert", "reviewed by a human", "not been reviewed" or "human review". v46 is still the PDF on the author’s site and in the repository (md5 1de234fc); the book is not yet in the repository at v46.1. Index of Lean declarations from page 1566, bibliography from page 1677.'
     status: explains
-    status_quote: The text has not been reviewed by a human expert.
-    status_quote_url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/docs/book.pdf#page=7 (About this text)
-    status_note: The book runs no check of the archive. Its source index is the author's own means of checking the exposition against the archive; it is not a verification of the proof.
-    hub_detail: Several AI models wrote the 1,687-page book from the Lean source and cross-checked it; no human expert has reviewed the text.
+    status_note: 'Version 46 said on page 7: "The text has not been reviewed by a human expert." (sha256 0d8804eb...). Version 46.1 no longer says it and states nothing about human review, so the Explorer shows no status quote. The book runs no check of the archive. Its source index is the author’s own means of checking the exposition against the archive; it is not a verification of the proof.'
+    hub_detail: Several AI models wrote the 1,687-page book from the Lean source and cross-checked it. Version 46 said no human expert had reviewed the text; version 46.1 omits that sentence.
     ai_statement:
       kind: written
       quote: Several AI models, including Claude, wrote the text from the Lean source and cross-checked it.
-      url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/docs/book.pdf#page=7 (About this text)
-    ai_note: 'The README and homepage do NOT say "No human expert has reviewed the text"; that sentence is not in any pinned source. The nearest wording is on book page 7: "The text has not been reviewed by a human expert." Commit messages mention blind reviews "by three model families" (5509c842), i.e. model reviews, not human ones.'
+      url: https://zenodo.org/records/24670844/files/rh-lean-roadmap-book-v46.1.pdf#page=7 (About this text)
+    ai_note: 'The AI sentence is the same in v46 and v46.1 (page 7). The README and homepage never said "No human expert has reviewed the text"; v46 page 7 said "The text has not been reviewed by a human expert.", and v46.1 omits it. Commit messages mention blind reviews "by three model families" (5509c842), i.e. model reviews, not human ones.'
     parts_covered: The whole argument of the original archive in mathematical prose, from the five final statements down to the three inputs (window bound, Green, the HypsAlt witness). 500 pages of main text, a 1,065-page appendix of longer proofs and an index from each numbered statement to the Lean declarations that prove it, with modules and source lines. 55 proofs are given in outline.
     clusters_basis: Exact Lean declaration names (3,248 rows) and module names (11 rows) found on pages of the pinned v46 PDF, validated against the archive's declaration list. 1,878 rows come from the appendix, 1,381 from the pages of the index of Lean declarations. Page numbers are physical PDF pages.
     mapping_note: Rows come from the appendix and the index (physical pages 503 to 1676). Main-text pages cite declarations only through the index at the end, so a row's page is the page where the declaration is named, not the numbered statement that it proves.
-    edition_citation: 'Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap). Version of 28 Nov 2026. Version read: [46](https://rh-lean-roadmap.github.io/rh-lean-roadmap/docs/book.pdf). The Zenodo record ([10.5281/zenodo.24623004](https://doi.org/10.5281/zenodo.24623004)) is still version 45. Licence: CC BY 4.0.'
-    retrieved: '2026-11-29'
+    edition_citation: 'Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap). Version of 30 Nov 2026. Version read: [46.1](https://zenodo.org/records/24670844/files/rh-lean-roadmap-book-v46.1.pdf) ([10.5281/zenodo.24670844](https://doi.org/10.5281/zenodo.24670844)). The author’s site and repository still hold version 46, with the same page numbers. Licence: CC BY 4.0.'
+    retrieved: '2026-11-30'
 
 # Related site pages for guide entries, keyed by guide slug. A card without a page (tamnd) may be a key and a target:
 # its card carries the links, and a link to it goes to its card on /guides/.
@@ -2066,14 +2081,14 @@ hub_guides:
   - id: ye-yu-grh
     trust_tier: 3
     readable_files:
-      unit: a mention of the file in the author's Lean correspondence document (the PDF itself names no files)
+      unit: a mention of the file in the author's Lean correspondence document (the proof PDFs name no files; their first page names src/Statements.lean, src/Main.lean and the src/New and src/Lib folders)
     slug: ye-yu
     group_name: Ye Yu
     page: true
     edition: readable
     author:
       name: Ye Yu
-      name_source: https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md
+      name_source: https://github.com/sdyy1990/riemann-hypothesis/blob/f7eec2a1785ecf296dd4dc9653c59ede98cb08f2/README.md
       home: https://github.com/sdyy1990
       order_group: 2
       photo: data/guide-photos/ye-yu-github.png
@@ -2082,7 +2097,7 @@ hub_guides:
       photo_note: "GitHub profile avatar of the account sdyy1990, 420 x 420 px PNG, downloaded 29 Nov 2026 (round 5, owner decision: use GitHub avatars for authors with no photo). It is GitHub's auto-generated identicon, not a picture the user set."
       # No employer or role shown.
     title: "The Generalized Riemann Hypothesis: A Self-Contained Natural-Language Proof"
-    url: https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/GRH_Proof_EN.pdf
+    url: https://github.com/sdyy1990/riemann-hypothesis/blob/f7eec2a1785ecf296dd4dc9653c59ede98cb08f2/GRH_Proof_EN.pdf
     date: '2026-11-27'
     language: English and Chinese
     format: pdf
@@ -2096,34 +2111,44 @@ hub_guides:
         sha256: f270caf27c84cc198597f74589b0433cf774ade566dd71e55d393b00957d51f4
         md5: 1bd7b8d0801fef30d783b6fca6a1a59f
         note: "Title page names Ye Yu only. The 27 Nov first version (commit 9dd9b7c7, sha256 bf43a857f478...) named Levent Alpoge and Claude as authors."
+      - version: '1.1'
+        date: '2026-11-29'
+        pages: 52
+        commit: f7eec2a1785ecf296dd4dc9653c59ede98cb08f2
+        sha256: e069383cc9a0b9e80df75100633c175e79671aafe0f998377ba964b21661715b
+        md5: 564e8231e848947babeeebda7ed340f9
+        note: "Head of the repository on 30 Nov 2026 (commit f7eec2a, 29 Nov 05:32 UTC; the PDFs last changed in that commit). The README names this release v1.1 (the repository tag v1.0 is the 27 Nov first version). English PDF 52 pages (was 43 at b90d8a3c; the commit 6d92bc55, 28 Nov 19:38 UTC, had 50); Chinese PDF 45 pages (was 38); Lean correspondence PDF 58 pages (was 57), now stating the pinned Lean commit 72fead10 and citing 319 files (was 317). Disclaimer and AI wording unchanged. First page now carries a pinned-basis line and a lookup guide to the correspondence document. Title page still names Ye Yu only. Earlier pin: commit b90d8a3c (28 Nov 18:24 UTC, 43 pages, sha256 f270caf2...)."
     ai_statement:
       kind: written
       quote: "All natural-language expositions, translations, and notes were generated by large language models (LLMs) and may contain logical errors, omissions, or mistranslations."
-      url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md (IMPORTANT DISCLAIMER box, third bullet)"
+      url: "https://github.com/sdyy1990/riemann-hypothesis/blob/f7eec2a1785ecf296dd4dc9653c59ede98cb08f2/README.md (IMPORTANT DISCLAIMER box, third bullet)"
       also:
         - quote: "Author & Maintainer (Unofficial Exposition): Ye Yu (yeyu.space), using Gemini in Antigravity"
-          url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md (header)"
-    ai_note: "README says the text was generated by LLMs (Gemini in Antigravity) and has not been reviewed by the maintainer. Kind written (owner decision of 29 Nov 2026)."
+          url: "https://github.com/sdyy1990/riemann-hypothesis/blob/f7eec2a1785ecf296dd4dc9653c59ede98cb08f2/README.md (header)"
+        - quote: "This natural-language text was generated by large language models (LLMs) and may contain logical errors"
+          url: "https://github.com/sdyy1990/riemann-hypothesis/blob/f7eec2a1785ecf296dd4dc9653c59ede98cb08f2/GRH_Proof_EN.pdf (page 1, disclaimer)"
+    ai_note: "README says the text was generated by LLMs (Gemini in Antigravity) and has not been reviewed by the maintainer. Kind written (owner decision of 29 Nov 2026). Re-read at f7eec2a on 30 Nov 2026: the README sentence and the header credit are word for word as at b90d8a3c, and the PDF's first-page disclaimer says the same. The new AUDIT_LEDGER.md says all audit checks were run by AI and counts 0 of 31 units reviewed by a human mathematician."
     detail: >-
-      An unofficial exposition of Sernau’s readable edition, generated with Gemini and compiled by Ye Yu: a 43-page natural-language proof in English and Chinese, with a separate Lean correspondence.
+      An unofficial exposition of Sernau’s readable edition, generated with Gemini and compiled by Ye Yu: a 52-page natural-language proof in English (45 pages in Chinese), with a separate Lean correspondence.
       The first version named Alpöge and Claude; corrected on 28 Nov.
       The author says no mathematician has reviewed the text and gives no guarantee of its correctness.
     reading: |
       ## Where to start
 
-      Open the 43-page PDF for the argument in ordinary mathematical prose; it names no Lean files. The separate Lean correspondence document maps each part to files of Sernau’s readable edition. The Explorer’s [route from Main](/sernau/route/) leads into the same Lean files.
+      Open the 52-page PDF for the argument in ordinary mathematical prose; its sections name no Lean files, and its first page points to the separate Lean correspondence document (58 pages), which maps each part to files of Sernau’s readable edition. The Explorer’s [route from Main](/sernau/route/) leads into the same Lean files.
 
       ## Edition and scope
 
-      The correspondence document cites 317 files of Sernau’s readable `grh/` project (803 files). It states no commit, and every path it cites exists in revision `72fead10`. It does not follow the original archive or the compact edition.
+      The correspondence document cites 319 files of Sernau’s readable `grh/` project (803 files). The README, the PDF’s first page and the correspondence state commit `72fead10`, and every path it cites exists in that revision. It does not follow the original archive or the compact edition.
 
       ## Authorship and review
 
-      Ye Yu generated the text with Gemini. The first version named Alpöge and Claude; corrected on 28 Nov. The README says the maintainer has no mathematical training beyond the undergraduate level, has not reviewed the text, and that only the Lean verification is established. No expert review has been reported. For the separately reported machine checks, see [verification of the shorter editions](/status/#shorter-editions).
+      Ye Yu generated the text with Gemini. The first version named Alpöge and Claude; corrected on 28 Nov. The README says the maintainer has no mathematical training beyond the undergraduate level, has not reviewed the text, and that only the Lean verification is established. The new audit ledger counts none of its 31 units as reviewed by a human mathematician; its checks were run by AI. No expert review has been reported. For the separately reported machine checks, see [verification of the shorter editions](/status/#shorter-editions).
     links:
-      - {title: README (pinned), url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/README.md"}
-      - {title: Lean correspondence (Markdown), url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/GRH_Lean4_Correspondence.md"}
-      - {title: Chinese edition (PDF), url: "https://github.com/sdyy1990/riemann-hypothesis/blob/b90d8a3ccc8cd5f6263178d2e7f048ad2945cdf2/GRH_Proof_ZH.pdf"}
+      - {title: README (pinned), url: "https://github.com/sdyy1990/riemann-hypothesis/blob/f7eec2a1785ecf296dd4dc9653c59ede98cb08f2/README.md"}
+      - {title: Lean correspondence (Markdown), url: "https://github.com/sdyy1990/riemann-hypothesis/blob/f7eec2a1785ecf296dd4dc9653c59ede98cb08f2/GRH_Lean4_Correspondence.md"}
+      - {title: "Audit ledger (AI-run checks, 0 of 31 units human-reviewed)", url: "https://github.com/sdyy1990/riemann-hypothesis/blob/f7eec2a1785ecf296dd4dc9653c59ede98cb08f2/AUDIT_LEDGER.md"}
+      - {title: "Chinese edition (PDF, 45 pages)", url: "https://github.com/sdyy1990/riemann-hypothesis/blob/f7eec2a1785ecf296dd4dc9653c59ede98cb08f2/GRH_Proof_ZH.pdf"}
 
   - id: jin-grh-manuscript
     trust_tier: 3
@@ -2187,7 +2212,7 @@ hub_guides:
   - id: rubinstein-outline
     trust_tier: 1
     readable_files:
-      unit: a mention of the file path in the PDF text (page 9)
+      unit: a mention of the file path in the PDF text (page 11)
     slug: rubinstein-sernau
     page: true
     edition: readable
@@ -2198,7 +2223,7 @@ hub_guides:
     portrait_from: rubinstein-zeta
     title: An outline of the shortened proof of the Riemann Hypothesis
     url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
-    source_label: Version 1.5.1 PDF (overwritten in place)
+    source_label: Version 1.5.7 PDF (overwritten in place)
     date: '2026-11-27'
     language: English
     status: explains
@@ -2207,7 +2232,7 @@ hub_guides:
     ai_statement:
       kind: written
       quote: The outline was extracted from the formal proof with the help of the AI models Claude Fable 5.2 and Claude Opus 5.5, Codex Astra 6.2 and Codex Sol 6.1, and Gemini Carbon, and they did most of the writing for this document, though I reshaped it and coaxed them to flesh out or simplify certain parts, with the goal of creating a study guide to understand the proof in the language of classical analytic number theory wherever possible, and to make the various steps as concrete as possible.
-      url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf (Background and status, page 3)
+      url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf (Background and status, page 6 of version 1.5.7)
       also:
         - quote: Primarily AI-generated text
           url: https://hexagonmath.org/2611.01258v1 (Hexagon's label on the deposit of version 1.5)
@@ -2231,20 +2256,37 @@ hub_guides:
         md5: d9504381e1c1f4e0d99fe7ff7c7b7cd3
         commit: 9b802f387cdc678209c16d504ab11c6066188e43
         note: 'Title page: "Version 1.5.1, 27 November 2026". File last-modified 28 Nov 2026 20:56:09 GMT (PDF built 28 Nov 19:56 UTC), 670,606 bytes. Repository commit 9b802f38 (28 Nov 20:58:19 UTC, "Outline v1.5.1: revised acknowledgement of AI assistance") holds identical bytes (git blob a4653bad486ae37c9e32d16161a010f10d64e09a). Against 1.5 the text differs in two places only: the version stamp, and the AI paragraph on page 3 (adds "and they did most of the writing for this document, though I reshaped it and coaxed them to flesh out or simplify certain parts"). The author’s index page still reads "version 1.5".'
-    detail: A 45-page study guide to Sernau’s shortened proof in fifteen steps. Rubinstein says Claude, Codex and Gemini models extracted it from the formal proof and did most of the writing, and that he reshaped it. Steps 1–4 reduce RH to a one-sided prime-sum bound; Steps 5–10 deduce it from three theorems, A, B and C, taken from the Lean development; Steps 11–14 outline their proofs without proving them. The author calls it a work in progress.
+      - version: 1.5.6
+        date: '2026-11-29'
+        url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
+        pages: 48
+        sha256: d500109b1132ff31610dbec3944e6dff0a8a72f1f9b9f558402b253ab0cc8b69
+        md5: b69982c2a32a9898a2cca87ca5ffce15
+        commit: c98a7f8c2eeccfb97b1f7f54a5d58bf28078e7a6
+        note: 'Title page: "Version 1.5.6, 29 November 2026". Repository commit c98a7f8 (29 Nov 16:32 UTC, "Outline v1.5.6: argument in brief, theta definition, per-lift costs"). Hexagon 2611.01258v2 (record dated 29 Nov, CC BY 4.0) is a deposit of this text: 48 pages, sha256 db1f9fa83760716a9b9243a7f770fb2337f91711f2cebe487d0b3faa7fbf9cfc, md5 441c8022600b1761bb514d8c98700436, one page differs from the repository PDF (the Hexagon stamp). No commits for versions 1.5.2 to 1.5.5 exist in the repository.'
+      - version: 1.5.7
+        date: '2026-11-29'
+        url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
+        pages: 49
+        sha256: b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14
+        md5: be3719b38f0c313c9f6e640d4ba4ecff
+        commit: 524b1d1d9d95a0e4b74055a0fff79d0b4d817edd
+        note: 'Title page: "Version 1.5.7, 29 November 2026". Served at the Waterloo URL on 30 Nov 2026 (last-modified 29 Nov 22:54:06 GMT, 695,740 bytes); repository commit 524b1d1 (29 Nov 22:54 UTC, "Outline v1.5.7: correct Section 8 on single lifts and L-values") holds identical bytes. Against 1.5.1 the text adds the section "The argument in brief" (pages 2 to 5) and a longer Background and status; the AI paragraph on page 6 is word for word as in 1.5.1 (page 3 there) The author’s index page (last modified 28 Nov) and the repository README (28 Nov) still say "version 1.5" and 45 pages.'
+    detail: A 49-page study guide to Sernau’s shortened proof in fifteen steps. Rubinstein says Claude, Codex and Gemini models extracted it from the formal proof and did most of the writing, and that he reshaped it. Steps 1–4 reduce RH to a one-sided prime-sum bound; Steps 5–10 deduce it from three theorems, A, B and C, taken from the Lean development; Steps 11–14 outline their proofs without proving them. The author calls it a work in progress.
     reading: |
       ## Where to start
 
-      Read the one-page outline of the fifteen steps on pages 1–2, then Steps 9–10 (the main inequality and the exponent 1/2) to see how Theorems A, B and C fit together. Steps 1–3 are proved in the paper, Step 4 is outlined, and Steps 11–14 outline the proofs of the three theorems without proving them. The appendix works three small numerical examples. Step 4 points to `Lib/Analytic/QuadraticTwist.lean` (page 9), which is linked below at the pinned commit; the Explorer’s [route from Main](/sernau/route/) leads into the same readable edition.
+      Read the outline of the fifteen steps on pages 1–2 and the new section “The argument in brief” (pages 2–5), then Steps 9–10 (the main inequality and the exponent 1/2) to see how Theorems A, B and C fit together. Steps 1–3 are proved in the paper, Step 4 is outlined, and Steps 11–14 outline the proofs of the three theorems without proving them. The appendix works three small numerical examples. Step 4 points to `Lib/Analytic/QuadraticTwist.lean` (page 11), which is linked below at the pinned commit; the Explorer’s [route from Main](/sernau/route/) leads into the same readable edition.
 
       ## Edition and scope
 
-      The paper follows Sernau’s shortened proof (`lsernau/grh-lean`) and states no commit. Its one file path, `Lib/Analytic/QuadraticTwist.lean`, is in the readable `grh/` project at `72fead10`; the paper also says the author rebuilt both the readable and the compact editions. It is not an independent verification: it takes the three theorems from the formal proof. For Rubinstein’s machine checks of the Lean proofs, see [Rubinstein’s independent checks at Waterloo](/guides/rubinstein-check/) and [verification of the shorter editions](/status/#shorter-editions). His longer guide to the original archive for the zeta function is [here](/guides/rubinstein-zeta/). The PDF is overwritten in place; this page records version 1.5.1 (title page dated 27 November 2026, file rebuilt 28 November). The only change from version 1.5 is the version stamp and a longer statement about the use of AI. The [Hexagon deposit 2611.01258v1](https://hexagonmath.org/2611.01258v1) of 28 November is a fixed copy of version 1.5, so it carries the shorter AI statement.
+      The paper follows Sernau’s shortened proof (`lsernau/grh-lean`) and states no commit. Its one file path, `Lib/Analytic/QuadraticTwist.lean`, is in the readable `grh/` project at `72fead10`; the paper also says the author rebuilt both the readable and the compact editions. It is not an independent verification: it takes the three theorems from the formal proof. For Rubinstein’s machine checks of the Lean proofs, see [Rubinstein’s independent checks at Waterloo](/guides/rubinstein-check/) and [verification of the shorter editions](/status/#shorter-editions). His longer guide to the original archive for the zeta function is [here](/guides/rubinstein-zeta/). The PDF is overwritten in place; this page records version 1.5.7 (title page dated 29 November 2026, 49 pages). Version 1.5.1 (28 November) added the longer statement about the use of AI. Versions 1.5.6 and 1.5.7 (29 November) add the section “The argument in brief”, a definition of the theta function and per-lift costs, and correct Section 8 on single lifts and L-values (the author’s commit messages). The Hexagon deposits are fixed copies: [2611.01258v1](https://hexagonmath.org/2611.01258v1) of 28 November is version 1.5 (45 pages, the shorter AI statement) and [2611.01258v2](https://hexagonmath.org/2611.01258v2) of 29 November is version 1.5.6 (48 pages).
     links:
-      - {title: "Version 1.5.1 PDF (45 pages)", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"}
+      - {title: "Version 1.5.7 PDF (49 pages)", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"}
       - {title: "LaTeX source", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.tex"}
-      - {title: "Repository at the pinned commit", url: "https://github.com/mrubinst/alpoge-claude-rh-explained/tree/9b802f387cdc678209c16d504ab11c6066188e43"}
+      - {title: "Repository at the pinned commit", url: "https://github.com/mrubinst/alpoge-claude-rh-explained/tree/524b1d1d9d95a0e4b74055a0fff79d0b4d817edd"}
       - {title: "Hexagon 2611.01258v1, fixed copy of version 1.5 (28 Nov)", url: "https://hexagonmath.org/2611.01258v1"}
+      - {title: "Hexagon 2611.01258v2, fixed copy of version 1.5.6 (29 Nov)", url: "https://hexagonmath.org/2611.01258v2"}
       - {title: "Step 4 file, pinned (QuadraticTwist.lean)", url: "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean"}
 
   - id: adriazola-readable
@@ -2263,27 +2305,35 @@ hub_guides:
       order_group: 1
     portrait_from: adriazola
     title: The Alpöge–Claude Argument for the Riemann Hypothesis
-    url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/c062bca17a28940ea2d203b3c629f784158457ed/canonical/main.pdf
+    url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bb26c706899e6ca66facfe5fde6b586009c2350/canonical/main.pdf
     date: '2026-11-26'
     language: en
     format: pdf
     status: explains
     status_quote: The written reconstruction remains conditional.
-    status_quote_url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/c062bca17a28940ea2d203b3c629f784158457ed/README.md#from-luke-sernaus-readable-edition-117-pages
+    status_quote_url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bb26c706899e6ca66facfe5fde6b586009c2350/README.md#from-luke-sernaus-readable-edition-117-pages
     licence: CC BY 4.0
     licence_note: 'LICENSE file and README of the repository; the Lean source is not covered.'
     versions:
       - date: '2026-11-26'
         pages: 117
-        commit: c062bca17a28940ea2d203b3c629f784158457ed
+        commit: 7bb26c706899e6ca66facfe5fde6b586009c2350
         sha256: c0f7134dd26ab5a74cedb43ecc16bce8c65b6907b1af881c5cf5ece1e2d5a405
         md5: 7a7011ea668621fff9153bb5620e21c5
         note: 'canonical/main.pdf, dated 26 November 2026; last changed in commit 1cc63e99 (26 Nov 19:31 UTC).'
+      - version: v2026-11-28
+        date: '2026-11-28'
+        url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bb26c706899e6ca66facfe5fde6b586009c2350/canonical/main.pdf
+        pages: 117
+        commit: 7bb26c706899e6ca66facfe5fde6b586009c2350
+        sha256: c0f7134dd26ab5a74cedb43ecc16bce8c65b6907b1af881c5cf5ece1e2d5a405
+        md5: 7a7011ea668621fff9153bb5620e21c5
+        note: 'Repository head on 30 Nov 2026 (7bb26c70, 29 Nov 04:33 UTC; the last change adds the Zenodo DOI to README and CITATION.cff). The release tag v2026-11-28 (commit 85c185bd, 29 Nov 04:15 UTC) is the Zenodo record 10.5281/zenodo.24642418, the whole repository as a zip (CC BY 4.0). canonical/main.pdf is byte-identical to the file at c062bca1 (same md5 and sha256; title page still dated 26 November 2026), so the pages, links and the status and AI quotes of this entry are unchanged. What changed in the repository: the 73-page JustRH manuscript (28 Nov), a README that states two aims, and a new CITATION title.'
     ai_statement:
       kind: assisted
       quote: I used Claude, GPT and Kimi in the reconstruction and manuscript preparation.
-      url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/c062bca17a28940ea2d203b3c629f784158457ed/README.md#the-argument-and-its-reconstruction
-    ai_note: 'The statement is the README sentence at c062bca1 (section "The argument and its reconstruction"); it covers the repository, not this PDF specifically. The PDF itself has no AI disclosure (searched the extracted text of all 117 pages for Claude, GPT, Kimi, assist, acknowledg). Same wording as the entry for the 297-page manuscript, but re-read from this commit, not copied.'
+      url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bb26c706899e6ca66facfe5fde6b586009c2350/README.md#the-argument-and-its-reconstruction
+    ai_note: 'The statement is the README sentence at c062bca1 (section "The argument and its reconstruction"); it covers the repository, not this PDF specifically. The PDF itself has no AI disclosure (searched the extracted text of all 117 pages for Claude, GPT, Kimi, assist, acknowledg). Same wording as the entry for the 297-page manuscript, but re-read from this commit, not copied. Re-read at the head 7bb26c70 on 30 Nov 2026: the README sentence is unchanged (the JustRH acknowledgments, a different manuscript, list Claude, GPT, Kimi and DeepSeek).'
     detail: >-
       A 117-page reconstruction, in conventional mathematics, of the determinant argument in Sernau’s readable Lean edition at revision 72fead10, dated 26 November 2026.
       Theorem 1.1 deduces Dirichlet GRH from a signed determinant bound, and the author says the written reconstruction remains conditional on arithmetic estimates that are still to be established.
@@ -2297,13 +2347,13 @@ hub_guides:
 
       This is the author’s manuscript for Sernau’s readable edition. His [297-page manuscript for the original archive](/guides/adriazola/) has its own page, with the Explorer’s map citations. The repository’s separate 73-page manuscript, *On Alpöge’s Proof of the Riemann Hypothesis* (28 November), is linked below as companion reading. The author calls it conditional on its landmines and not independently verified, and the Explorer does not map it to nodes.
     links:
-      - {title: "Theorem 1.1 and Hypothesis S, page 2", url: "https://raw.githubusercontent.com/jimjamzola/RH-Alpoge-Reconstruction/c062bca17a28940ea2d203b3c629f784158457ed/canonical/main.pdf#page=2"}
-      - {title: "Appendix E, page 83 (open construction hypotheses)", url: "https://raw.githubusercontent.com/jimjamzola/RH-Alpoge-Reconstruction/c062bca17a28940ea2d203b3c629f784158457ed/canonical/main.pdf#page=83"}
-      - {title: "Repository README at the pinned revision", url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/c062bca17a28940ea2d203b3c629f784158457ed/README.md"}
-      - {title: "LaTeX source (canonical/)", url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/c062bca17a28940ea2d203b3c629f784158457ed/canonical"}
+      - {title: "Theorem 1.1 and Hypothesis S, page 2", url: "https://raw.githubusercontent.com/jimjamzola/RH-Alpoge-Reconstruction/7bb26c706899e6ca66facfe5fde6b586009c2350/canonical/main.pdf#page=2"}
+      - {title: "Appendix E, page 83 (open construction hypotheses)", url: "https://raw.githubusercontent.com/jimjamzola/RH-Alpoge-Reconstruction/7bb26c706899e6ca66facfe5fde6b586009c2350/canonical/main.pdf#page=83"}
+      - {title: "Repository README at the pinned revision", url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bb26c706899e6ca66facfe5fde6b586009c2350/README.md"}
+      - {title: "LaTeX source (canonical/)", url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/7bb26c706899e6ca66facfe5fde6b586009c2350/canonical"}
       - {title: "Zenodo record of the repository, release v2026-11-28 (doi:10.5281/zenodo.24642418)", url: "https://doi.org/10.5281/zenodo.24642418"}
     companion_reading:
-      title: On Alpöge’s Proof of the Riemann Hypothesis (73 pages, 28 November 2026)
+      title: On Alpöge’s Proof of the Riemann Hypothesis (73 pages, working manuscript of 28 November 2026; title page dated 27 November)
       url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bb26c706899e6ca66facfe5fde6b586009c2350/JustRH/main.pdf
       description: 'A shorter readable account in the same repository, for the Riemann zeta function, with the steps it leaves out marked as landmines. The author writes: “Until then the manuscript is conditional on its landmines, and it has not been independently verified.” It is also on Zenodo, as a snapshot of the whole repository (doi:10.5281/zenodo.24642418). The Explorer does not map it to nodes.'
   - id: liu-rhythm-of-primes
