@@ -3069,7 +3069,7 @@ page(gpath, gfm['title'], gfm['description'], 'page',
 # 'Found by' on a guide page: how the rows of a node were found (guide-refs 'basis'). agent: a short name the page writes
 # (no namespace or folders), proposed by an agent pass, resolved to one declaration or file by a script, sample-checked
 G_BASIS_T = {'exact-name': 'full name', 'exact-path': 'file path', 'exact-module': 'module name', 'unique-filename': 'file name',
-             'blueprint-label': 'blueprint label', 'agent': 'short name in text'}
+             'blueprint-label': 'blueprint label', 'agent': 'short name in text', 'author-ledger': "author's passage ledger"}
 def gbasis(g, k):
     bs = g['basis'].get(k, set())
     out = [t for b, t in G_BASIS_T.items() if b in bs] + (['by hand'] if any(b.startswith('manual-') for b in bs) else [])
@@ -3129,10 +3129,13 @@ def gnode_table(g):   # the original-archive node table and the method text of a
            + '</tbody></table></div>') if rows else '<p class="meta">0 nodes on the map.</p>'
     # a node whose rows all rest on the agent short-name pass (guide-refs basis 'agent'): counted from the basis column, not typed
     agent_only = sum(1 for k, _ in rows if g['basis'].get(k) and all(b == 'agent' for b in g['basis'][k]))
+    # author-ledger: the author's own passage-to-declaration links (Adriazola's review/passage-ledger.tsv); nodes with no script basis at all
+    ledger_n = sum(1 for k, _ in rows if 'author-ledger' in g['basis'].get(k, ()) and g['basis'][k] <= {'agent', 'author-ledger'})
     if g['from_refs']:
         how = ('Each node is a cluster of the map holding a Lean declaration or file that the guide names on that page, found by '
-               + (f'exact match of full names and file paths for {_plural(nrow - agent_only, "node")}, and by a reviewed short-name match alone for {agent_only}.'
-                  if agent_only else 'exact match of full names and file paths.'))
+               + (f'exact match of full names and file paths for {_plural(nrow - agent_only - ledger_n, "node")}, and by a reviewed short-name match alone for {agent_only}'
+                  + (f' and by the author\'s own passage ledger for {ledger_n}.' if ledger_n else '.')
+                  if agent_only else (f'exact match of full names and file paths for {_plural(nrow - ledger_n, "node")}, and by the author\'s own passage ledger (with or without short names) for {ledger_n}.' if ledger_n else 'exact match of full names and file paths.')))
     else:
         how = 'Each node is a cluster holding a Lean file or declaration the guide names. Pages are not mapped yet.'
     if g['from_refs'] and any('agent' in bs for bs in g['basis'].values()):

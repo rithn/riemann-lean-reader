@@ -368,7 +368,7 @@ guides:
       title: Passage-to-Lean review materials
       url: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/7bb26c706899e6ca66facfe5fde6b586009c2350/review
       description: The author links 60 manuscript passages to the original Lean archive and records open correspondences and mathematical inputs.
-    mapping_note: Manuscript page links (17 rows) point at commit 9eefc08b, the 297-page edition revised 25 November 2026; the manuscript at the repository head (7bb26c70, 30 Nov 2026) is the same file, so its page numbers are the same. They do not point at the 268-page revision 1da722ef. Audit notes and other repository files (the rest of the rows) link to 1da722ef, the revision used for the original mapping.
+    mapping_note: 'Mapped to the repository head 7bb26c70 (30 Nov 2026; release v2026-11-28): 1,670 rows on 622 nodes (557 nodes before, none lost). Full names, file paths and file names are matched in the repository''s Markdown files (audit notes, docs/, review/, literature/) and on the 297-page manuscript (465 rows; JustRH/, the readable-edition account, is not read). Short names that the 24 Nov agent pass found on the same pages are kept where the quoted text is still on that page (1,114 of 1,116 rows). The author''s own passage ledger (review/passage-ledger.tsv: 60 manuscript passages, 148 links to declarations) adds 91 rows on 28 nodes, each linked to the passage''s TeX lines in manuscript/. All links point at 7bb26c70; its manuscript is the 297-page file of 9eefc08b, byte for byte.'
     title_latest: The Alpöge Proof of the Riemann Hypothesis
     title_latest_note: Title in the 25 November manuscript and CITATION.cff. The earlier 21 November route notes carry the original title.
     posted_at:
