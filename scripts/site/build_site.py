@@ -3665,7 +3665,7 @@ API_INDEX = {'name': SITE_NAME + ' API', 'description': 'Static JSON about the m
                            '/api/references.json': f'checked references for {len(CHECKED_REFS)} clusters (the {len(SPINE)} of the spine, the main path and the core, and guide citations judged to support a cluster): citation, locator, url, doi, precision (exact, section or topic), match, note, evidence, "checked": true; '
                                                    f'and guide_citations, {sum(map(len, GCITE.values()))} works on {len(GCITE)} clusters flagged "checked": false, "basis": "guide-page-citation" ({GC_LABEL.lower()})',
                            **({'/api/file-lines/index.json': f'the {len(FL)} core clusters with English readings of their Lean files: id, title, files, url, pages',
-                               '/api/file-lines/{cluster}.json': f'one core cluster\'s {sum(map(len, FL.values())):,} Lean files in plain English, e.g. /api/file-lines/{main}.json: '
+                               '/api/file-lines/{cluster}.json': f'one core cluster\'s Lean files in plain English, e.g. /api/file-lines/{main}.json with {len(FL[main])} files ({sum(map(len, FL.values())):,} in the {len(FL)} core clusters together): '
                                                                  'module, depth, lines, line, reading, key_decls (name, gloss), blueprint, status, check, viewer, page. ' + FL_HOW} if FL else {})},
              'tags': {'field': f'one of {len(FIELDS)} fields of mathematics per theme; a cluster takes its theme\'s field',
                       'era': 'decade of the newest concept a cluster needs: ' + ', '.join(ERA_OF),
@@ -3673,7 +3673,7 @@ API_INDEX = {'name': SITE_NAME + ' API', 'description': 'Static JSON about the m
                       'new_in_proof': 'the cluster rests on the proof\'s own named constructions',
                       'note': 'editorial tags derived from descriptions and concept tags; they may be wrong',
                       'map_filters': 'the map takes the same filters in its URL, e.g. /alpoge/?field=av,aut&d=0-4&era=1960s&level=phd&new=1; /list/ too'},
-             'markdown': 'HTML pages have a Markdown copy at <page>index.md, e.g. /status/index.md, except Sernau file readings; pages with levels also have '
+             'markdown': 'HTML pages have a Markdown copy at <page>index.md, e.g. /status/index.md, except the Sernau file readings and the API, embedded-map and Lean source reader pages; pages with levels also have '
                          '<page>simple.md, student.md and expert.md, e.g. /what-is-the-riemann-hypothesis/student.md',
              'feeds': {'/changelog/feed.xml': 'RSS 2.0 changelog', '/sitemap.xml': 'all pages'}, 'source': GH,
              'openapi': '/api/openapi.json', 'license': API_STATUS['license']}
@@ -3709,7 +3709,7 @@ page('/api/', f'API · {SITE_NAME}', API_INDEX['description'], 'page', API_BODY,
 # ---------- llms.txt and llms-full.txt
 llms = (f'# {SITE_NAME}\n\n> {HOME_LONG}\n\n'
         f'The Alpöge map charts {FILES_TXT} in {len(CL):,} clusters and {len(TH)} themes. '
-        f'Names and descriptions are written by Claude from samples of the code and may be wrong, except the {len(CHECKED)} core clusters marked "Checked against the code". Every page has a Markdown copy at <page>index.md.\n\n'
+        f'Names and descriptions are written by Claude from samples of the code and may be wrong, except the {len(CHECKED)} core clusters marked "Checked against the code". Every page has a Markdown copy at <page>index.md, except the Sernau file readings and the API, embedded-map and Lean source reader pages.\n\n'
         f'## Status (as of {STATUS_VERIFICATION_AS_OF})\n\n'
         + ''.join(f'- {e["date"]}: {e["event"]} Source: {e["source"]}\n' for e in STATUS_FACTS)
         + f'- {plain(ST_QUOTE)}\n- Verified: {mdtext(ST_VERIFIED)}\n- The joint statement certifies four criteria:\n'
@@ -3735,7 +3735,7 @@ llms = (f'# {SITE_NAME}\n\n> {HOME_LONG}\n\n'
         f'- [Checked references]({SITE}/api/references.json): sources for the {len(SPINE)} spine clusters and {len(CHECKED_REFS) - len(SPINE)} others, each with its precision (exact, section or topic)\n'
         f'- Cited by expert guides, in the same file (guide_citations, "checked": false, "basis": "guide-page-citation"): {sum(map(len, GCITE.values()))} works on {len(GCITE)} clusters. '
         f'{GC_LABEL}: the work is cited on a guide page that also covers the cluster; it is not a checked source for the cluster\'s Lean results\n'
-        + (f'- [Lean files in plain English]({SITE}/api/file-lines/index.json): the {sum(map(len, FL.values())):,} Lean files of the {len(FL)} core clusters, '
+        + (f'- [Lean files in plain English]({SITE}/api/file-lines/index.json): the {sum(map(len, FL.values())):,} Lean files with readings in the {len(FL)} core clusters, '
            f'one sentence and a short reading each, with key declarations; {FL_HOW} One file per cluster, e.g. {SITE}/api/file-lines/{main}.json\n' if FL else '')
         + f'- Licence: CC BY 4.0 ({LICENSE}) for everything this site made (page text, names and descriptions, map layout, images, JSON); the Lean source keeps its own licence.\n\n'
         f'## Updates\n\n- [Changelog]({SITE}/changelog/index.md) · [RSS]({SITE}/changelog/feed.xml)\n'
