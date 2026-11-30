@@ -25,7 +25,7 @@ What it does, in this order (no new LLM-judged matching):
     cluster and page wins (as in merge_agent_rows.py). URL re-pointed to the new commit.
  3. `author-ledger` rows: review/passage-ledger.tsv, every declaration a manuscript passage is linked to, resolved to a
     cluster by the declaration's module (decls.tsv.gz), with the ledger's archive_path as check. One row per
-    (cluster, passage); page = 'P01 · sec17_effectiveK.tex:3-16', page_url = that TeX range at the new commit.
+    (cluster, passage); page = 'passage 1, sec17_effectiveK.tex lines 3–16', page_url = that TeX range at the new commit.
 Rows of the old file that point at a commit other than the one of the new repository are not kept as such.
 """
 import sys, os, re, csv, json, gzip, glob, collections
@@ -268,7 +268,8 @@ for i, r in enumerate(led):
 led_rows = []
 page_of = {}
 for (c, p), info in by_cp.items():
-    page = f'{p} · {info["tex"]}:{info["a"]}-{info["b"]}'
+    a, b = info['a'], info['b']
+    page = f'passage {int(p[1:])}, {info["tex"]} ' + (f'line {a}' if a == b else f'lines {a}–{b}')
     page_of[(c, p)] = page
     led_rows.append({'cluster': c, 'page': page, 'page_url': f'{BLOB}manuscript/{info["tex"]}#L{info["a"]}-L{info["b"]}',
                      'basis': 'author-ledger', 'evidence': shorten(info['ev'])})
