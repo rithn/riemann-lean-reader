@@ -1823,7 +1823,7 @@ def site_menu_markup(readable, list_url, route_url, edition=''):
 # everything added for phones carries the hidden attribute, which only the phone CSS lifts, so desktop is unchanged.
 PHONE_READING = {'/status/', '/timeline/', '/learn/', '/faq/', '/about/', '/how-we-know/', '/why-it-matters/',
                  '/what-is-the-riemann-hypothesis/', '/proof-in-numbers/', '/changelog/', '/core/', '/api/',
-                 '/shorter-riemann-hypothesis-proof/'}
+                 '/shorter-riemann-hypothesis-proof/', '/sernau/route/'}
 PHONE_HEAD_RE = re.compile(
     r'(?P<eb><div class="eyebrow">(?:(?!</div>).)*</div>)?<h1>(?P<h1>(?:(?!</h1>).)*)</h1>'
     r'(?P<by><p class="meta article-byline">(?:(?!</p>).)*</p>)?(?P<asof><p class="meta asof">(?:(?!</p>).)*</p>)?'
@@ -1986,7 +1986,7 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
     if view == 'doc':
         return press_doc(path, title, desc, body, page_head, styles, status_html, footer, map_url)
     menu_button, site_menu = site_menu_markup(readable, list_url, route_url, edition)
-    mobile_map = (mobile_map_markup(status) if path == '/' and readable else '') + site_menu
+    mobile_map = (mobile_map_markup(status) if readable and view == 'map' else '') + site_menu
     alpoge_phone = engine == 'alpoge' and view in ('map', 'cluster', 'theme', 'list')
     if alpoge_phone:
         mobile_map = alpoge_phone_markup() + mobile_map
