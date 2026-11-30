@@ -1466,6 +1466,20 @@ for cluster in overview['clusters']:
     cluster['x'], cluster['y'] = map(r2, packed_clusters[cluster['id']])
 write_overview()
 OV_V = hfiles([os.path.join(OUT, 'data', 'overview.json')])   # data-v: the version of overview.json alone (G3)
+
+# ---------- phone: Alpöge map (research/plans/mobile-pages/alpoge/). A positions-only file the phone map draws from
+# before the full overview.json arrives. It sits in data/map/, outside the data/*.json set hashed for DATA_V, so it
+# never moves the data date. 'c': [x, y, theme index, n] in the order of overview 'clusters'; 't': field per theme.
+def write_map_lite():
+    tix = {t['id']: i for i, t in enumerate(overview['themes'])}
+    lite = {'main': next(i for i, c in enumerate(overview['clusters']) if c['id'] == overview['main']),
+            'f': [[f['hue'], f['l']] for f in overview['fields']], 't': [t['f'] for t in overview['themes']],
+            'c': [[c['x'], c['y'], tix[c['t']], c['n']] for c in overview['clusters']]}
+    os.makedirs(os.path.join(OUT, 'data', 'map'), exist_ok=True)
+    path = os.path.join(OUT, 'data', 'map', 'lite.json')
+    json.dump(lite, open(path, 'w'), separators=(',', ':'))
+    return f'/data/map/lite.json?v={hfiles([path])}'
+MAP_LITE_URL = write_map_lite()
 # Keep the published hashed files for cached documents from preceding releases.
 def version_asset(name, source_dir=OUT):
     src = Path(source_dir) / name
@@ -1721,6 +1735,7 @@ READABLE_STATUS = {'href': SERNAU_VERIFICATION, 'title': f'Andrew Sutherland’s
 EXPLORER_CONFIG = {
     'alpoge': {'src': APP_F, 'version': OV_V, 'overview': f'/data/overview.json?v={OV_V}',
                'fileLocator': LEAN_LOCATOR,
+               'lite': MAP_LITE_URL,
                'dependency': 'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'},
     'sernau': {'src': SERNAU_F, 'map': SERNAU_MAP_F, 'overview': sernau_edition['overviewUrl']},
 }
@@ -1814,6 +1829,21 @@ def mobile_map_markup(status):
 '''
 
 
+def alpoge_phone_markup():
+    # Phone Alpöge map and cluster pages (600 px and below, with scripts): field chips, the one-line peek and the
+    # selection panel the app fills. Hidden at larger widths (style.css, phone: alpoge block).
+    return f'''<nav id="map-chips" class="map-phone" aria-label="Fields"></nav>
+<section id="map-phone-panel" class="map-phone" aria-label="Proof map information">
+  <div class="map-phone-peek">
+    <span><em>Alpöge’s</em> Lean proof, mapped</span> ·
+    <a class="map-phone-verified" href="{H(ORIGINAL_STATUS['href'])}" title="{H(ORIGINAL_STATUS['title'])}" aria-label="{H(ORIGINAL_STATUS['label'])}">✓ verified</a> ·
+    <a href="{H(CPATH[main])}" data-k="{main}">Read the main theorem ›</a>
+  </div>
+  <div id="map-phone-selection" hidden></div>
+</section>
+'''
+
+
 def shell(path, title, desc, route, body, page_head, *, edition='', view=None, embed_target=None):
     view = view or route.split('/')[0] or 'map'
     readable = edition == 'sernau'
@@ -1870,6 +1900,10 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
         return press_doc(path, title, desc, body, page_head, styles, status_html, footer, map_url)
     menu_button, site_menu = site_menu_markup(readable, list_url, route_url)
     mobile_map = (mobile_map_markup(status) if path == '/' and readable else '') + site_menu
+    alpoge_phone = engine == 'alpoge' and view in ('map', 'cluster', 'theme', 'list')
+    if alpoge_phone:
+        mobile_map = alpoge_phone_markup() + mobile_map
+        page_head += f'<link rel="preload" as="fetch" href="{H(MAP_LITE_URL)}" crossorigin="anonymous" media="(max-width: 600px)">\n'
     if path == '/':
         config['legacyOverview'] = EXPLORER_CONFIG['alpoge']['overview']
     if LEAN_READER_F:
