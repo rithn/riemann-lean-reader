@@ -1769,8 +1769,41 @@ def press_doc(path, title, desc, body, page_head, styles, status, footer, map_ur
     return (fill_slots(frame, title=H(title, quote=False), description=HA(desc), head=page_head,
                        styles=styles, shell_script='', body_attributes='data-view="doc"',
                        skip_target='#press-main', skip_text='Skip to content', map='',
-                       search_placeholder='Search clusters, concepts, Lean files…', status_chip=status)
+                       search_placeholder='Search clusters, concepts, Lean files…', status_chip=status,
+                       map_menu_button='')
             + f'\n<main id="press-main" tabindex="-1">{body}</main>\n{footer}\n<script>\n{script}</script>\n</body>\n</html>\n')
+
+
+def mobile_map_markup(status, list_url, route_url):
+    theorem = next(t for t in sernau_data['theorems'] if t['name'] == 'riemannHypothesis')
+    menu_button = ('  <button id="map-menu-button" class="map-phone" type="button" aria-label="Open site menu" '
+                   'aria-haspopup="dialog" aria-expanded="false" aria-controls="map-menu">'
+                   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>\n')
+    markup = f'''<nav id="map-chips" class="map-phone" aria-label="Source groups"></nav>
+<section id="map-phone-panel" class="map-phone" aria-label="Proof map information">
+  <div class="map-phone-peek">
+    <span><em>Lean</em> proof of RH, mapped</span> ·
+    <a class="map-phone-verified" href="{H(status['href'])}" title="{H(status['title'])}" aria-label="{H(status['label'])}">✓ verified</a> ·
+    <a href="{H(theorem['href'])}">Read the main theorem ›</a>
+  </div>
+  <div id="map-phone-selection" hidden></div>
+</section>
+<dialog id="map-menu" class="map-phone" aria-labelledby="map-menu-heading">
+  <div class="map-menu-title"><span class="logo" aria-hidden="true">ζ</span><h2 id="map-menu-heading">Explore the proof</h2>
+    <button type="button" data-map-menu-close aria-label="Close site menu" autofocus>×</button></div>
+  <div class="map-menu-editions"></div>
+  <p class="meta">Readable edition · {sernau_edition['totals']['modules']:,} Lean files</p>
+  <nav class="map-menu-links" aria-label="Site navigation">
+    <a href="{H(route_url)}" class="map-menu-route">✦ &nbsp;Proof route <span aria-hidden="true">›</span></a>
+    <a href="{H(list_url)}" class="map-menu-list">List view</a>
+  </nav>
+  <div class="map-menu-actions">
+    <button type="button" data-share aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">↗ &nbsp;Share</button>
+    <button type="button" data-cite aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">❞ &nbsp;Cite</button>
+  </div>
+</dialog>
+'''
+    return menu_button, markup
 
 
 def shell(path, title, desc, route, body, page_head, *, edition='', view=None, embed_target=None):
@@ -1827,6 +1860,7 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
                         provenance=source_provenance(sernau_edition) if readable else '')
     if view == 'doc':
         return press_doc(path, title, desc, body, page_head, styles, status_html, footer, map_url)
+    menu_button, mobile_map = mobile_map_markup(status, list_url, route_url) if path == '/' and readable else ('', '')
     if path == '/':
         config['legacyOverview'] = EXPLORER_CONFIG['alpoge']['overview']
     if LEAN_READER_F:
@@ -1860,6 +1894,7 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
         skip_text='Skip to content' if overlay else 'Skip to the list view of the map',
         map=viewport, search_placeholder='Search groups, theorems, Lean files…' if readable else 'Search clusters, concepts, Lean files…',
         status_chip=status_html, panel_sheet='half' if view in ('list', 'cluster', 'theme') else 'peek',
+        map_menu_button=menu_button, mobile_map=mobile_map,
         panel_attributes=' inert' if overlay else '', panel_heading=panel_heading,
         panel_content='' if overlay else body, panel_footer='' if overlay else footer, overlay_footer=footer if overlay else '',
         overlay_hidden=str(not overlay).lower(), active_map=map_url, overlay_content=body if overlay else '',
