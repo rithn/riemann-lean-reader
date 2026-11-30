@@ -1109,8 +1109,16 @@ _xd = os.path.dirname(_fl_decls_f)
 if os.path.exists(os.path.join(_xd, 'merten.json')):
     for s in json.load(open(os.path.join(_xd, 'merten.json')))['statements']:
         FL_BP['merten:' + s['label']] = ("Merten's blueprint", s.get('title') or s['label'], s.get('url'))
+    # Naskręcki's atlas entries link to the commit his guide page is pinned to, never to the live site (nasqret.github.io, which
+    # changes): the entry's record in data/model.json as data/guide-refs/naskrecki-riemann-rev.tsv has it (page 'atlas#<label>'),
+    # else the atlas's HTML source at the same commit. naskrecki.json's own 'atlas' field is the live address and is not used.
+    _nrows = [l.rstrip('\n').split('\t') for l in open(os.path.join(GREFS_D, 'naskrecki-riemann-rev.tsv'), encoding='utf-8') if l.strip()][1:]
+    _npin = {r[1][len('atlas#'):]: r[2] for r in _nrows if len(r) > 2 and r[1].startswith('atlas#')}
+    _ncom = {m.group(1) for r in _nrows for m in [re.search(r'/nasqret/riemann-rev/blob/([0-9a-f]{40})/', r[2] if len(r) > 2 else '')] if m}
+    assert len(_ncom) == 1, f'naskrecki-riemann-rev.tsv rows must be pinned to one commit, found {sorted(_ncom)}'
+    _natlas = f'https://github.com/nasqret/riemann-rev/blob/{next(iter(_ncom))}/atlas/index.html'
     for s in json.load(open(os.path.join(_xd, 'naskrecki.json')))['declarations']:
-        FL_BP['naskrecki:' + s['label']] = ("Naskręcki's atlas", s.get('title') or s['label'], s.get('atlas') or s.get('url'))
+        FL_BP['naskrecki:' + s['label']] = ("Naskręcki's atlas", s.get('title') or s['label'], _npin.get(s['label']) or _natlas)
 _E = _html.escape
 def fl_anchor(m):   # the file's id on its /lean/ page: the module name itself
     return m
