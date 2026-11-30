@@ -81,3 +81,30 @@
     }
   });
 })();
+
+/* ===== phone: site menu (600 px and below) =====
+   The press pages have no explorer shell, so this opens the shared site menu and copies the section links into it. */
+(() => {
+  const menu = document.getElementById('site-menu');
+  const button = document.getElementById('site-menu-button');
+  const query = document.getElementById('q');
+  if (!menu || !button) return;
+  const phone = matchMedia('(max-width: 600px)');
+  const wordy = query.placeholder;
+  const placeholder = () => { query.placeholder = phone.matches ? 'Search the proof' : wordy; };
+  placeholder();
+  phone.addEventListener('change', placeholder);
+  const list = menu.querySelector('.site-menu-list');
+  for (const section of ['guides', 'learn', 'status', 'timeline', 'press']) {
+    const link = document.querySelector(`.topbar [data-nav="${section}"]`);
+    if (link) list.before(link.cloneNode(true));
+  }
+  button.addEventListener('click', () => {
+    menu.showModal();
+    button.setAttribute('aria-expanded', 'true');
+  });
+  menu.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
+  menu.addEventListener('click', event => {
+    if (event.target === menu || event.target.closest('[data-site-menu-close]')) menu.close();
+  });
+})();

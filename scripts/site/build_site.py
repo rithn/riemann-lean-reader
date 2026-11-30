@@ -1766,15 +1766,17 @@ def press_doc(path, title, desc, body, page_head, styles, status, footer, map_ur
     script = (Path(HERE) / 'press.js').read_text(encoding='utf-8')
     footer = re.sub(r'(?m)^[ \t]+$', '', footer)
     frame = mark_nav(frame, path)
+    menu_button, site_menu = press_site_menu()
+    frame = frame.replace('</header>', '</header>\n' + site_menu.rstrip('\n'), 1)
     return (fill_slots(frame, title=H(title, quote=False), description=HA(desc), head=page_head,
                        styles=styles, shell_script='', body_attributes='data-view="doc"',
                        skip_target='#press-main', skip_text='Skip to content', map='',
                        search_placeholder='Search clusters, concepts, Lean files…', status_chip=status,
-                       map_menu_button='')
+                       map_menu_button=menu_button)
             + f'\n<main id="press-main" tabindex="-1">{body}</main>\n{footer}\n<script>\n{script}</script>\n</body>\n</html>\n')
 
 
-def site_menu_markup(readable, list_url, route_url):
+def site_menu_markup(readable, list_url, route_url, edition=''):
     # Phone top bar (600 px and below, with scripts): a menu button and the site menu dialog. The script fills in the
     # edition switch and the section links from the page, so the source keeps one copy of each.
     button = ('  <button id="site-menu-button" class="site-phone" type="button" aria-label="Open site menu" '
@@ -1786,7 +1788,7 @@ def site_menu_markup(readable, list_url, route_url):
   <div class="site-menu-title"><span class="logo" aria-hidden="true">ζ</span><h2 id="site-menu-heading">Explore the proof</h2>
     <button type="button" data-site-menu-close aria-label="Close site menu" autofocus>×</button></div>
   <div class="site-menu-editions"></div>
-  <p class="meta">{meta}</p>
+  {f'<p class="meta">{meta}</p>' if edition else ''}
   <nav class="site-menu-links" aria-label="Site navigation">
     <a href="{H(route_url)}" class="site-menu-route">✦ &nbsp;Proof route <span aria-hidden="true">›</span></a>
     <a href="{H(list_url)}" class="site-menu-list">List view</a>
@@ -1798,6 +1800,88 @@ def site_menu_markup(readable, list_url, route_url):
 </dialog>
 '''
     return button, menu
+
+
+# ===== phone: reading pages (timeline, status, learn and other text pages) =====
+# A compact phone header: eyebrow · updated, title, the page's own summary, then byline and as-of in small text.
+# The header elements are wrapped in <div class="rp-head"> in their existing order (the phone CSS reorders them);
+# everything added for phones carries the hidden attribute, which only the phone CSS lifts, so desktop is unchanged.
+PHONE_READING = {'/status/', '/timeline/', '/learn/', '/faq/', '/about/', '/how-we-know/', '/why-it-matters/',
+                 '/what-is-the-riemann-hypothesis/', '/proof-in-numbers/', '/changelog/', '/core/', '/api/',
+                 '/shorter-riemann-hypothesis-proof/'}
+PHONE_HEAD_RE = re.compile(
+    r'(?P<eb><div class="eyebrow">(?:(?!</div>).)*</div>)?<h1>(?P<h1>(?:(?!</h1>).)*)</h1>'
+    r'(?P<by><p class="meta article-byline">(?:(?!</p>).)*</p>)?(?P<asof><p class="meta asof">(?:(?!</p>).)*</p>)?'
+    r'(?P<share><p class="sharebar" data-share-slot></p>)?(?P<ws>\s*)'
+    r'(?P<sum><p(?: class="(?:lede|article-lead)")?>(?:(?!</p>).)*</p>)?', re.S)
+
+def _phone_day(text):
+    m = re.search(r'(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*', text or '')
+    return f'{m[1]} {m[2]}' if m else ''
+
+def _phone_plain(html):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html)).strip()
+
+def phone_reading_header(path, body):
+    m = PHONE_HEAD_RE.search(body)
+    if not m:
+        print(f'WARNING phone header: no header pattern on {path}')
+        return body
+    g = m.groupdict()
+    tm = re.search(r'datetime="(\d{4}-\d\d-\d\d)"', g['by'] or '')
+    day = (datetime.date.fromisoformat(tm[1]).strftime('%-d %b') if tm else _phone_day(_phone_plain(g['asof'] or '')))
+    upd = f'<span class="rp-upd" hidden> · updated {day}</span>' if day else ''
+    if g['eb']:
+        eb = g['eb'].replace('</div>', upd + '</div>')
+    else:
+        crumb = re.search(r'<span class="sep" aria-hidden="true">/</span>([^<]*)</div>', body)
+        eb = f'<div class="rp-eb" hidden>{crumb[1] if crumb else ""}{upd}</div>'
+    summary = g['sum'] or ''
+    summary = summary and (summary.replace('<p class="', '<p class="rp-sum ', 1) if summary.startswith('<p class=')
+               else summary.replace('<p>', '<p class="rp-sum">', 1))
+    extra_top, extra_end = '', ''
+    if path == '/status/':
+        extra_top = '<p class="rp-what" hidden>Where the 2026 Lean proof stands, checked against its sources.</p>'
+        summary = summary.replace('">', '"><span class="rp-sa" hidden>Short answer · verified</span>', 1)
+        summary = re.sub(r'</strong>(.+)</p>$', r'</strong><span class="rp-srcs">\1</span></p>', summary, flags=re.S)
+        changed = re.search(r'<h2>What changed</h2>\s*<ul>\s*<li>\s*<p><strong>([^<]*)</strong>', body)
+        if changed:
+            body = body.replace('<h2>What changed</h2>', '<h2 id="what-changed">What changed</h2>', 1)
+            extra_end = f'<a class="rp-button rp-gold" href="#what-changed" hidden>What changed · {_phone_day(changed[1])} ›</a>'
+        body = body.replace('<p><em>Last updated', '<p class="rp-lu"><em>Last updated', 1)
+    if path == '/timeline/':
+        extra_end = phone_timeline_extras(body)
+        body = re.sub(r'<li>(<strong>[^<]*</strong>(?:(?!<li>).)*</li>\s*</ul>\s*<p>For coverage)',
+                      r'<li id="latest-entry">\1', body, count=1, flags=re.S)
+        body = body.replace('<p>For the current state, see', '<p class="rp-seestatus">For the current state, see', 1)
+    head = (eb + f'<h1>{g["h1"]}</h1>' + extra_top + (g['by'] or '') + (g['asof'] or '') + (g['share'] or '')
+            + g['ws'] + summary + extra_end)
+    m = PHONE_HEAD_RE.search(body)
+    return body[:m.start()] + f'<div class="rp-head">{head}</div>' + body[m.end():]
+
+def phone_timeline_extras(body):
+    items = re.findall(r'<li><strong>([^<]*)\.</strong>((?:(?!<li>).)*?)</li>', body, re.S)
+    when, text = items[-1]
+    text = re.sub(r'(?:\s*<a [^>]*>[^<]*</a>\s*·?)+\s*$', '', text)   # the trailing source links
+    chips = []
+    for hid, label in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body):
+        if hid in ('share-heading', 'embed-heading', 'cite-heading'):
+            continue
+        name = 'Background' if hid == 'background' else _phone_day(label) or ('Aug–Nov' if hid == 'before-the-proof' else _phone_plain(label))
+        chips.append(f'<a href="#{hid}">{H(name)}</a>')
+    chips = chips[2:][::-1] + chips[1:2] + chips[:1]   # the days newest first, then the year so far, then Background
+    return (f'<a class="rp-latest" href="#latest-entry" hidden><span class="rp-when">Latest · {H(when)}</span>'
+            f'<span class="rp-text">{H(_phone_plain(text))}</span></a>'
+            '<a class="rp-button rp-ok" href="/status/" hidden>✓ Current status ›</a>'
+            f'<div class="rp-jump" role="navigation" aria-label="Jump to a day" hidden><p>Jump to a day</p>{"".join(chips)}</div>')
+
+def press_site_menu():
+    # The press pages have no explorer shell: a menu with the edition maps and the site sections (press.js opens it).
+    button, menu = site_menu_markup(False, ROUTES['alpoge']['list'], ROUTES['alpoge']['route'])
+    menu = menu.replace('<div class="site-menu-editions"></div>', edition_switch('', 'map'))
+    menu = re.sub(r'\n  <div class="site-menu-actions">.*?</div>', '', menu, flags=re.S)
+    return button, menu
+# ===== end phone: reading pages =====
 
 
 def mobile_map_markup(status):
@@ -1858,6 +1942,8 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
                    f'<small class="cshort">{H(status["short"])}</small></a>')
     switch = edition_switch(edition, view) if edition else ''
     panel_heading = switch if not overlay else ''
+    if overlay and path in PHONE_READING:
+        body = phone_reading_header(path, body)
     if overlay:
         body = switch + body
     if readable and view != 'map':
@@ -1868,7 +1954,7 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
                         provenance=source_provenance(sernau_edition) if readable else '')
     if view == 'doc':
         return press_doc(path, title, desc, body, page_head, styles, status_html, footer, map_url)
-    menu_button, site_menu = site_menu_markup(readable, list_url, route_url)
+    menu_button, site_menu = site_menu_markup(readable, list_url, route_url, edition)
     mobile_map = (mobile_map_markup(status) if path == '/' and readable else '') + site_menu
     if path == '/':
         config['legacyOverview'] = EXPLORER_CONFIG['alpoge']['overview']
