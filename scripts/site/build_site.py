@@ -1774,12 +1774,35 @@ def press_doc(path, title, desc, body, page_head, styles, status, footer, map_ur
             + f'\n<main id="press-main" tabindex="-1">{body}</main>\n{footer}\n<script>\n{script}</script>\n</body>\n</html>\n')
 
 
-def mobile_map_markup(status, list_url, route_url):
+def site_menu_markup(readable, list_url, route_url):
+    # Phone top bar (600 px and below, with scripts): a menu button and the site menu dialog. The script fills in the
+    # edition switch and the section links from the page, so the source keeps one copy of each.
+    button = ('  <button id="site-menu-button" class="site-phone" type="button" aria-label="Open site menu" '
+              'aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu">'
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>\n')
+    meta = (f"Readable edition · {sernau_edition['totals']['modules']:,} Lean files" if readable
+            else f"Original archive · {TOTAL_FILES:,} Lean files")
+    menu = f'''<dialog id="site-menu" class="site-phone" aria-labelledby="site-menu-heading">
+  <div class="site-menu-title"><span class="logo" aria-hidden="true">ζ</span><h2 id="site-menu-heading">Explore the proof</h2>
+    <button type="button" data-site-menu-close aria-label="Close site menu" autofocus>×</button></div>
+  <div class="site-menu-editions"></div>
+  <p class="meta">{meta}</p>
+  <nav class="site-menu-links" aria-label="Site navigation">
+    <a href="{H(route_url)}" class="site-menu-route">✦ &nbsp;Proof route <span aria-hidden="true">›</span></a>
+    <a href="{H(list_url)}" class="site-menu-list">List view</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button type="button" data-share aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">↗ &nbsp;Share</button>
+    <button type="button" data-cite aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">❞ &nbsp;Cite</button>
+  </div>
+</dialog>
+'''
+    return button, menu
+
+
+def mobile_map_markup(status):
     theorem = next(t for t in sernau_data['theorems'] if t['name'] == 'riemannHypothesis')
-    menu_button = ('  <button id="map-menu-button" class="map-phone" type="button" aria-label="Open site menu" '
-                   'aria-haspopup="dialog" aria-expanded="false" aria-controls="map-menu">'
-                   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>\n')
-    markup = f'''<nav id="map-chips" class="map-phone" aria-label="Source groups"></nav>
+    return f'''<nav id="map-chips" class="map-phone" aria-label="Source groups"></nav>
 <section id="map-phone-panel" class="map-phone" aria-label="Proof map information">
   <div class="map-phone-peek">
     <span><em>Lean</em> proof of RH, mapped</span> ·
@@ -1788,22 +1811,7 @@ def mobile_map_markup(status, list_url, route_url):
   </div>
   <div id="map-phone-selection" hidden></div>
 </section>
-<dialog id="map-menu" class="map-phone" aria-labelledby="map-menu-heading">
-  <div class="map-menu-title"><span class="logo" aria-hidden="true">ζ</span><h2 id="map-menu-heading">Explore the proof</h2>
-    <button type="button" data-map-menu-close aria-label="Close site menu" autofocus>×</button></div>
-  <div class="map-menu-editions"></div>
-  <p class="meta">Readable edition · {sernau_edition['totals']['modules']:,} Lean files</p>
-  <nav class="map-menu-links" aria-label="Site navigation">
-    <a href="{H(route_url)}" class="map-menu-route">✦ &nbsp;Proof route <span aria-hidden="true">›</span></a>
-    <a href="{H(list_url)}" class="map-menu-list">List view</a>
-  </nav>
-  <div class="map-menu-actions">
-    <button type="button" data-share aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">↗ &nbsp;Share</button>
-    <button type="button" data-cite aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">❞ &nbsp;Cite</button>
-  </div>
-</dialog>
 '''
-    return menu_button, markup
 
 
 def shell(path, title, desc, route, body, page_head, *, edition='', view=None, embed_target=None):
@@ -1860,7 +1868,8 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
                         provenance=source_provenance(sernau_edition) if readable else '')
     if view == 'doc':
         return press_doc(path, title, desc, body, page_head, styles, status_html, footer, map_url)
-    menu_button, mobile_map = mobile_map_markup(status, list_url, route_url) if path == '/' and readable else ('', '')
+    menu_button, site_menu = site_menu_markup(readable, list_url, route_url)
+    mobile_map = (mobile_map_markup(status) if path == '/' and readable else '') + site_menu
     if path == '/':
         config['legacyOverview'] = EXPLORER_CONFIG['alpoge']['overview']
     if LEAN_READER_F:
