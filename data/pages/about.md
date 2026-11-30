@@ -23,7 +23,7 @@ as_of: "28 Nov 2026"
 - [The core of the proof](/core/) covers 16 clusters in route order, with names checked against the full code.
 - Lines on the map are imports. A line from cluster A to cluster B means some file in A imports a file in B. It is a formal dependency between files.
 - The source viewer shows the original archive as released: commit [`40e56bab`](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005) of the community mirror.
-- Every page has a Markdown copy (add `index.md` to its address). Data for machines is at [/api/](/api/), and `llms.txt` lists the pages.
+- Every page has a Markdown copy (add `index.md` to its address), except the Sernau file readings and the API, embedded-map and Lean source reader pages. Data for machines is at [/api/](/api/), and `llms.txt` lists the pages.
 
 ## How the original map was made
 
