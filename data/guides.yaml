@@ -2339,10 +2339,15 @@ hub_guides:
         pages: 497
         note: Zenodo file The-Rhythm-of-Primes.pdf, 3,551,207 bytes; identical to paper/ in the GitHub commit. The PDF has 497 pages; the title and Hexagon say 496 (not reconciled).
     ai_statement:
-      kind: assisted
+      kind: written
       quote: WiseMotif.ai is an AI-native company, and its research and development are carried out with AI assistance throughout. The author designed the overall framework of the paper; AI tools assisted with the drafting and with the collation of the literature. The author has reviewed the entire text and is responsible for the whole of it.
       url: https://doi.org/10.5281/zenodo.24593828 (page 491, "Use of AI"; the same text is in the README at 6baeb541)
-    ai_note: Quote is the PDF p. 491 paragraph, identical to the README "Use of AI" section at 6baeb541. Re-read from this commit, not copied from another entry. The Hexagon deposit fields ("A mix of human-written and AI-generated text") were not re-read for this staging; they are in the vetting note.
+      also:
+        - quote: A mix of human-written and AI-generated text
+          url: https://hexagonmath.org/2611.01236v1 (tag chosen by the author on submission of version 1.0.0)
+        - quote: 'Human understanding: all parts'
+          url: https://hexagonmath.org/2611.01236v1 (tag chosen by the author on submission of version 1.0.0)
+    ai_note: Quote is the PDF p. 491 paragraph, identical to the README "Use of AI" section at 6baeb541. kind written (owner decision, 30 Nov 2026) rests on the author's Hexagon tag "A mix of human-written and AI-generated text", re-read from the record page on 30 Nov (copy in research/guides/sources/hexagon-tags-2026-11-30/), as for Eto and Rubinstein.
     detail: A 497-page exposition of the proof, by Vincent Liu, dated 27 November 2026 (v1.0.0, Zenodo DOI 10.5281/zenodo.24593828). It sets out the argument in six parts and ties each numbered statement to the Lean declarations of Sernau’s readable edition. The author says AI tools assisted with the drafting and that he reviewed the whole text. He also says the exposition has not been refereed and that the Lean development is authoritative where they differ.
     reading: |
       ## Where to start
@@ -2375,7 +2380,7 @@ hub_guides:
     language: English
     format: pdf
     status: explains
-    licence: No licence stated in the repository
+    licence: none stated
     licence_note: The repository has no LICENSE file (GitHub reports none). Not hosted here.
     versions:
       - date: '2026-11-29'
@@ -2386,10 +2391,15 @@ hub_guides:
         note: dirichlet_grh_exposition.pdf at the pinned commit, dated 29 November 2026 on the title page. An earlier 665-page copy, v1 of 28 November, is on Hexagon (2611.01264v1).
         local: research/guides/sources/li-dirichlet-grh/dirichlet_grh_exposition-7aec823.pdf
     ai_statement:
-      kind: assisted
+      kind: written
       quote: The author used ChatGPT (OpenAI) to draft and revise this exposition, explore shorter arguments, and compare the written proofs with the cited Lean sources.
       url: https://raw.githubusercontent.com/yutianlee/dirichlet-grh-exposition/7aec823f60240df4a1f3797fb7e4b3a188bae370/dirichlet_grh_exposition.pdf (page 4, "Use of AI.")
-    ai_note: 'Statement is on PDF page 4, in the Introduction. The README says nothing about AI. The PDF and README state nothing about human review or checking (searched both for refereed, checked, verified, reviewed): no status_quote.'
+      also:
+        - quote: Primarily AI-generated text
+          url: https://hexagonmath.org/2611.01264v1 (tag chosen by the author on submission of v1 of 28 November)
+        - quote: 'Human understanding: some parts'
+          url: https://hexagonmath.org/2611.01264v1 (tag chosen by the author on submission of v1 of 28 November)
+    ai_note: 'kind written (owner decision, 30 Nov 2026): "draft" says AI wrote the text, and the author tagged the Hexagon v1 "Primarily AI-generated text" (record page re-read 30 Nov, copy in research/guides/sources/hexagon-tags-2026-11-30/). Statement is on PDF page 4, in the Introduction. The README says nothing about AI. The PDF and README state nothing about human review or checking (searched both for refereed, checked, verified, reviewed): no status_quote.'
     detail: A 660-page exposition, in conventional mathematics, of Alpöge’s argument for the generalized Riemann hypothesis for Dirichlet L-functions, dated 29 November 2026. Each written proof ends with a pointer to the Lean code in Sernau’s readable edition at revision 72fead10, and the author says where the written and formal arguments differ. The author says he used ChatGPT to draft and revise the text and to compare the proofs with the cited Lean sources.
     reading: |
       ## Where to start
@@ -2409,6 +2419,7 @@ hub_guides:
       - {title: "Earlier copy on Hexagon (2611.01264v1, 665 pages, 28 November)", url: "https://hexagonmath.org/2611.01264v1"}
   - id: gargava-summary
     trust_tier: 1
+    tier_note: Postdoctoral researcher at Université Paris-Saclay (Orsay), counted as a researcher at a university under tier 1; a postdoc ranks above the PhD students of tier 2 (owner decision, 30 Nov 2026).
     slug: gargava
     page: true
     edition: original
@@ -2432,7 +2443,7 @@ hub_guides:
       kind: assisted
       quote: It is totally written with my fingers, but I use AI as a learning tool. The way I do that is by writing some stuff that I could pick up and asking AI to review with it, in particular, to see if matches the local downloads and the lean proofs.
       url: https://nihargargava.com/wiki/diary/2026-11-28.html (introduction)
-    ai_note: 'Owner called it human-written. The label "AI-assisted (author''s statement)" will show with the quote beside it. The owner kept the label and quote (29 Nov).. Searched: this page, the landing page rh_proof.html and the home page; the home page says an asterisk marks AI-assisted mathematics, and none is attached to this page.'
+    ai_note: 'Owner called it human-written. The label "AI-assisted (author''s statement)" will show with the quote beside it. The owner kept the label and quote (29 Nov). Searched: this page, the landing page rh_proof.html and the home page; the home page says an asterisk marks AI-assisted mathematics, and none is attached to this page.'
     versions:
       - version: snapshot 29 Nov 2026
         date: '2026-11-29'
