@@ -1854,7 +1854,8 @@ def phone_reading_header(path, body):
         body = re.sub(r'<li>(<strong>[^<]*</strong>(?:(?!<li>).)*</li>\s*</ul>\s*<p>For coverage)',
                       r'<li id="latest-entry">\1', body, count=1, flags=re.S)
         body = body.replace('<p>For the current state, see', '<p class="rp-seestatus">For the current state, see', 1)
-    head = (eb + f'<h1>{g["h1"]}</h1>' + extra_top + (g['by'] or '') + (g['asof'] or '') + (g['share'] or '')
+    by = re.sub(r' · Updated (<time[^>]*>[^<]*</time>)', r'<span class="rp-bydate"> · Updated \1</span>', g['by'] or '', count=1)
+    head = (eb + f'<h1>{g["h1"]}</h1>' + extra_top + by + (g['asof'] or '') + (g['share'] or '')
             + g['ws'] + summary + extra_end)
     m = PHONE_HEAD_RE.search(body)
     return body[:m.start()] + f'<div class="rp-head">{head}</div>' + body[m.end():]

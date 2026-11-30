@@ -134,3 +134,6 @@ img.press-avatar { padding: 0; }
   body[data-view="doc"]:has(#site-menu-button) { --doc-top: calc(var(--bar-bottom) + 4px); }
   body[data-view="doc"]:has(#site-menu-button) .topbar:not(.searching) .search { display: block; }
 }
+@media (max-width: 600px) and (scripting: enabled) {
+  .press-story .btn { display: inline-flex; align-items: center; }
+}
