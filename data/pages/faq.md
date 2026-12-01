@@ -1,6 +1,6 @@
 ---
 title: "Riemann hypothesis proof FAQ: Claude, Lean, prize, crypto"
-description: "Short, sourced answers to 32 common questions on the Lean proof of the Riemann hypothesis: who, how it was checked, how long, the prize and cryptography."
+description: "Short, sourced answers to 34 common questions on the Lean proof of the Riemann hypothesis: who, how it was checked, how long, the prize and cryptography."
 h1: "Frequently asked questions about the Lean proof of the Riemann hypothesis"
 path: /faq/
 target_queries:
@@ -13,7 +13,7 @@ target_queries:
   - riemann hypothesis cryptography
   - generalized riemann hypothesis proof
 structured_data: FAQPage
-as_of: "29 Nov 2026"
+as_of: "1 Dec 2026"
 fold_sections:
   - claude-transcript
   - checker-soundness-bugs
@@ -67,7 +67,7 @@ Source: [24 Nov post](https://x.com/__alpoge__/status/2125062170207457583), [23 
 
 ### Has Alpöge released the Claude transcript or prompts? {#claude-transcript}
 
-No. As of 29 Nov 2026 we have found no release of the conversation, the prompts or any logs of his work with Claude. Alpöge’s website and his four-page note provide the Lean archive and the note itself. Neither includes a transcript or prompts, and the posts of his that we have read (23 and 24 Nov, quoted on [status](/status/)) do not release any. The note does include a dated timeline of 20 steps. He introduces it with: “So here is a rough timeline Claude provided after a thorough search.”
+No. As of 1 Dec 2026 we have found no release of the conversation, the prompts or any logs of his work with Claude. Alpöge’s website and his four-page note do not include one, and [Anthropic’s news](https://www.anthropic.com/news) and [research](https://www.anthropic.com/research) pages list none. The note does include a dated timeline of 20 steps. He introduces it with: “So here is a rough timeline Claude provided after a thorough search.”
 
 Source: [Alpöge’s note](https://alpo.ge/remark.pdf) and [website](https://alpo.ge/)
 
@@ -192,7 +192,9 @@ Source: [Carneiro, *The Type Theory of Lean*](https://github.com/digama0/lean-ty
 
 The Clay Mathematics Institute's rules for the Millennium Prizes say a proposed solution must be published in a qualifying outlet. At least two years must pass after publication, and the solution must have received general acceptance in the global mathematics community. Alpöge released his proof on 20 Nov 2026.
 
-Source: [Clay Mathematics Institute rules](https://www.claymath.org/millennium-problems/rules/)
+The published rules do not mention AI, and under §3 the Institute alone interprets them. On 30 Nov 2026 Clay’s president Martin Bridson said in a Numberphile interview that the rules were drafted “in a pre-AI age” and will still be followed, that “a Lean certificate is not enough because the rules don’t talk about a Lean certificate”, but that a Lean certificate has something to say about correctness, and that how to credit AI-assisted solutions “hasn’t yet been decided”.
+
+Source: [Clay Mathematics Institute rules](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf), [Numberphile](https://www.youtube.com/watch?v=pPIfPh8VCcI)
 
 ### What does it mean for cryptography?
 
@@ -200,11 +202,23 @@ Scientific American wrote that the result "won’t upend global banking or make 
 
 Source: [Scientific American](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/), [RSA](https://en.wikipedia.org/wiki/RSA_cryptosystem) and [Diffie–Hellman](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange)
 
+### Is this connected to Anthropic’s lattice-cryptography papers? {#lattice-cryptography}
+
+The lattice papers are separate research from the RH proof. On 30 November 2026, Anthropic posted four papers on lattice problems and lattice-based cryptography with a Lean formalisation; its README says: “The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.” We have not checked the papers or their formalisation. [Anthropic’s README](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/README.md)
+
 ### What is the generalised Riemann hypothesis, and does the proof cover it?
 
 It extends the same claim to Dirichlet L-functions, with the zeta function as the simplest case. The release proves it for all moduli and all Dirichlet characters. Alpöge writes that he expects the Extended Riemann Hypothesis to follow "with more time".
 
 Source: [Sutherland's verification page](https://math.mit.edu/~drew/grh/)
+
+### Is this the same as the other results I have read about? {#other-results}
+
+No. The proof on this site is Alpöge and Claude’s Lean proof of the Riemann hypothesis and its generalisation to Dirichlet L-functions. Here are some related or similarly named results:
+
+- **Axiom Math’s extended RH result?** On 29 November 2026, Axiom Math posted a separate Lean development for Dedekind zeta functions of totally real and CM fields, building on Alpöge and Claude’s method. Its Lean theorems assume three cited theorems as axioms; they do not cover all number fields. [Axiom Math’s repository](https://github.com/AxiomMath/erh-totally-real/tree/c578e9b1b80b7d649bde82eb8f0ff02d176ae301)
+- **OpenAI’s Siegel-zero result?** In October 2026, OpenAI posted a separate paper claiming a uniform bound that excludes Landau–Siegel zeros close to 1 for real Dirichlet L-functions. That is a different statement from placing all nontrivial zeros on the critical line. [OpenAI’s paper](https://github.com/openai/math/blob/main/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf)
+- **The abc conjecture?** This is a different number-theory problem about the prime factors of integers in sums such as a + b = c. In June 2026, mathematician Marcelo Viana wrote that Mochizuki’s proposed proof remained disputed and there was no answer accepted by consensus. [IMPA](https://impa.br/notices/folha-is-the-abc-conjecture-coming-to-an-end/?lang=en)
 
 ### What is the quasi-Riemann hypothesis?
 
