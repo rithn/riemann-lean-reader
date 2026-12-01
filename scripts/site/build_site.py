@@ -2519,7 +2519,31 @@ def gfacts(meta):   # the guide page's facts block: one item per line; an editio
     items = []
     for m in meta:
         items += re.split(r'(?<=\.) (?=<a |[A-Z])', m.strip())
-    return '<ul class="gfacts">' + ''.join(f'<li>{x.removesuffix(".")}</li>' for x in items if x) + '</ul>'
+    items = [x.removesuffix('.') for x in items if x]
+    return gfacts_phone_meta(items) + '<ul class="gfacts">' + ''.join(gfact_li(x) for x in items) + '</ul>'
+# phone only (phone-guide.css): each fact line keeps its full sentence for desktop; its opening words sit in a span that phones hide,
+# where the line shows as a label (data-k) and its value, and a one-line summary (host · date · licence) sits under the title
+G_FACT_KEYS = (('Originally posted at ', 'Posted at'), ('Version of ', 'Version'), ('Version read: ', 'Read'),
+               ('PDFs read: ', 'PDFs read'), ('Licence: ', 'Licence'))
+def gfact_li(x):
+    for pre, k in G_FACT_KEYS:
+        if x.startswith(pre):
+            return f'<li data-k="{k}"><span class="gfk">{pre}</span><span class="gfv">{x[len(pre):]}</span></li>'
+    return f'<li>{x}</li>'
+def gfacts_phone_meta(items):
+    host = date = lic = ''
+    for x in items:
+        t = html.unescape(re.sub(r'<[^>]+>', '', x))
+        if x.startswith('Originally posted at '):
+            host = t.removeprefix('Originally posted at ')
+        elif x.startswith('Version of ') and not date:
+            m = re.match(r'Version of (\d+ \w{3})', t)
+            date = m.group(1) if m else ''
+        elif x.startswith('Licence: '):
+            lic = t.removeprefix('Licence: ')
+            lic = 'no licence ' + lic.removeprefix('none ') if lic.startswith('none stated') else lic
+    line = ' · '.join(H(v) for v in (host, date, lic) if v)
+    return f'<p class="gmeta-m" hidden aria-hidden="true">{line}</p>' if line else ''
 def gai_md(g):
     a = g['ai']
     if not a:
@@ -3338,6 +3362,15 @@ GUIDE_TITLES.update({g['slug']: g['title'] for g, _ in guide_readings})
 assert all(group in READABLE_GROUPS and all(slug in GPATH for slug in slugs)
            for group, slugs in READABLE_GROUP_GUIDES.items())
 
+# phone layout of the guide pages (phone-guide.css and phone-guide.js in the site): the stylesheet applies at 600 px and below
+# only; the script runs right after the guide's content, before first paint, and does nothing above 600 px
+PHONE_GUIDE_CSS_F, _ = version_asset('phone-guide.css')
+PHONE_GUIDE_JS_F, _ = version_asset('phone-guide.js')
+def phone_guide_css():
+    return f'<link rel="stylesheet" href="{PHONE_GUIDE_CSS_F}" media="(max-width: 600px)">'
+def phone_guide_script():
+    return f'<script src="{PHONE_GUIDE_JS_F}"></script>'
+
 def guide_page(g, edition, desc, meta, acts, content, md, *, notice=''):
     path = GPATH[g['slug']]
     related = [(label, GUIDE_HREF[slug]) for slug, label in RELATED_GUIDES.get(g['slug'], {}).items()]
@@ -3352,12 +3385,12 @@ def guide_page(g, edition, desc, meta, acts, content, md, *, notice=''):
     trail = [('Home', '/'), ('Guides', '/guides/'), (name, path)]
     sfx = f' · {name}'
     title = g['title'] + sfx if len(g['title'] + sfx) <= TITLE_MAX else cut_title(g['title'], TITLE_MAX - len(sfx)) + sfx
-    body = ('<div class="gpage">' + breadcrumbs([*trail[:-1], (name, '')]) +
+    body = (phone_guide_css() + '<div class="gpage">' + breadcrumbs([*trail[:-1], (name, '')]) +
             f'<div class="eyebrow">Guide · {H(edition)}</div>'
             f'<div class="ghead">{gav(g, 96)}<div class="ghtext"><p class="gauth">{gauthor(g)}</p><h1>{H(g["title"])}</h1></div></div>'
             f'{gfacts(meta)}<div class="gquotes">{gstatus_row(g)}{gai_html(g)}</div>'
             f'<div class="cta gact">{"".join(acts)}{G_SHARE_SLOT}</div>{notice}' + content
-            + explore(('/guides/', 'All guides')) + '</div>')
+            + explore(('/guides/', 'All guides')) + '</div>' + phone_guide_script())
     about = {'@type': 'CreativeWork', 'name': g['title'], 'url': g['url'],
              **({('contributor' if g['byline'] else 'author'): {'@type': 'Person', 'name': g['name'], **({'url': g['home']} if g['home'] else {})}} if g['name'] else {}),
              **({'datePublished': g['date'].isoformat()} if g['date'] else {}), **({'license': g['licence']} if not g['licence'].startswith('none stated') else {})}
