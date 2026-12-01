@@ -10,13 +10,13 @@ target_queries:
   - riemann hypothesis lean proof blueprint
   - who verified the riemann hypothesis proof
   - riemann hypothesis lean proof reading guide
-as_of: "29 Nov 2026"
+as_of: "1 Dec 2026"
 fold_sections: [sernau-reading-help]
 ---
 
 # Guides to the Lean proof of the Riemann hypothesis
 
-*As of 29 Nov 2026. Each guide shows the date of the version we read.*
+*As of 1 Dec 2026. Each guide shows the date of the version we read.*
 
 ## Sernau readable {#sernau-readable}
 
@@ -54,6 +54,8 @@ Map links and node counts refer to the original archive. The counts show where g
 - **Zero to Riemann Zeros.** [Zero to Riemann Zeros](https://academy.functorial.inc/courses/riemann) is a free Functorial Academy course of 18 units and 223 exercises that takes a reader with no Lean to the final steps of Sernau’s compact edition. Exercises need an email sign-in. We have not worked through them.
 - **Riemann proof map.** [Riemann proof map](https://riemannmap.mireklzicar.com/) by Miroslav Lžičař is a map of Alpöge’s original archive at `40e56bab`, with the declarations each endpoint reaches and the dominator tree of that graph, for the Riemann hypothesis and for Dirichlet GRH. The labels written for it by the author, other than Naskręcki’s blueprint ones, are drafts, in the author’s words.
 
+- **Science Markets: Schoenfeld-bound illustration.** [Science Markets](https://science-markets.github.io/riemann-hypothesis-short-proof/) gives a finite numerical illustration of a consequence linked to the shorter Lean development, with a sieve script. The publisher discloses a prediction-market interest; the illustration is not a proof or a check of the Lean development.
+
 ## Suggest a guide
 
 Post to [@SomTheBuilder](https://x.com/SomTheBuilder) on X with the link. We list public guides from named authors or consistent public handles. Authors can ask us to correct how their guide is described.
@@ -67,3 +69,5 @@ Post to [@SomTheBuilder](https://x.com/SomTheBuilder) on X with the link. We lis
 - **29 Nov 2026.** Added the original-archive roadmap organized by Jizhou Guo, Ye Yu’s readable-edition exposition, Jin’s compact-edition manuscript, Rubinstein’s outline and Adriazola’s readable-edition reconstruction. Updated the Tam handbook to v1.0.1, Naskręcki’s write-up to edition 33 and Nelson’s exercise sheets to the 28 November snapshot.
 - **29 Nov 2026, later.** Every guide now shows one date, for example "Version of 28 Nov 2026": the date of the version we read. A "Version read" line appears only where the author numbers the version. Every guide has a Licence line, "Licence: none stated" where the author gives none.
 - **29 Nov 2026, evening.** Added Vincent Liu’s 497-page exposition *The Rhythm of Primes* and Yutian Li’s 660-page exposition, both written from Sernau’s readable edition and listed on every readable group page they link to, and Nihar Gargava’s two-page summary of the proof (snapshot of 29 November). Updated Rubinstein’s outline to version 1.5.1 (with his longer statement on AI use), Naskręcki’s write-up to edition 34, Nelson’s exercise sheets to the 29 November snapshot and the Guo roadmap to the repository’s v46 (1,687 pages; the Zenodo record is still v45). Added Adriazola’s 73-page manuscript as a companion to his readable-edition guide, and Zero to Riemann Zeros and the Riemann proof map under Other tools. Every list of guides now shows the latest version first.
+
+- **1 Dec 2026.** Added Longteng Wang’s monograph, Dabi Wei’s exposition and Artur Flamandzki’s note; updated Jin’s manuscript and Nelson’s exercise sheets and linked Adriazola’s newer manuscript while keeping its earlier map citations. Added Science Markets under Other tools and a Weil-representation background link to Gargava’s guide.
