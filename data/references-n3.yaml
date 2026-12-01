@@ -1,5 +1,5 @@
 meta:
-  written: '2026-11-30'
+  written: '2026-12-01'
   task: tracker N3 (references via the guides)
   method: 'Phase 1: bibliographies and in-text citations of the guides (refs.tsv, candidates.tsv). Phase 2: judgments.jsonl. merge.py keeps only supports verdicts. exact needs the text read (source_read
     text); section needs the text or a contents list read; source_read false caps at topic.'
@@ -273,7 +273,7 @@ clusters:
     evidence:
     - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 46, cluster k2404: cited as [13] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=46>'
     - 'guide text: "the route uses the Bernstein–Zelevinsky finiteness theorems for GLn of a non-archimedean local field [12, 13] (BernsteinZelevinskyFiniteness), in both bundles."'
-    - 'Checked 2026-11-30: source text: "2.8. Now we state main theorems about induced representations."'
+    - 'Checked 2026-12-01: source text: "2.8. Now we state main theorems about induced representations."'
     note: 'The guide names the Lean finiteness package explicitly. Section 2.8 proves finite length for induction from irreducible cuspidal data, a special case of one clause of the package. Verified Numdam
       excerpt https://www.numdam.org/item/ASENS_1977_4_10_4_441_0.pdf. Lean: UpperTheory.LiteratureTheorems.bernstein_zelevinsky_finiteness_of_literature'
     n3: true
@@ -441,7 +441,7 @@ clusters:
     - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 44, cluster k2463: cited as [9] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=44>'
     - 'guide text: "Galois representations over CM fields [9, 77, 20, 17, 18] ... at w | ℓ, given tied period data and a compatible bridge, crystalline when πw is spherical ... and in all three cases the
       prescribed Hodge–Tate jumps at every embedding induced by the bridge galoisLocalGlobalStrong_recParameter,"'
-    - 'Checked 2026-11-30: source text: "2.1. Terminology."'
+    - 'Checked 2026-12-01: source text: "2.1. Terminology."'
     note: 'The grouped table citation names this declaration. Theorem 2.1.1(3)–(4) supports the de Rham, Hodge–Tate and spherical/crystalline clauses at places above ℓ, stated with bridge hypotheses in
       Lean. It supports part of Row0b. Source https://arxiv.org/html/1010.2561. Lean: UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter'
     n3: true
@@ -456,7 +456,7 @@ clusters:
     - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 44, cluster k2463: cited as [18] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=44>'
     - 'guide text: "Galois representations over CM fields [9, 77, 20, 17, 18] Weak (Section 5.3), against rc(σ), ... at w | ℓ, given tied period data and a compatible bridge, crystalline when πw is spherical,
       the comparison in the abelian and tame cases, and in all three cases the prescribed Hodge–Tate jumps at every embedding induced by the bridge galoisLocalGlobalStrong_recParameter,"'
-    - 'Checked 2026-11-30: source text: "1 Introduction"'
+    - 'Checked 2026-12-01: source text: "1 Introduction"'
     note: 'The table ties the paper to Row0b. Section 1 (https://arxiv.org/html/1202.4683) gives the Frobenius-semisimplified comparison above ℓ for conjugate-self-dual cusp forms. Lean''s above-ℓ comparison
       uses tied period data and is restricted to abelian or specified tame parameters with zero monodromy. Lean: UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter'
     n3: true
@@ -819,7 +819,7 @@ clusters:
     evidence:
     - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-zelevinsky-segments, cluster k1251: cited as [zelevinsky-1980] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-padic-reps/thm-zelevinsky-segments.md>'
     - 'guide text: "title = "Zelevinsky''s classification by segments" ... source = "Bernstein–Zelevinsky [bernstein-zelevinsky-1977]; Zelevinsky [zelevinsky-1980]""'
-    - 'Checked 2026-11-30: source text: "(b) Any non-degenerate coeIrrG^ decomposes as the product co=<Ai y x . . . x<(A,.y, where Ai, . . ., A^ are segments in ^ no two of which are linked."'
+    - 'Checked 2026-12-01: source text: "(b) Any non-degenerate coeIrrG^ decomposes as the product co=<Ai y x . . . x<(A,.y, where Ai, . . ., A^ are segments in ^ no two of which are linked."'
     note: 'Blueprint part 4 cites the decomposition of generic irreducibles into unlinked segment products. Lean proves the 9.7(b) decomposition over characteristic-zero local fields and omits uniqueness.
       Source excerpt from https://www.numdam.org/item/ASENS_1980_4_13_2_165_0.pdf. Lean: GlobalTheory.RgGu.Holds.genericUnlinkedGL_holds'
     n3: true
@@ -840,7 +840,7 @@ clusters:
     evidence:
     - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-bz-finiteness, cluster k1252: cited as [bernstein-zelevinsky-1977] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-padic-reps/thm-bz-finiteness.md>'
     - 'guide text: "title = "Finiteness and duality for parabolic induction" ... source = "Bernstein–Zelevinsky [bernstein-zelevinsky-1976], [bernstein-zelevinsky-1977]""'
-    - 'Checked 2026-11-30: source text: "2.8. Now we state main theorems about induced representations."'
+    - 'Checked 2026-12-01: source text: "2.8. Now we state main theorems about induced representations."'
     - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-disjoint-support-product-irreducible, cluster k1252: cited as [bernstein-zelevinsky-1977] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-padic-reps/thm-disjoint-support-product-irreducible.md>'
     - 'guide text: "title = "Irreducibility of products with disjoint cuspidal lines" ... source = "after Bernstein–Zelevinsky [bernstein-zelevinsky-1977]; Zelevinsky [zelevinsky-1980]""'
     - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-geometric-lemma, cluster k1252: cited as [bernstein-zelevinsky-1977] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-literature/sec-lit-padic-reps/thm-geometric-lemma.md>'
@@ -1257,7 +1257,7 @@ clusters:
     - 'guide merten-riemann-blueprint (blueprint chrisflav/riemann-blueprint@137d976) object/thm-galois-reps-polarized-cuspidal, cluster k2019: cited as [caraiani-2012] <https://github.com/chrisflav/riemann-blueprint/blob/137d97602647e450901981a7decfb86ab3024a48/blueprint/chap-galois/sec-gal-cuspidal/thm-galois-reps-csd-above-l/thm-galois-reps-polarized-cuspidal.md>'
     - 'guide text: "title = "Galois representations of polarized cuspidal representations" ... source = "after Harris–Taylor [harris-taylor-2001]; Shin [shin-2011]; Chenevier–Harris [chenevier-harris-2013];
       Caraiani [caraiani-2012]""'
-    - 'Checked 2026-11-30: source text: "1 Introduction In this paper, we aim to strengthen the local-global compatibility of the Langlands correspondence."'
+    - 'Checked 2026-12-01: source text: "1 Introduction In this paper, we aim to strengthen the local-global compatibility of the Langlands correspondence."'
     note: 'Theorem 1.1 gives stronger away-from-l compatibility in the conjugate self-dual case, one condition of the broader polarized-pair existence statement (https://arxiv.org/html/1010.2188). Lean:
       UpperTheory.GalS.CuspUAlt, UpperTheory.GalS.IsGalUAlt.aw'
     n3: true
@@ -1359,7 +1359,7 @@ clusters:
     evidence:
     - 'guide jaswal-zenodo-guide (v2, Zenodo record 24432579 (md5 3024933685553636c1f9b8e93af708a5 per Zenodo API); fetched 2026-11-24T05:38:46Z) p. 41, cluster k2409: cited as [18] <https://zenodo.org/records/24432579/files/jaswal-rh-dirichlet-after-alpoge.pdf#page=41>'
     - 'guide text: "For such π Caraiani proves the same compatibility at w | ℓ[18, Thm 1.1] ... Row0b is a weak form of these theorems."'
-    - 'Checked 2026-11-30: source text: "1 Introduction"'
+    - 'Checked 2026-12-01: source text: "1 Introduction"'
     note: 'Theorem 1.1 gives full Frobenius-semisimplified Weil–Deligne compatibility above ℓ for cohomological conjugate self-dual cusp forms. Row0b proves a weaker above-ℓ comparison for restricted zero-monodromy
       local types under tied period and bridge assumptions. arXiv text (https://arxiv.org/html/1202.4683). Lean: UpperTheory.Gal.Int.galoisRepresentations_of_thetaLift'
     n3: true
