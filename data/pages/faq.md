@@ -27,7 +27,7 @@ fold_sections:
 
 # Frequently asked questions about the Lean proof of the Riemann hypothesis
 
-*As of 29 Nov 2026. Each answer links to its source. For dates and the latest checks, see [status](/status/).*
+*As of 1 Dec 2026. Each answer links to its source. For dates and the latest checks, see [status](/status/).*
 
 ### Has the Riemann hypothesis been solved?
 

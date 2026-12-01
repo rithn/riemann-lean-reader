@@ -13,7 +13,7 @@ as_of: "1 Dec 2026"
 
 # Timeline of the Riemann hypothesis
 
-*As of 29 Nov 2026. Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
+*As of 1 Dec 2026. Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
 
 **Riemann stated the hypothesis in 1859. Levent Alpöge released a Lean proof on 20 Nov 2026, and the Lean FRO and the Mathlib Initiative certified it on 21 Nov.**
 
