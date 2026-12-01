@@ -1466,6 +1466,20 @@ for cluster in overview['clusters']:
     cluster['x'], cluster['y'] = map(r2, packed_clusters[cluster['id']])
 write_overview()
 OV_V = hfiles([os.path.join(OUT, 'data', 'overview.json')])   # data-v: the version of overview.json alone (G3)
+
+# ---------- phone: Alpöge map (research/plans/mobile-pages/alpoge/). A positions-only file the phone map draws from
+# before the full overview.json arrives. It sits in data/map/, outside the data/*.json set hashed for DATA_V, so it
+# never moves the data date. 'c': [x, y, theme index, n] in the order of overview 'clusters'; 't': field per theme.
+def write_map_lite():
+    tix = {t['id']: i for i, t in enumerate(overview['themes'])}
+    lite = {'main': next(i for i, c in enumerate(overview['clusters']) if c['id'] == overview['main']),
+            'f': [[f['hue'], f['l']] for f in overview['fields']], 't': [t['f'] for t in overview['themes']],
+            'c': [[c['x'], c['y'], tix[c['t']], c['n']] for c in overview['clusters']]}
+    os.makedirs(os.path.join(OUT, 'data', 'map'), exist_ok=True)
+    path = os.path.join(OUT, 'data', 'map', 'lite.json')
+    json.dump(lite, open(path, 'w'), separators=(',', ':'))
+    return f'/data/map/lite.json?v={hfiles([path])}'
+MAP_LITE_URL = write_map_lite()
 # Keep the published hashed files for cached documents from preceding releases.
 def version_asset(name, source_dir=OUT):
     src = Path(source_dir) / name
@@ -1480,7 +1494,40 @@ SHELL_F, _ = version_asset('explorer-shell.js')
 SERNAU_F, _ = version_asset('sernau.js')
 SERNAU_CSS_F, _ = version_asset('sernau.css')
 SERNAU_MAP_F, _ = version_asset('explorer-sernau-map.js')
+PHONE_REACTIONS_CSS_F, _ = version_asset('phone-reactions.css')
+PHONE_REACTIONS_F, _ = version_asset('phone-reactions.js')
+# ---------- phone: guides hub (research/plans/mobile-pages/content/guides-hub/). Phone-only CSS and a synchronous script
+# placed right after the /guides/ content, so it runs before first paint.
+PHONE_HUB_CSS_F, _ = version_asset('phone-hub.css')
+PHONE_HUB_JS_F, _ = version_asset('phone-hub.js')
+def phone_hub_assets(path):
+    if path != '/guides/':
+        return '', ''
+    return f'\n<link rel="stylesheet" href="{PHONE_HUB_CSS_F}" media="(max-width: 600px)">', f'\n<script src="{PHONE_HUB_JS_F}"></script>'
 LEAN_READER_F = version_asset('lean-reader.js')[0] if (Path(OUT) / 'lean-reader.js').exists() else None
+
+# ---------- phone: /about/ and /timeline/ (research/plans/mobile-pages/content/about/ and timeline/)
+PHONE_ABOUT_CSS_F, _ = version_asset('phone-about.css')
+PHONE_ABOUT_JS_F, _ = version_asset('phone-about.js')
+def phone_about_assets(path):
+    """Phone-only stylesheet for the head and a synchronous script for the end of the page content, so the folds and
+    merged lines are in place before first paint. Other pages get nothing."""
+    if path not in ('/about/', '/timeline/'):
+        return '', ''
+    return (f'<link rel="stylesheet" href="{PHONE_ABOUT_CSS_F}" media="(max-width: 600px)">\n',
+            f'<script src="{PHONE_ABOUT_JS_F}"></script>')
+# ---------- phone: per-page layouts (research/plans/mobile-pages/content/<page>/). phone-<name>.css and .js sit next to
+# style.css; the CSS is all inside a phone media query and the script runs right after the page content (synchronous,
+# before first paint), so desktop and tablet are unchanged.
+PHONE_PAGES = {'/status/': 'status'}
+PHONE_ASSETS = {name: (version_asset(f'phone-{name}.css')[0], version_asset(f'phone-{name}.js')[0])
+                for name in set(PHONE_PAGES.values())}
+def phone_page_assets(path, styles, body):
+    if path not in PHONE_PAGES:
+        return styles, body
+    css, js = PHONE_ASSETS[PHONE_PAGES[path]]
+    return (styles + f'\n<link rel="stylesheet" href="{css}" media="(max-width: 600px)">',
+            body + f'<script src="{js}"></script>')
 
 # Sibling producers run against the staged output.
 from explorer_views import GUIDE_PRESENTATION, RESULT_ROW, breadcrumbs, guide_presentation, map_overview, route_intro, stats_row
@@ -1701,6 +1748,13 @@ def head(path, title, desc, lds, md=True, img=None):
             f'<meta name="twitter:title" content="{t}">\n<meta name="twitter:description" content="{d}">\n'
             f'<meta name="twitter:image" content="{H(img)}">\n')
 SHARE_RE = re.compile(r'<p class="sharebar" data-share-slot></p>|<span class="gshare" data-share-slot></span>| <span class="report">.*?</span>')
+# the phone-only guide markup is left out of the lastmod hash, so adding or changing it does not move the guides' dates
+PHONE_GUIDE_RE = re.compile(r'<link rel="stylesheet" href="[^"]*phone-guide[^"]*" media="\(max-width: 600px\)">'
+                            r'|<script src="[^"]*phone-guide[^"]*"></script>|<p class="gmeta-m" hidden aria-hidden="true">.*?</p>')
+GFACT_PHONE_RE = re.compile(r'<li data-k="[^"]*"><span class="gfk">(.*?)</span><span class="gfv">(.*?)</span></li>', re.S)
+def phone_lastmod_strip(body):
+    return GFACT_PHONE_RE.sub(r'<li>\1\2</li>', PHONE_GUIDE_RE.sub('', body))
+
 SHARE_SLOT = '<p class="sharebar" data-share-slot></p>'
 G_SHARE_SLOT = '<span class="gshare" data-share-slot></span>'   # guide pages: the Share button in the row of actions
 NEWSLETTER_URL = 'https://replace-with-your-substack.invalid'
@@ -1721,6 +1775,7 @@ READABLE_STATUS = {'href': SERNAU_VERIFICATION, 'title': f'Andrew Sutherland’s
 EXPLORER_CONFIG = {
     'alpoge': {'src': APP_F, 'version': OV_V, 'overview': f'/data/overview.json?v={OV_V}',
                'fileLocator': LEAN_LOCATOR,
+               'lite': MAP_LITE_URL,
                'dependency': 'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'},
     'sernau': {'src': SERNAU_F, 'map': SERNAU_MAP_F, 'overview': sernau_edition['overviewUrl']},
 }
@@ -1754,6 +1809,13 @@ def mark_nav(t, path):
         t = t.replace(f'<a href="{href}" data-nav="{nk}">', f'<a href="{href}" data-nav="{nk}" class="on" aria-current="page">', 1)
     return t
 
+def phone_reactions_tags():
+    # Phone only (research/plans/mobile-pages/content/reactions/): 2-line press summaries and the band behind the top bar.
+    # The script is synchronous right after the list, so it runs before first paint; it exits above 600 px.
+    return (f'\n<link rel="stylesheet" href="{PHONE_REACTIONS_CSS_F}" media="(max-width: 600px)">',
+            f'\n<script src="{PHONE_REACTIONS_F}"></script>')
+
+
 def press_doc(path, title, desc, body, page_head, styles, status, footer, map_url):
     # Reuse the common head and topbar. Submit site search to the map, which owns its results.
     frame = TPL.split('</header>', 1)[0] + '</header>'
@@ -1766,20 +1828,183 @@ def press_doc(path, title, desc, body, page_head, styles, status, footer, map_ur
     script = (Path(HERE) / 'press.js').read_text(encoding='utf-8')
     footer = re.sub(r'(?m)^[ \t]+$', '', footer)
     frame = mark_nav(frame, path)
+    phone_css, phone_js = phone_reactions_tags()
+    styles += phone_css
+    menu_button, site_menu = press_site_menu()
+    frame = frame.replace('</header>', '</header>\n' + site_menu.rstrip('\n'), 1)
     return (fill_slots(frame, title=H(title, quote=False), description=HA(desc), head=page_head,
                        styles=styles, shell_script='', body_attributes='data-view="doc"',
                        skip_target='#press-main', skip_text='Skip to content', map='',
                        search_placeholder='Search clusters, concepts, Lean files…', status_chip=status,
-                       map_menu_button='')
-            + f'\n<main id="press-main" tabindex="-1">{body}</main>\n{footer}\n<script>\n{script}</script>\n</body>\n</html>\n')
+                       map_menu_button=menu_button)
+            + f'\n<main id="press-main" tabindex="-1">{body}</main>{phone_js}\n{footer}\n<script>\n{script}</script>\n</body>\n</html>\n')
 
 
-def mobile_map_markup(status, list_url, route_url):
+def site_menu_markup(readable, list_url, route_url, edition=''):
+    # Phone top bar (600 px and below, with scripts): a menu button and the site menu dialog. The script fills in the
+    # edition switch and the section links from the page, so the source keeps one copy of each.
+    button = ('  <button id="site-menu-button" class="site-phone" type="button" aria-label="Open site menu" '
+              'aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu">'
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>\n')
+    meta = (f"Readable edition · {sernau_edition['totals']['modules']:,} Lean files" if readable
+            else f"Original archive · {TOTAL_FILES:,} Lean files")
+    menu = f'''<dialog id="site-menu" class="site-phone" aria-labelledby="site-menu-heading">
+  <div class="site-menu-title"><span class="logo" aria-hidden="true">ζ</span><h2 id="site-menu-heading">Explore the proof</h2>
+    <button type="button" data-site-menu-close aria-label="Close site menu" autofocus>×</button></div>
+  <div class="site-menu-editions"></div>
+  {f'<p class="meta">{meta}</p>' if edition else ''}
+  <nav class="site-menu-links" aria-label="Site navigation">
+    <a href="{H(route_url)}" class="site-menu-route">✦ &nbsp;Proof route <span aria-hidden="true">›</span></a>
+    <a href="{H(list_url)}" class="site-menu-list">List view</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button type="button" data-share aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">↗ &nbsp;Share</button>
+    <button type="button" data-cite aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">❞ &nbsp;Cite</button>
+  </div>
+</dialog>
+'''
+    return button, menu
+
+
+# ===== phone: reading pages (timeline, status, learn and other text pages) =====
+# A compact phone header: eyebrow · updated, title, the page's own summary, then byline and as-of in small text.
+# The header elements are wrapped in <div class="rp-head"> in their existing order (the phone CSS reorders them);
+# everything added for phones carries the hidden attribute, which only the phone CSS lifts, so desktop is unchanged.
+PHONE_READING = {'/status/', '/timeline/', '/learn/', '/faq/', '/about/', '/how-we-know/', '/why-it-matters/',
+                 '/what-is-the-riemann-hypothesis/', '/proof-in-numbers/', '/changelog/', '/core/', '/api/',
+                 '/shorter-riemann-hypothesis-proof/', '/sernau/route/'}
+PHONE_HEAD_RE = re.compile(
+    r'(?P<eb><div class="eyebrow">(?:(?!</div>).)*</div>)?<h1>(?P<h1>(?:(?!</h1>).)*)</h1>'
+    r'(?P<by><p class="meta article-byline">(?:(?!</p>).)*</p>)?(?P<asof><p class="meta asof">(?:(?!</p>).)*</p>)?'
+    r'(?P<share><p class="sharebar" data-share-slot></p>)?(?P<ws>\s*)'
+    r'(?P<sum><p(?: class="(?:lede|article-lead)")?>(?:(?!</p>).)*</p>)?', re.S)
+
+def _phone_day(text):
+    m = re.search(r'(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*', text or '')
+    return f'{m[1]} {m[2]}' if m else ''
+
+def _phone_plain(html):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html)).strip()
+
+def phone_reading_header(path, body):
+    m = PHONE_HEAD_RE.search(body)
+    if not m:
+        print(f'WARNING phone header: no header pattern on {path}')
+        return body
+    g = m.groupdict()
+    tm = re.search(r'datetime="(\d{4}-\d\d-\d\d)"', g['by'] or '')
+    day = (datetime.date.fromisoformat(tm[1]).strftime('%-d %b') if tm else _phone_day(_phone_plain(g['asof'] or '')))
+    upd = f'<span class="rp-upd" hidden> · updated {day}</span>' if day else ''
+    if g['eb']:
+        eb = g['eb'].replace('</div>', upd + '</div>')
+    else:
+        crumb = re.search(r'<span class="sep" aria-hidden="true">/</span>([^<]*)</div>', body)
+        eb = f'<div class="rp-eb" hidden>{crumb[1] if crumb else ""}{upd}</div>'
+    summary = g['sum'] or ''
+    summary = summary and (summary.replace('<p class="', '<p class="rp-sum ', 1) if summary.startswith('<p class=')
+               else summary.replace('<p>', '<p class="rp-sum">', 1))
+    extra_top, extra_end = '', ''
+    if path == '/status/':
+        extra_top = '<p class="rp-what" hidden>Where the 2026 Lean proof stands, checked against its sources.</p>'
+        summary = summary.replace('">', '"><span class="rp-sa" hidden>Short answer · verified</span>', 1)
+        summary = re.sub(r'</strong>((?:(?!</strong>).)+)</p>$', r'</strong><span class="rp-srcs">\1</span></p>', summary, flags=re.S)
+        changed = re.search(r'<h2>What changed</h2>\s*<ul>\s*<li>\s*<p><strong>([^<]*)</strong>', body)
+        if changed:
+            body = body.replace('<h2>What changed</h2>', '<h2 id="what-changed">What changed</h2>', 1)
+            extra_end = f'<a class="rp-button rp-gold" href="#what-changed" hidden>What changed · {_phone_day(changed[1])} ›</a>'
+        body = body.replace('<p><em>Last updated', '<p class="rp-lu"><em>Last updated', 1)
+    if path == '/timeline/':
+        extra_end, body = phone_timeline_extras(body)
+        body = body.replace('<p>For the current state, see', '<p class="rp-seestatus">For the current state, see', 1)
+    by = re.sub(r' · Updated (<time[^>]*>[^<]*</time>)', r'<span class="rp-bydate"> · Updated \1</span>', g['by'] or '', count=1)
+    head = (eb + f'<h1>{g["h1"]}</h1>' + extra_top + by + (g['asof'] or '') + (g['share'] or '')
+            + g['ws'] + summary + extra_end)
+    m = PHONE_HEAD_RE.search(body)
+    return body[:m.start()] + f'<div class="rp-head">{head}</div>' + body[m.end():]
+
+LATEST_RE = r'<li>(<strong>([^<]*?)\.?</strong>((?:(?!<li>).)*?)</li>\s*</ul>\s*<p>For coverage)'
+def phone_timeline_extras(body):
+    """The Latest card, status button and day chips; the Latest card and the latest-entry id come from the same entry."""
+    m = re.search(LATEST_RE, body, re.S)
+    if not m:
+        print('WARNING phone timeline: no latest entry found; leaving out the phone extras')
+        return '', body
+    body = body[:m.start()] + '<li id="latest-entry">' + m[1] + body[m.end():]
+    when, text = _html.unescape(m[2]), m[3]
+    text = _html.unescape(_phone_plain(re.sub(r'(?:\s*<a [^>]*>[^<]*</a>\s*·?)+\s*$', '', text)))   # the trailing source links
+    background, year, days = [], [], []
+    for hid, label in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body):
+        if hid in ('share-heading', 'embed-heading', 'cite-heading', 'what-changed'):
+            continue
+        day = _phone_day(label)
+        if hid == 'background':
+            background.append(f'<a href="#{hid}">Background</a>')
+        elif day:
+            days.append(f'<a href="#{hid}">{H(day)}</a>')
+        else:
+            year.append(f'<a href="#{hid}">{H("Aug–Nov" if hid == "before-the-proof" else _html.unescape(_phone_plain(label)))}</a>')
+    chips = days[::-1] + year + background   # the days newest first, then the year so far, then Background
+    return (f'<a class="rp-latest" href="#latest-entry" hidden><span class="rp-when">Latest · {H(when)}</span>'
+            f'<span class="rp-text">{H(text)}</span></a>'
+            '<a class="rp-button rp-ok" href="/status/" hidden>✓ Current status ›</a>'
+            f'<div class="rp-jump" role="navigation" aria-label="Jump to a day" hidden><p>Jump to a day</p>{"".join(chips)}</div>'), body
+
+def press_site_menu():
+    # The press pages have no explorer shell: a menu with the edition maps and the site sections (press.js opens it).
+    button, menu = site_menu_markup(False, ROUTES['alpoge']['list'], ROUTES['alpoge']['route'])
+    menu = menu.replace('<div class="site-menu-editions"></div>', edition_switch('', 'map'))
+    menu = re.sub(r'\n  <div class="site-menu-actions">.*?</div>', '', menu, flags=re.S)
+    return button, menu
+# ===== end phone: reading pages =====
+
+# ===== phone: /faq/ (phone-faq.css, phone-faq.js) =====
+# Desktop is unchanged: the questions get q-<slug> ids, and a jump index (hidden attribute, lifted only by phone-faq.css)
+# sits after the first answer, listing the questions in the phone order that phone-faq.js moves them into.
+PHONE_FAQ_CSS_F, _ = version_asset('phone-faq.css')
+PHONE_FAQ_JS_F, _ = version_asset('phone-faq.js')
+PHONE_FAQ_TOP = ['What is the Riemann hypothesis?', 'Did AI solve the Riemann hypothesis?', 'Is there a prize?',
+                 'How long is the proof?', 'Can I check the proof myself?']
+
+def phone_faq(body, styles):
+    art = body.index('<article class="evidence-article">')
+    end = body.index('</article>', art)
+    heads = []   # the question headings outside any <details>
+    for m in re.finditer(r'<h3(?: id="([^"]+)")?>(.*?)</h3>', body[art:end]):
+        before = body[art:art + m.start()]
+        if before.count('<details') == before.count('</details>'):
+            heads.append((art + m.start(), art + m.end(), m[1], _html.unescape(_phone_plain(m[2]))))
+    used = set(re.findall(r'id="([^"]+)"', body))
+    out, last, rows = [], 0, []
+    for start, stop, hid, text in heads:
+        if not hid:
+            hid = 'q-' + re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()).strip('-')[:48].strip('-')
+            assert hid not in used, f'/faq/: duplicate question id {hid}'
+            used.add(hid)
+            out += [body[last:start], f'<h3 id="{hid}">', body[start + 4:stop]]
+            last = stop
+        rows.append((hid, text))
+    out.append(body[last:])
+    body = ''.join(out)
+    top = []
+    for t in PHONE_FAQ_TOP:
+        r = next((r for r in rows if r[1] == t), None)
+        if r is None:
+            print(f'WARNING /faq/ phone order: no question titled {t!r} (reworded?); leaving it out of the top questions')
+        else:
+            top.append(r)
+    order = [rows[0], *top, *(r for r in rows[1:] if r not in top)]
+    index = (f'<details class="article-detail pf-index" hidden><summary>All {len(rows)} questions</summary><ol>'
+             + ''.join(f'<li><a href="#{hid}">{H(text)}</a></li>' for hid, text in order) + '</ol></details>\n')
+    second = body.index(f'<h3 id="{rows[1][0]}">')
+    body = body[:second] + index + body[second:]
+    body = body.replace('</article>', f'</article><script src="{PHONE_FAQ_JS_F}"></script>', 1)
+    return body, styles + f'\n<link rel="stylesheet" href="{PHONE_FAQ_CSS_F}" media="(max-width: 600px)">'
+# ===== end phone: /faq/ =====
+
+
+def mobile_map_markup(status):
     theorem = next(t for t in sernau_data['theorems'] if t['name'] == 'riemannHypothesis')
-    menu_button = ('  <button id="map-menu-button" class="map-phone" type="button" aria-label="Open site menu" '
-                   'aria-haspopup="dialog" aria-expanded="false" aria-controls="map-menu">'
-                   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>\n')
-    markup = f'''<nav id="map-chips" class="map-phone" aria-label="Source groups"></nav>
+    return f'''<nav id="map-chips" class="map-phone" aria-label="Source groups"></nav>
 <section id="map-phone-panel" class="map-phone" aria-label="Proof map information">
   <div class="map-phone-peek">
     <span><em>Lean</em> proof of RH, mapped</span> ·
@@ -1788,22 +2013,22 @@ def mobile_map_markup(status, list_url, route_url):
   </div>
   <div id="map-phone-selection" hidden></div>
 </section>
-<dialog id="map-menu" class="map-phone" aria-labelledby="map-menu-heading">
-  <div class="map-menu-title"><span class="logo" aria-hidden="true">ζ</span><h2 id="map-menu-heading">Explore the proof</h2>
-    <button type="button" data-map-menu-close aria-label="Close site menu" autofocus>×</button></div>
-  <div class="map-menu-editions"></div>
-  <p class="meta">Readable edition · {sernau_edition['totals']['modules']:,} Lean files</p>
-  <nav class="map-menu-links" aria-label="Site navigation">
-    <a href="{H(route_url)}" class="map-menu-route">✦ &nbsp;Proof route <span aria-hidden="true">›</span></a>
-    <a href="{H(list_url)}" class="map-menu-list">List view</a>
-  </nav>
-  <div class="map-menu-actions">
-    <button type="button" data-share aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">↗ &nbsp;Share</button>
-    <button type="button" data-cite aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">❞ &nbsp;Cite</button>
-  </div>
-</dialog>
 '''
-    return menu_button, markup
+
+
+def alpoge_phone_markup():
+    # Phone Alpöge map and cluster pages (600 px and below, with scripts): field chips, the one-line peek and the
+    # selection panel the app fills. Hidden at larger widths (style.css, phone: alpoge block).
+    return f'''<nav id="map-chips" class="map-phone" aria-label="Fields"></nav>
+<section id="map-phone-panel" class="map-phone" aria-label="Proof map information">
+  <div class="map-phone-peek">
+    <span><em>Alpöge’s</em> Lean proof, mapped</span> ·
+    <a class="map-phone-verified" href="{H(ORIGINAL_STATUS['href'])}" title="{H(ORIGINAL_STATUS['title'])}" aria-label="{H(ORIGINAL_STATUS['label'])}">✓ verified</a> ·
+    <a href="{H(CPATH[main])}" data-k="{main}">Read the main theorem ›</a>
+  </div>
+  <div id="map-phone-selection" hidden></div>
+</section>
+'''
 
 
 def shell(path, title, desc, route, body, page_head, *, edition='', view=None, embed_target=None):
@@ -1828,6 +2053,7 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
             attributes['data-file-groups'] = ' '.join(group['id'] for group in sernau_data['groups'])
     body_attributes = ' '.join(f'{key}="{H(value)}"' for key, value in attributes.items())
     styles = f'<link rel="stylesheet" href="{CSS_F}">'
+    styles, body = phone_page_assets(path, styles, body)
     viewport = '<canvas id="sky" aria-label="Map of clusters"></canvas>'
     if readable:
         styles += f'\n<link rel="stylesheet" href="{SERNAU_CSS_F}">'
@@ -1850,8 +2076,15 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
                    f'<small class="cshort">{H(status["short"])}</small></a>')
     switch = edition_switch(edition, view) if edition else ''
     panel_heading = switch if not overlay else ''
+    if overlay and path in PHONE_READING:
+        body = phone_reading_header(path, body)
+    if overlay and path == '/faq/':
+        body, styles = phone_faq(body, styles)
     if overlay:
         body = switch + body
+    phone_about_head, phone_about_tail = phone_about_assets(path)
+    page_head += phone_about_head
+    body += phone_about_tail
     if readable and view != 'map':
         body = f'<main id="main" class="sr-main">{body}</main>'
     footer = fill_slots(FOOTER_TPL, list=list_url, route=route_url,
@@ -1860,7 +2093,12 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
                         provenance=source_provenance(sernau_edition) if readable else '')
     if view == 'doc':
         return press_doc(path, title, desc, body, page_head, styles, status_html, footer, map_url)
-    menu_button, mobile_map = mobile_map_markup(status, list_url, route_url) if path == '/' and readable else ('', '')
+    menu_button, site_menu = site_menu_markup(readable, list_url, route_url, edition)
+    mobile_map = (mobile_map_markup(status) if readable and view == 'map' else '') + site_menu
+    alpoge_phone = engine == 'alpoge' and view in ('map', 'cluster', 'theme', 'list')
+    if alpoge_phone:
+        mobile_map = alpoge_phone_markup() + mobile_map
+        page_head += f'<link rel="preload" as="fetch" href="{H(MAP_LITE_URL)}" crossorigin="anonymous" media="(max-width: 600px)">\n'
     if path == '/':
         config['legacyOverview'] = EXPLORER_CONFIG['alpoge']['overview']
     if LEAN_READER_F:
@@ -1886,6 +2124,10 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
         for key in ('dependency', 'map', 'src'):
             if key in entry:
                 page_head += f'<link rel="preload" as="script" href="{H(entry[key])}">\n'
+    hub_css, hub_js = phone_hub_assets(path)
+    styles += hub_css
+    if overlay:
+        body += hub_js
     t = fill_slots(
         TPL.replace('  @PANEL_HEADING@\n', '') if view == 'read' else TPL,
         title=H(title, quote=False), description=HA(desc), head=page_head, styles=styles,
@@ -1918,7 +2160,7 @@ def page(path, title, desc, route, body, lds=(), priority=.5, md=None, img=None,
             assert fm, msg
             print('WARNING (reviewed page metadata):', msg)
 
-    date = lastmod(path, title, desc, SHARE_RE.sub('', body), mirror=md)
+    date = lastmod(path, title, desc, phone_lastmod_strip(SHARE_RE.sub('', body)), mirror=md)
     body = body.replace('{{UPDATED}}', date)
     # Use the existing content revision date for the byline, sitemap and Article.
     if path in BYLINED_PAGES:
@@ -2299,7 +2541,31 @@ def gfacts(meta):   # the guide page's facts block: one item per line; an editio
     items = []
     for m in meta:
         items += re.split(r'(?<=\.) (?=<a |[A-Z])', m.strip())
-    return '<ul class="gfacts">' + ''.join(f'<li>{x.removesuffix(".")}</li>' for x in items if x) + '</ul>'
+    items = [x.removesuffix('.') for x in items if x]
+    return gfacts_phone_meta(items) + '<ul class="gfacts">' + ''.join(gfact_li(x) for x in items) + '</ul>'
+# phone only (phone-guide.css): each fact line keeps its full sentence for desktop; its opening words sit in a span that phones hide,
+# where the line shows as a label (data-k) and its value, and a one-line summary (host · date · licence) sits under the title
+G_FACT_KEYS = (('Originally posted at ', 'Posted at'), ('Version of ', 'Version'), ('Version read: ', 'Read'),
+               ('PDFs read: ', 'PDFs read'), ('Licence: ', 'Licence'))
+def gfact_li(x):
+    for pre, k in G_FACT_KEYS:
+        if x.startswith(pre):
+            return f'<li data-k="{k}"><span class="gfk">{pre}</span><span class="gfv">{x[len(pre):]}</span></li>'
+    return f'<li>{x}</li>'
+def gfacts_phone_meta(items):
+    host = date = lic = ''
+    for x in items:
+        t = html.unescape(re.sub(r'<[^>]+>', '', x))
+        if x.startswith('Originally posted at '):
+            host = t.removeprefix('Originally posted at ')
+        elif x.startswith('Version of ') and not date:
+            m = re.match(r'Version of (\d+ \w{3})', t)
+            date = m.group(1) if m else ''
+        elif x.startswith('Licence: '):
+            lic = t.removeprefix('Licence: ')
+            lic = 'no licence ' + lic.removeprefix('none ') if lic.startswith('none stated') else lic
+    line = ' · '.join(H(v) for v in (host, date, lic) if v)
+    return f'<p class="gmeta-m" hidden aria-hidden="true">{line}</p>' if line else ''
 def gai_md(g):
     a = g['ai']
     if not a:
@@ -3118,6 +3384,15 @@ GUIDE_TITLES.update({g['slug']: g['title'] for g, _ in guide_readings})
 assert all(group in READABLE_GROUPS and all(slug in GPATH for slug in slugs)
            for group, slugs in READABLE_GROUP_GUIDES.items())
 
+# phone layout of the guide pages (phone-guide.css and phone-guide.js in the site): the stylesheet applies at 600 px and below
+# only; the script runs right after the guide's content, before first paint, and does nothing above 600 px
+PHONE_GUIDE_CSS_F, _ = version_asset('phone-guide.css')
+PHONE_GUIDE_JS_F, _ = version_asset('phone-guide.js')
+def phone_guide_css():
+    return f'<link rel="stylesheet" href="{PHONE_GUIDE_CSS_F}" media="(max-width: 600px)">'
+def phone_guide_script():
+    return f'<script src="{PHONE_GUIDE_JS_F}"></script>'
+
 def guide_page(g, edition, desc, meta, acts, content, md, *, notice=''):
     path = GPATH[g['slug']]
     related = [(label, GUIDE_HREF[slug]) for slug, label in RELATED_GUIDES.get(g['slug'], {}).items()]
@@ -3132,12 +3407,12 @@ def guide_page(g, edition, desc, meta, acts, content, md, *, notice=''):
     trail = [('Home', '/'), ('Guides', '/guides/'), (name, path)]
     sfx = f' · {name}'
     title = g['title'] + sfx if len(g['title'] + sfx) <= TITLE_MAX else cut_title(g['title'], TITLE_MAX - len(sfx)) + sfx
-    body = ('<div class="gpage">' + breadcrumbs([*trail[:-1], (name, '')]) +
+    body = (phone_guide_css() + '<div class="gpage">' + breadcrumbs([*trail[:-1], (name, '')]) +
             f'<div class="eyebrow">Guide · {H(edition)}</div>'
             f'<div class="ghead">{gav(g, 96)}<div class="ghtext"><p class="gauth">{gauthor(g)}</p><h1>{H(g["title"])}</h1></div></div>'
             f'{gfacts(meta)}<div class="gquotes">{gstatus_row(g)}{gai_html(g)}</div>'
             f'<div class="cta gact">{"".join(acts)}{G_SHARE_SLOT}</div>{notice}' + content
-            + explore(('/guides/', 'All guides')) + '</div>')
+            + explore(('/guides/', 'All guides')) + '</div>' + phone_guide_script())
     about = {'@type': 'CreativeWork', 'name': g['title'], 'url': g['url'],
              **({('contributor' if g['byline'] else 'author'): {'@type': 'Person', 'name': g['name'], **({'url': g['home']} if g['home'] else {})}} if g['name'] else {}),
              **({'datePublished': g['date'].isoformat()} if g['date'] else {}), **({'license': g['licence']} if not g['licence'].startswith('none stated') else {})}
