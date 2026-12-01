@@ -10,18 +10,21 @@ target_queries:
   - riemann hypothesis update latest
   - riemann hypothesis solved confirmed
   - riemann hypothesis lean proof verified
-as_of: "29 Nov 2026"
+as_of: "1 Dec 2026"
 ---
 
 # Has the Riemann hypothesis been solved?
 
 **Levent Alpöge released a Lean proof of the Riemann hypothesis on 20 November 2026. On 21 November the Lean FRO and the Mathlib Initiative certified that its statement and proof are correct, and independent checks since then have passed. [No refereed paper has been announced yet](#publication-and-the-clay-prize). On 25 November Luke Sernau released [two shorter rewrites](/shorter-riemann-hypothesis-proof/), readable and compact, which have also [passed independent checks](#shorter-editions).** [Release note](https://alpo.ge/remark.pdf) · [Joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
-*Last updated 29 November 2026.*
+*Last updated 1 December 2026.*
 
 ## What changed
 
+- **30 November 2026.** Clay’s president Martin Bridson discussed the prize rules and AI-assisted solutions. [Publication and the Clay prize](#publication-and-the-clay-prize)
 - **28 November 2026.** A kernel-replay failure on the community repository’s `main` branch (issue #7560, opened 26 Nov) was fixed by PR #8358, merged at 13:53 UTC. Contributors report that stock `leanchecker`, nanoda, con-leche and con-ron now accept `main`. It never affected the original archive or Sernau’s pinned `72fead10`. [Dated details](/timeline/#nov-28)
+
+- **27 November 2026.** Zoltán Gábor Molnár reports a sandboxed paranoid Comparator run on the compact edition. [Shorter-edition checks](#shorter-editions)
 
 - **27 November 2026.** Sutherland reported that paranoid Comparator accepted a Lean equivalence between RH and Schoenfeld’s explicit bound, and the bound derived using the compact edition. The checks finished on 26 November. [MIT report](https://math.mit.edu/~drew/shortgrh/#schoenfeld) · [Dated details](/timeline/#nov-26)
 
@@ -49,6 +52,8 @@ See the [timeline](/timeline/) for the full dated record or [follow updates via 
 - `Main.lean` proves five theorems, two formulations of the classical Riemann hypothesis and three statements about Dirichlet L-functions. The two RH formulations use Mathlib's statement and an explicit statement about zeta zeros. For Dirichlet characters of every modulus, the L-functions have no zeros to the right of the critical line, with the pole at `s = 1` excluded for the trivial character, and all zeros in the critical strip lie on the critical line. A third statement gives the critical-strip result for primitive characters. ([pinned `Main.lean`](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean), [Sutherland](https://math.mit.edu/~drew/grh/))
 - Alpöge is a mathematician at Anthropic and a junior fellow of the Harvard Society of Fellows. ([his site](https://alpo.ge/)) His note says: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." ([note](https://alpo.ge/remark.pdf))
 
+Axiom Math’s separate, conditional Lean proof for totally real and CM fields (29 Nov) is a different result and is not covered here. [How does it compare?](/faq/#other-results)
+
 ## What was verified
 
 Independent checkers have verified both the original 20 November release and Luke Sernau’s two shorter editions of 25 November.
@@ -67,6 +72,7 @@ The readable (`grh/`, 803 modules) and compact (`grh-compact/`, 794 modules) edi
 | nanoda, con-leche and con-ron on the full export | Sutherland | All accept, both editions |
 | Sandboxed `lake comparator --paranoid` | Sutherland | “Your solution is okay!” for both editions on 26 November. Compact passed on two machines. Readable passed on one; on the other, the operator stopped lean4lean at a memory threshold, so that run has no verdict. |
 | `lake comparator --paranoid`, sandbox disabled | Rubinstein, compact only | Passed, 26 November, 05:34 UTC |
+| Sandboxed `lake comparator --paranoid` | Zoltán Gábor Molnár, compact only | Molnár reports a pass on an AArch64 DGX Spark, completed 27 November. His archived log records seven accepting checker invocations and exit code 0; nanoda ran twice. The whole Comparator run took 3 h 47 min 15 s. [Paper](https://arxiv.org/abs/2611.39024v1) · [Archive](https://zenodo.org/records/24615971) |
 | Standard Comparator v4.35.0 | Sonoda | Lean’s default kernel and nanoda accept both editions |
 
 Sutherland and Rubinstein ran their checks with Claude Code. Waterloo’s cluster blocks the sandbox, so its run lacks the sandbox guarantee that MIT’s has. The joint certification below concerns the original release. [Sutherland (MIT), updated 27 November at 17:27 UTC](https://math.mit.edu/~drew/shortgrh/) · [Rubinstein (Waterloo)](https://mrubinst.github.io/grh-lean-compact-check/) · [Sonoda](https://shosonoda.github.io/lean-rh-alpoge/grh.html#grh-comparator) · [Compact verification walkthrough](/how-we-know/#verify-compact)
@@ -107,6 +113,8 @@ The joint statement covers the Riemann hypothesis. Sutherland's checks also cove
 ## Publication and the Clay prize {#publication-and-the-clay-prize}
 
 As of 24 Nov 2026 we have found no announcement of a refereed paper on the proof. Alpöge's four-page note is his only write-up so far; he says he intends "to write it properly". The Clay Millennium Prize rules require a solution to be published in a qualifying outlet, at least two years to pass after publication, and general acceptance in the mathematics community. ([note](https://alpo.ge/remark.pdf), [Clay rules](https://www.claymath.org/millennium-problems/rules/), [rules in full, §4 and §6](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf))
+
+On 30 Nov 2026 Clay’s president Martin Bridson said in a [Numberphile interview](https://www.youtube.com/watch?v=pPIfPh8VCcI) that Clay will follow its existing rules (publication, a two-year wait, general acceptance), that “a lean certificate is not enough because the rules don’t talk about a lean certificate”, and that how to credit an AI-assisted solution “hasn’t yet been decided”. He said two of the open problems are labelled “active” rather than settled; he did not name them.
 
 As of 29 Nov 2026, Clay’s [Riemann Hypothesis problem page](https://www.claymath.org/millennium/riemann-hypothesis/) is labelled “Active”, and Clay’s [news page](https://www.claymath.org/news/) has no item newer than 11 Sep 2026.
 
