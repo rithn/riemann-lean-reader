@@ -3,6 +3,25 @@
 # links for the affected dated passage and supporting sources.
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
+- date: 2026-12-01
+  title: A compact-edition run, an audit and answers on separate results
+  published_at: 2026-12-01T18:27:31Z
+  items:
+    - "Status, How we know and Timeline add Molnár’s reported sandboxed paranoid Comparator run on the compact edition. His logs record seven accepting checker invocations, including nanoda twice."
+    - "How we know adds Schiller’s source build and dependency audit of the original archive; he did not reproduce independent kernel verification and does not call his audit a certification."
+    - "Status and Timeline record Clay president Martin Bridson’s comments on the prize rules and AI-assisted solutions. The FAQ adds his comments and the published rules, updates the transcript answer, and distinguishes the proof from other results and Anthropic’s lattice papers."
+  links:
+    - label: Shorter-edition checks
+      url: /status/#shorter-editions
+    - label: Audit and reported runs
+      url: /how-we-know/#who-ran-the-checks
+    - label: Clay prize
+      url: /status/#publication-and-the-clay-prize
+    - label: Other results
+      url: /faq/#other-results
+    - label: Lattice-cryptography papers
+      url: /faq/#lattice-cryptography
+
 - date: 2026-11-29
   title: Three new reading guides, four re-pins and two new tools
   published_at: 2026-11-29T15:51:00Z

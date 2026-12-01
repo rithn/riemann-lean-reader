@@ -2226,3 +2226,109 @@ entries:
     credit: null
     kind: null
   added: '2026-11-29'
+- id: bridson-numberphile
+  tag: reaction
+  kind: video
+  headline: What next for the Millennium Prizes?
+  name: Martin Bridson
+  role: President, Clay Mathematics Institute
+  source: YouTube
+  date: '2026-11-30'
+  date_precision: day
+  date_verified: true
+  description: "Clay's president on the Millennium Prize rules, Lean certificates and credit for AI-assisted work."
+  description_status: final
+  url: https://www.youtube.com/watch?v=pPIfPh8VCcI
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-01'
+- id: mit-technology-review-heaven
+  tag: media
+  kind: article
+  headline: 'AI has helped crack the No. 1 problem in math. What now?'
+  name: Will Douglas Heaven
+  source: MIT Technology Review
+  date: '2026-11-30'
+  date_precision: day
+  date_verified: true
+  description: "Reports Timothy Gowers's reaction at a UK Parliament conference. Much of the piece is about AI in medicine."
+  description_status: final
+  url: https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-01'
+- id: new-scientist-fry
+  tag: reaction
+  kind: article
+  headline: 'Hannah Fry: AI has solved the Riemann hypothesis. Is maths going to die?'
+  name: Hannah Fry
+  source: New Scientist
+  date: '2026-11-30'
+  date_precision: day
+  date_verified: true
+  description: "Fry writes that she does not think maths will die and considers funding and the future of human research."
+  description_status: final
+  url: https://www.newscientist.com/article/2601414-hannah-fry-ai-has-solved-the-riemann-hypothesis-is-maths-going-to-die/
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-01'
+- id: new-scientist-initial-reactions
+  tag: media
+  kind: article
+  headline: 'Mathematicians are amazed by ‘holy grail’ proof of Riemann hypothesis'
+  name: Karmela Padavic-Callaghan and Matthew Sparkes
+  source: New Scientist
+  date: '2026-11-20'
+  date_precision: day
+  date_verified: true
+  description: "Initial reactions include Thomas Bloom's call for appropriate scepticism, before the subsequent verification statements."
+  description_status: final
+  url: https://www.newscientist.com/article/2600235-mathematicians-are-amazed-by-holy-grail-proof-of-riemann-hypothesis/
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-01'
+- id: welt-buzzard-polczynski
+  tag: reaction
+  kind: interview
+  headline: 'Mathematics: Riemann hypothesis – “How long will our bank accounts remain safe?”'
+  original_headline: 'Mathematik: Riemannsche Vermutung – „Wie lange sind unsere Bankkonten noch sicher?“'
+  language: de
+  name: Kevin Buzzard
+  source: WELT
+  date: '2026-12-01'
+  date_precision: day
+  date_verified: true  # Publisher embedded datePublished: 2026-12-01T14:30:43Z.
+  description: 'Buzzard discusses the proof and security, calls the 250,000-page figure a joke and the result a dream come true. Translated from German.'
+  description_status: final
+  url: https://www.welt.de/wissenschaft/article6b093ec43902428a0b42929a/mathematik-riemannsche-vermutung-wie-lange-sind-unsere-bankkonten-noch-sicher.html
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-01'
+- id: vesti-boyvalenkov
+  tag: reaction
+  kind: interview
+  headline: 'Professor Petar Boyvalenkov to Vesti.bg: Proving the Riemann hypothesis does not threaten RSA'
+  original_headline: 'Проф. Петър Бойваленков пред Vesti.bg: Доказването на хипотезата на Риман не застрашава RSA'
+  language: bg
+  name: Petar Boyvalenkov
+  role: Bulgarian Academy of Sciences
+  source: Vesti.bg
+  date: '2026-12-01'
+  date_precision: day
+  date_verified: true
+  description: 'In an interview with Sofia-Nikol Nikolova, Boyvalenkov says that proving the Riemann hypothesis does not threaten RSA encryption.'
+  description_status: final
+  url: https://www.vesti.bg/bulgaria/prof.-petyr-bojvalenkov-pred-vesti.bg-kakva-e-istinata-za-golemiia-matematicheski-probiv-na-ai-6277791
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-01'
+- id: sbs-choi
+  tag: media
+  kind: article
+  headline: '[AFTER 8 SPECIAL] Even a mathematician who studied the Riemann hypothesis for 30 years resigns himself to change as AI transforms proof'
+  original_headline: '[AFTER 8 SPECIAL] 30년 ''리만 가설'' 연구한 수학자도 "체념"…AI가 바꿔버린 증명의 세계'
+  language: ko
+  name: Choi Seung-hoon
+  source: SBS News
+  date: '2026-11-30'
+  date_precision: day
+  date_verified: true
+  description: 'In Korean, Ki Haseo and Hyun Dong-hoon give their views on the role of mathematicians after the AI-assisted proof.'
+  description_status: final
+  url: https://news.sbs.co.kr/news/endPage.do?news_id=N1008867019
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-01'
