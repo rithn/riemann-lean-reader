@@ -144,7 +144,7 @@
 "2026-11-26"
 ],
 "/cluster/k0029-principalization-normal-crossings-and-the-strong-resolution/":[
-"423043fda848",
+"990b4389d8eb",
 "2026-12-01"
 ],
 "/cluster/k0030-local-normal-forms-regular-local-rings-and-the-jacobian/":[
@@ -156,7 +156,7 @@
 "2026-11-26"
 ],
 "/cluster/k0032-core-resolution-of-singularities-blowups-normal-crossings/":[
-"d9b7ecbecaff",
+"720de5d8bd23",
 "2026-12-01"
 ],
 "/cluster/k0033-order-reduction-and-marked-ideals-with-boundary/":[
@@ -188,7 +188,7 @@
 "2026-11-26"
 ],
 "/cluster/k0040-resolution-in-characteristic-zero-affine-opens-krull/":[
-"a4601115a32b",
+"d9c033b41f30",
 "2026-12-01"
 ],
 "/cluster/k0041-local-shape-of-analytic-sets-as-sheets-over-a-plane/":[
@@ -676,7 +676,7 @@
 "2026-11-29"
 ],
 "/cluster/k0162-hecke-characters-conductors-and-root-numbers/":[
-"80a93dde6157",
+"c29d78acf3f2",
 "2026-12-01"
 ],
 "/cluster/k0163-integrability-estimates-for-whittaker-type-integrals-on-2x2/":[
@@ -1254,7 +1254,7 @@
 "2026-11-29"
 ],
 "/cluster/k0302-green-s-parametrisation-of-cuspidal-characters-by-frobenius/":[
-"06be8fc10977",
+"5a7f4cb00c27",
 "2026-12-01"
 ],
 "/cluster/k0303-harish-chandra-induction-frobenius-reciprocity-and-series/":[
@@ -1658,7 +1658,7 @@
 "2026-11-30"
 ],
 "/cluster/k0403-moriwaki-style-arithmetic-bigness-and-successive-minima/":[
-"df23caa19289",
+"de69ea4e3119",
 "2026-12-01"
 ],
 "/cluster/k0404-kleiman-ampleness-setup-with-segre-embeddings/":[
@@ -2786,7 +2786,7 @@
 "2026-11-29"
 ],
 "/cluster/k0682-landau-s-theorem-and-nonvanishing-of-zeta-from-one-sided/":[
-"409e0927375d",
+"ca03aae011d0",
 "2026-12-01"
 ],
 "/cluster/k0683-primes-in-progressions-siegel-walfisz-and-exceptional-zero/":[
@@ -2810,7 +2810,7 @@
 "2026-11-30"
 ],
 "/cluster/k0688-mean-square-and-jacobi-symbol-estimates-for-prime-sums-in/":[
-"029a5c887edb",
+"42eeb351a2e3",
 "2026-12-01"
 ],
 "/cluster/k0689-prime-ideal-counting-and-chebotarev-style-densities-for/":[
@@ -2852,7 +2852,7 @@
 "2026-11-29"
 ],
 "/cluster/k0697-host-field-facts-on-thick-orbits-stabilizers-and-frobenius/":[
-"a8c02736fd8e",
+"cc1690228f69",
 "2026-12-01"
 ],
 "/cluster/k0698-s-units-in-number-fields-and-hilbert-90-for-quadratic/":[
@@ -2900,7 +2900,7 @@
 "2026-11-26"
 ],
 "/cluster/k0706-primes-in-progressions-thin-prime-sets-and-imaginary/":[
-"4af32ea9bfb7",
+"45db92941ccf",
 "2026-12-01"
 ],
 "/cluster/k0707-ray-class-characters-cm-hecke-l-values-and-idelic-euler/":[
@@ -4672,7 +4672,7 @@
 "2026-11-30"
 ],
 "/cluster/k1143-ferrero-washington-as-a-claim-with-block-diagonal-gsp4/":[
-"77f1f49a7506",
+"d6b185d6e7c0",
 "2026-12-01"
 ],
 "/cluster/k1144-dual-numbers-and-tangent-vectors-of-deformations/":[
@@ -5104,11 +5104,11 @@
 "2026-11-30"
 ],
 "/cluster/k1251-generic-unitary-dual-of-gl-segments-and-unitarisable-twists/":[
-"754c7d2782d6",
+"759a36e52cf4",
 "2026-12-01"
 ],
 "/cluster/k1252-finite-length-langlands-exhaustion-and-satake-parameters/":[
-"efad87b19e9a",
+"11913e183780",
 "2026-12-01"
 ],
 "/cluster/k1253-derivatives-of-representations-of-matrix-groups-over-local/":[
@@ -6494,7 +6494,7 @@
 "2026-11-26"
 ],
 "/cluster/k1597-siegel-moduli-families-level-lowering-and-uniqueness-of/":[
-"0825b1205114",
+"2a874b0e55e6",
 "2026-12-01"
 ],
 "/cluster/k1598-abelian-schemes-line-bundles-and-cech-style-gluing/":[
@@ -6666,7 +6666,7 @@
 "2026-11-29"
 ],
 "/cluster/k1640-family-bounds-on-shares-degrees-and-admissible-constants/":[
-"8345181124bc",
+"e39106cf51e5",
 "2026-12-01"
 ],
 "/cluster/k1641-tied-hermitian-column-data-and-level-zero-joint-conditions/":[
@@ -7006,7 +7006,7 @@
 "2026-11-29"
 ],
 "/cluster/k1725-polyhedral-fans-of-balanced-forms-over-cm-fields/":[
-"aa11a31930c3",
+"a6bad5ccbb82",
 "2026-12-01"
 ],
 "/cluster/k1726-toroidal-charts-blow-ups-and-boundary-divisors-over-cm/":[
@@ -7082,7 +7082,7 @@
 "2026-11-26"
 ],
 "/cluster/k1744-rational-models-theta-systems-and-siegel-toroidal-charts/":[
-"237146b4e5d6",
+"3741420fb8c1",
 "2026-12-01"
 ],
 "/cluster/k1745-labelled-theta-points-and-galois-action-on-unitary/":[
@@ -7102,7 +7102,7 @@
 "2026-11-26"
 ],
 "/cluster/k1749-charts-and-compactification-statements-for-siegel-families/":[
-"2fe423639f0a",
+"82a6d8594efa",
 "2026-12-01"
 ],
 "/cluster/k1750-galois-fraction-fields-and-torus-characters-on-stalks/":[
@@ -7174,7 +7174,7 @@
 "2026-11-26"
 ],
 "/cluster/k1767-uniformisation-uniqueness-rosati-and-abelian-part/":[
-"328a757e1957",
+"4a4c968c8b04",
 "2026-12-01"
 ],
 "/cluster/k1768-thickened-torus-extensions-and-uniqueness-of-uniformisation/":[
@@ -7346,7 +7346,7 @@
 "2026-11-26"
 ],
 "/cluster/k1810-degeneration-data-toroidal-charts-and-torsion-point/":[
-"d3cee8fd4e09",
+"db184f490464",
 "2026-12-01"
 ],
 "/cluster/k1811-theta-terms-integrality-and-separation-of-abelian-parts/":[
@@ -7846,7 +7846,7 @@
 "2026-11-29"
 ],
 "/cluster/k1935-grothendieck-messing-deformation-and-crystalline-duality/":[
-"762d02d344fc",
+"eef8fceec6df",
 "2026-12-01"
 ],
 "/cluster/k1936-crystalline-cocycles-on-points-and-the-hodge-filtration/":[
@@ -7854,7 +7854,7 @@
 "2026-11-26"
 ],
 "/cluster/k1937-abelian-de-rham-crystalline-lift-and-gauss-manin-statements/":[
-"f7d71d775b5c",
+"94a135a4c409",
 "2026-12-01"
 ],
 "/cluster/k1938-cocycles-at-dual-number-points-hodge-filtrations-are/":[
@@ -7870,7 +7870,7 @@
 "2026-11-26"
 ],
 "/cluster/k1941-harris-taylor-integral-models-first-order-points-and/":[
-"b4a763a25520",
+"cd3dc6a26ecc",
 "2026-12-01"
 ],
 "/cluster/k1942-frobenius-and-hodge-filtration-on-abelian-schemes-in/":[
@@ -7890,7 +7890,7 @@
 "2026-11-26"
 ],
 "/cluster/k1946-log-kodaira-spencer-on-toroidal-models-jets-and-charts/":[
-"a733efcb8316",
+"59f38f274492",
 "2026-12-01"
 ],
 "/cluster/k1947-abelian-varieties-flatness-degree-of-isogenies-and-kernel/":[
@@ -7926,7 +7926,7 @@
 "2026-11-26"
 ],
 "/cluster/k1955-toroidal-compactification-charts-and-log-vector-fields/":[
-"0d4b7e1ca334",
+"038c1933c775",
 "2026-12-01"
 ],
 "/cluster/k1956-cech-kodaira-spencer-class-and-dual-number-deformations-of/":[
@@ -8188,7 +8188,7 @@
 "2026-11-26"
 ],
 "/cluster/k2016-third-place-series-theta-data-and-galois-preconditions/":[
-"88d4c6365208",
+"1e8e1a44688b",
 "2026-12-01"
 ],
 "/cluster/k2017-bad-places-levels-and-trivial-stabilisers-for-twisted-forms/":[
@@ -8200,7 +8200,7 @@
 "2026-11-29"
 ],
 "/cluster/k2019-local-reciprocity-laws-weil-deligne-speh-and-satake/":[
-"24fcde282e2e",
+"f069260fc41a",
 "2026-12-01"
 ],
 "/cluster/k2020-character-grids-and-enlarged-base-descent/":[
@@ -9080,7 +9080,7 @@
 "2026-11-29"
 ],
 "/cluster/k2236-finite-discrete-families-and-the-final-base-change-assembly/":[
-"258def06c1bd",
+"fe9e6918971d",
 "2026-12-01"
 ],
 "/cluster/k2237-local-trace-and-match-claims-for-blocks-of-hecke-operators/":[
@@ -9152,7 +9152,7 @@
 "2026-11-29"
 ],
 "/cluster/k2254-flag-covers-charts-and-a-bundle-of-published-hypotheses/":[
-"0cb2ae3dbc4f",
+"5c163133add9",
 "2026-12-01"
 ],
 "/cluster/k2255-bad-place-counting-whittaker-data-and-twisted/":[
@@ -9794,7 +9794,7 @@
 "2026-11-29"
 ],
 "/cluster/k2404-local-langlands-for-gl-n-tempered-parameters-uniqueness-and/":[
-"0a19574f5c9a",
+"9d91563ace9b",
 "2026-12-01"
 ],
 "/cluster/k2404-local-langlands-for-gl-n-tempered-parameters-uniqueness-and/lean/":[
@@ -9820,7 +9820,7 @@
 "2026-11-30"
 ],
 "/cluster/k2409-potentially-semistable-galois-representations-conjugation/":[
-"caf1a5a7a78f",
+"e625c80d03ee",
 "2026-12-01"
 ],
 "/cluster/k2410-galois-representations-of-polarised-cuspidal-representations/":[
@@ -10036,7 +10036,7 @@
 "2026-11-29"
 ],
 "/cluster/k2463-final-assembly-grh-for-dirichlet-l-functions-then-the/":[
-"b271be495b3a",
+"f5410094d66c",
 "2026-12-01"
 ],
 "/cluster/k2463-final-assembly-grh-for-dirichlet-l-functions-then-the/lean/":[
@@ -10366,7 +10366,7 @@
 "2026-11-29"
 ],
 "/cluster/k2544-doubling-method-and-theta-lift-inner-products-with-named/":[
-"ae2fb32b1f37",
+"216d4cde7b23",
 "2026-12-01"
 ],
 "/cluster/k2545-witt-towers-and-regularised-integrals-in-the-doubling-method/":[
@@ -10414,7 +10414,7 @@
 "2026-11-26"
 ],
 "/cluster/k2556-schwartz-functions-theta-orbits-and-the-weil-siegel-formula/":[
-"303df669f4f0",
+"5a37e51d0cc7",
 "2026-12-01"
 ],
 "/cluster/k2557-gaussian-laws-and-holomorphic-continuation-for-the-weil/":[
@@ -10430,7 +10430,7 @@
 "2026-11-29"
 ],
 "/cluster/k2560-doubling-siegel-weil-sections-and-shifted-characters-in/":[
-"c30c958b3e2d",
+"2aedc4885072",
 "2026-12-01"
 ],
 "/cluster/k2561-local-gaussian-laws-vanishing-argument-and-eisenstein/":[
@@ -10438,7 +10438,7 @@
 "2026-11-26"
 ],
 "/cluster/k2562-core-siegel-weil-statements-weil-siegel-formula-theta/":[
-"91b602401774",
+"cc3bb94bd4c9",
 "2026-12-01"
 ],
 "/cluster/k2563-fourier-jacobi-expansion-polar-part-and-hermitian-normal/":[
@@ -16628,7 +16628,7 @@
 "ea983b2c4d25"
 ],
 "data:":[
-"613751645d41",
+"d43d2b513f41",
 "2026-12-01"
 ]
 }
