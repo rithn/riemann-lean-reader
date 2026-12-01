@@ -5,6 +5,7 @@
 
 - date: 2026-12-01
   title: A compact-edition run, an audit and answers on separate results
+  published_at: 2026-12-01T18:27:31Z
   items:
     - "Status, How we know and Timeline add Molnár’s reported sandboxed paranoid Comparator run on the compact edition. His logs record seven accepting checker invocations, including nanoda twice."
     - "How we know adds Schiller’s source build and dependency audit of the original archive; he did not reproduce independent kernel verification and does not call his audit a certification."
