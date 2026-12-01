@@ -1494,6 +1494,8 @@ SHELL_F, _ = version_asset('explorer-shell.js')
 SERNAU_F, _ = version_asset('sernau.js')
 SERNAU_CSS_F, _ = version_asset('sernau.css')
 SERNAU_MAP_F, _ = version_asset('explorer-sernau-map.js')
+PHONE_REACTIONS_CSS_F, _ = version_asset('phone-reactions.css')
+PHONE_REACTIONS_F, _ = version_asset('phone-reactions.js')
 LEAN_READER_F = version_asset('lean-reader.js')[0] if (Path(OUT) / 'lean-reader.js').exists() else None
 
 # Sibling producers run against the staged output.
@@ -1769,6 +1771,13 @@ def mark_nav(t, path):
         t = t.replace(f'<a href="{href}" data-nav="{nk}">', f'<a href="{href}" data-nav="{nk}" class="on" aria-current="page">', 1)
     return t
 
+def phone_reactions_tags():
+    # Phone only (research/plans/mobile-pages/content/reactions/): 2-line press summaries and the band behind the top bar.
+    # The script is synchronous right after the list, so it runs before first paint; it exits above 600 px.
+    return (f'\n<link rel="stylesheet" href="{PHONE_REACTIONS_CSS_F}" media="(max-width: 600px)">',
+            f'\n<script src="{PHONE_REACTIONS_F}"></script>')
+
+
 def press_doc(path, title, desc, body, page_head, styles, status, footer, map_url):
     # Reuse the common head and topbar. Submit site search to the map, which owns its results.
     frame = TPL.split('</header>', 1)[0] + '</header>'
@@ -1781,6 +1790,8 @@ def press_doc(path, title, desc, body, page_head, styles, status, footer, map_ur
     script = (Path(HERE) / 'press.js').read_text(encoding='utf-8')
     footer = re.sub(r'(?m)^[ \t]+$', '', footer)
     frame = mark_nav(frame, path)
+    phone_css, phone_js = phone_reactions_tags()
+    styles += phone_css
     menu_button, site_menu = press_site_menu()
     frame = frame.replace('</header>', '</header>\n' + site_menu.rstrip('\n'), 1)
     return (fill_slots(frame, title=H(title, quote=False), description=HA(desc), head=page_head,
@@ -1788,7 +1799,7 @@ def press_doc(path, title, desc, body, page_head, styles, status, footer, map_ur
                        skip_target='#press-main', skip_text='Skip to content', map='',
                        search_placeholder='Search clusters, concepts, Lean files…', status_chip=status,
                        map_menu_button=menu_button)
-            + f'\n<main id="press-main" tabindex="-1">{body}</main>\n{footer}\n<script>\n{script}</script>\n</body>\n</html>\n')
+            + f'\n<main id="press-main" tabindex="-1">{body}</main>{phone_js}\n{footer}\n<script>\n{script}</script>\n</body>\n</html>\n')
 
 
 def site_menu_markup(readable, list_url, route_url, edition=''):
