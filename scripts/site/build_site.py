@@ -1494,6 +1494,14 @@ SHELL_F, _ = version_asset('explorer-shell.js')
 SERNAU_F, _ = version_asset('sernau.js')
 SERNAU_CSS_F, _ = version_asset('sernau.css')
 SERNAU_MAP_F, _ = version_asset('explorer-sernau-map.js')
+# ---------- phone: guides hub (research/plans/mobile-pages/content/guides-hub/). Phone-only CSS and a synchronous script
+# placed right after the /guides/ content, so it runs before first paint.
+PHONE_HUB_CSS_F, _ = version_asset('phone-hub.css')
+PHONE_HUB_JS_F, _ = version_asset('phone-hub.js')
+def phone_hub_assets(path):
+    if path != '/guides/':
+        return '', ''
+    return f'\n<link rel="stylesheet" href="{PHONE_HUB_CSS_F}">', f'\n<script src="{PHONE_HUB_JS_F}"></script>'
 LEAN_READER_F = version_asset('lean-reader.js')[0] if (Path(OUT) / 'lean-reader.js').exists() else None
 
 # Sibling producers run against the staged output.
@@ -2016,6 +2024,10 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
         for key in ('dependency', 'map', 'src'):
             if key in entry:
                 page_head += f'<link rel="preload" as="script" href="{H(entry[key])}">\n'
+    hub_css, hub_js = phone_hub_assets(path)
+    styles += hub_css
+    if overlay:
+        body += hub_js
     t = fill_slots(
         TPL.replace('  @PANEL_HEADING@\n', '') if view == 'read' else TPL,
         title=H(title, quote=False), description=HA(desc), head=page_head, styles=styles,
