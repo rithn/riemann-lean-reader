@@ -2237,8 +2237,7 @@ entries:
   date_precision: day
   date_verified: true
   description: "Clay's president on the Millennium Prize rules, Lean certificates and credit for AI-assisted work."
-  description_status: draft  # Pending audio check before release (A2).
-  # Pending audio check: captions give "a lean certificate is not enough because the rules don't talk about a lean certificate".
+  description_status: final
   url: https://www.youtube.com/watch?v=pPIfPh8VCcI
   image: {file: null, source_url: null, licence: null, credit: null, kind: null}
   added: '2026-12-01'

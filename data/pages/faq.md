@@ -192,7 +192,7 @@ Source: [Carneiro, *The Type Theory of Lean*](https://github.com/digama0/lean-ty
 
 The Clay Mathematics Institute's rules for the Millennium Prizes say a proposed solution must be published in a qualifying outlet. At least two years must pass after publication, and the solution must have received general acceptance in the global mathematics community. Alpöge released his proof on 20 Nov 2026.
 
-The published rules do not mention AI, and under §3 the Institute alone interprets them. On 30 Nov 2026 Clay’s president Martin Bridson said in a Numberphile interview that the rules were drafted “in a pre AI age” and will still be followed, that “a lean certificate is not enough because the rules don’t talk about a lean certificate”, and that how to credit AI-assisted solutions “hasn’t yet been decided”.
+The published rules do not mention AI, and under §3 the Institute alone interprets them. On 30 Nov 2026 Clay’s president Martin Bridson said in a Numberphile interview that the rules were drafted “in a pre-AI age” and will still be followed, that “a Lean certificate is not enough because the rules don’t talk about a Lean certificate”, but that a Lean certificate has something to say about correctness, and that how to credit AI-assisted solutions “hasn’t yet been decided”.
 
 Source: [Clay Mathematics Institute rules](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf), [Numberphile](https://www.youtube.com/watch?v=pPIfPh8VCcI)
 
