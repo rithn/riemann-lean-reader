@@ -1508,6 +1508,18 @@ def phone_about_assets(path):
         return '', ''
     return (f'<link rel="stylesheet" href="{PHONE_ABOUT_CSS_F}" media="(max-width: 600px)">\n',
             f'<script src="{PHONE_ABOUT_JS_F}"></script>')
+# ---------- phone: per-page layouts (research/plans/mobile-pages/content/<page>/). phone-<name>.css and .js sit next to
+# style.css; the CSS is all inside a phone media query and the script runs right after the page content (synchronous,
+# before first paint), so desktop and tablet are unchanged.
+PHONE_PAGES = {'/status/': 'status'}
+PHONE_ASSETS = {name: (version_asset(f'phone-{name}.css')[0], version_asset(f'phone-{name}.js')[0])
+                for name in set(PHONE_PAGES.values())}
+def phone_page_assets(path, styles, body):
+    if path not in PHONE_PAGES:
+        return styles, body
+    css, js = PHONE_ASSETS[PHONE_PAGES[path]]
+    return (styles + f'\n<link rel="stylesheet" href="{css}" media="(max-width: 600px)">',
+            body + f'<script src="{js}"></script>')
 
 # Sibling producers run against the staged output.
 from explorer_views import GUIDE_PRESENTATION, RESULT_ROW, breadcrumbs, guide_presentation, map_overview, route_intro, stats_row
@@ -1973,6 +1985,7 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
             attributes['data-file-groups'] = ' '.join(group['id'] for group in sernau_data['groups'])
     body_attributes = ' '.join(f'{key}="{H(value)}"' for key, value in attributes.items())
     styles = f'<link rel="stylesheet" href="{CSS_F}">'
+    styles, body = phone_page_assets(path, styles, body)
     viewport = '<canvas id="sky" aria-label="Map of clusters"></canvas>'
     if readable:
         styles += f'\n<link rel="stylesheet" href="{SERNAU_CSS_F}">'
