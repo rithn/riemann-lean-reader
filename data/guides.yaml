@@ -381,6 +381,10 @@ guides:
     licence: CC BY 4.0
     licence_note: 'LICENSE file and README: covers the manuscript, documentation and audit reports. The Lean archive is not covered.'
     host_copy: true
+    reading: |
+      ## Newer manuscript
+
+      The author's [293-page manuscript at commit ab28e823](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/ab28e8239624fc2fc90ad51d4e6d4cf327f13041/manuscript/main.pdf) (1 Dec 2026) is newer than the 297-page manuscript this page maps and hosts. We have not remapped it: the map citations and our copy stay on the 297-page manuscript.
     versions:
     - version: RH_Route_Notes (66 pages)
       date: '2026-11-21'
@@ -2633,7 +2637,6 @@ hub_guides:
 
       The page names no edition and cites no Lean file or line, so the Explorer does not map it to any part of the proof. It is a personal summary, not a verification and not a check of the Lean code. This page records the version of 29 November 2026; the author edits it in place and says more detail will go into his wiki. For a longer account of the same chain of theta lifts (written with Claude), see [Dixit’s account](/guides/dixit/); to follow the Lean argument itself, use the Explorer’s [route through the original archive](/route/).
     links:
-      - {title: "Blog post, 29 Nov 2026 version", url: "https://nihargargava.com/wiki/diary/2026-11-28.html"}
       - {title: "Author’s wiki landing page", url: "https://nihargargava.com/wiki/rh_proof.html"}
       - {title: "Background: Weil representation for unitary groups", url: "https://nihargargava.com/wiki/weil_unit.html"}
       - {title: "Author’s home page", url: "https://nihargargava.com/"}
