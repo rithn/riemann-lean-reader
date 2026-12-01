@@ -1933,6 +1933,44 @@ def press_site_menu():
     return button, menu
 # ===== end phone: reading pages =====
 
+# ===== phone: /faq/ (phone-faq.css, phone-faq.js) =====
+# Desktop is unchanged: the questions get q-<slug> ids, and a jump index (hidden attribute, lifted only by phone-faq.css)
+# sits after the first answer, listing the questions in the phone order that phone-faq.js moves them into.
+PHONE_FAQ_CSS_F, _ = version_asset('phone-faq.css')
+PHONE_FAQ_JS_F, _ = version_asset('phone-faq.js')
+PHONE_FAQ_TOP = ['What is the Riemann hypothesis?', 'Did AI solve the Riemann hypothesis?', 'Is there a prize?',
+                 'How long is the proof?', 'Can I check the proof myself?']
+
+def phone_faq(body, styles):
+    art = body.index('<article class="evidence-article">')
+    end = body.index('</article>', art)
+    heads = []   # the question headings outside any <details>
+    for m in re.finditer(r'<h3(?: id="([^"]+)")?>(.*?)</h3>', body[art:end]):
+        before = body[art:art + m.start()]
+        if before.count('<details') == before.count('</details>'):
+            heads.append((art + m.start(), art + m.end(), m[1], _html.unescape(_phone_plain(m[2]))))
+    used = set(re.findall(r'id="([^"]+)"', body))
+    out, last, rows = [], 0, []
+    for start, stop, hid, text in heads:
+        if not hid:
+            hid = 'q-' + re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()).strip('-')[:48].strip('-')
+            assert hid not in used, f'/faq/: duplicate question id {hid}'
+            used.add(hid)
+            out += [body[last:start], f'<h3 id="{hid}">', body[start + 4:stop]]
+            last = stop
+        rows.append((hid, text))
+    out.append(body[last:])
+    body = ''.join(out)
+    top = [next(r for r in rows if r[1] == t) for t in PHONE_FAQ_TOP]
+    order = [rows[0], *top, *(r for r in rows[1:] if r not in top)]
+    index = (f'<details class="article-detail pf-index" hidden><summary>All {len(rows)} questions</summary><ol>'
+             + ''.join(f'<li><a href="#{hid}">{H(text)}</a></li>' for hid, text in order) + '</ol></details>\n')
+    second = body.index(f'<h3 id="{rows[1][0]}">')
+    body = body[:second] + index + body[second:]
+    body = body.replace('</article>', f'</article><script src="{PHONE_FAQ_JS_F}"></script>', 1)
+    return body, styles + f'\n<link rel="stylesheet" href="{PHONE_FAQ_CSS_F}">'
+# ===== end phone: /faq/ =====
+
 
 def mobile_map_markup(status):
     theorem = next(t for t in sernau_data['theorems'] if t['name'] == 'riemannHypothesis')
@@ -2010,6 +2048,8 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
     panel_heading = switch if not overlay else ''
     if overlay and path in PHONE_READING:
         body = phone_reading_header(path, body)
+    if overlay and path == '/faq/':
+        body, styles = phone_faq(body, styles)
     if overlay:
         body = switch + body
     phone_about_head, phone_about_tail = phone_about_assets(path)
