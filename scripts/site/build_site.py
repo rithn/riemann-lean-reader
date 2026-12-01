@@ -1496,6 +1496,17 @@ SERNAU_CSS_F, _ = version_asset('sernau.css')
 SERNAU_MAP_F, _ = version_asset('explorer-sernau-map.js')
 LEAN_READER_F = version_asset('lean-reader.js')[0] if (Path(OUT) / 'lean-reader.js').exists() else None
 
+# ---------- phone: /about/ and /timeline/ (research/plans/mobile-pages/content/about/ and timeline/)
+PHONE_ABOUT_CSS_F, _ = version_asset('phone-about.css')
+PHONE_ABOUT_JS_F, _ = version_asset('phone-about.js')
+def phone_about_assets(path):
+    """Phone-only stylesheet for the head and a synchronous script for the end of the page content, so the folds and
+    merged lines are in place before first paint. Other pages get nothing."""
+    if path not in ('/about/', '/timeline/'):
+        return '', ''
+    return (f'<link rel="stylesheet" href="{PHONE_ABOUT_CSS_F}" media="(max-width: 600px)">\n',
+            f'<script src="{PHONE_ABOUT_JS_F}"></script>')
+
 # Sibling producers run against the staged output.
 from explorer_views import GUIDE_PRESENTATION, RESULT_ROW, breadcrumbs, guide_presentation, map_overview, route_intro, stats_row
 from sernau_data import build_sernau_data
@@ -1977,6 +1988,9 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
         body = phone_reading_header(path, body)
     if overlay:
         body = switch + body
+    phone_about_head, phone_about_tail = phone_about_assets(path)
+    page_head += phone_about_head
+    body += phone_about_tail
     if readable and view != 'map':
         body = f'<main id="main" class="sr-main">{body}</main>'
     footer = fill_slots(FOOTER_TPL, list=list_url, route=route_url,
