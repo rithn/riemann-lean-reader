@@ -413,6 +413,7 @@ guides:
       commit: 9eefc08b0819728d4dd2ef0568b49a61251af111
       local: research/guides/sources/adriazola-reconstruction/repo-9eefc08/manuscript/main.pdf
       md5: 1cd1e5cb930997d391b8681e4a460192
+      keep_hosted: true
       sha256: 3a74db3e6204cc9e36c9d6289082ad6f303a8486f3746670f4bfdacfad0ee55e
       note: Section 17.4.3 follows the original cohomological argument for K1. Section 18.7 traces one family through the estimates to the final deduction and records remaining checks.
     - version: v2026-11-28
