@@ -2293,7 +2293,7 @@ entries:
   source: WELT
   date: '2026-12-01'
   date_precision: day
-  date_verified: false  # Publisher metadata conflicts with the earlier sighting; confirm publication history.
+  date_verified: true  # Publisher embedded datePublished: 2026-12-01T14:30:43Z.
   description: 'Buzzard discusses the proof and security, calls the 250,000-page figure a joke and the result a dream come true. Translated from German.'
   description_status: final
   url: https://www.welt.de/wissenschaft/article6b093ec43902428a0b42929a/mathematik-riemannsche-vermutung-wie-lange-sind-unsere-bankkonten-noch-sicher.html
