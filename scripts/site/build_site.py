@@ -1503,7 +1503,7 @@ PHONE_HUB_JS_F, _ = version_asset('phone-hub.js')
 def phone_hub_assets(path):
     if path != '/guides/':
         return '', ''
-    return f'\n<link rel="stylesheet" href="{PHONE_HUB_CSS_F}">', f'\n<script src="{PHONE_HUB_JS_F}"></script>'
+    return f'\n<link rel="stylesheet" href="{PHONE_HUB_CSS_F}" media="(max-width: 600px)">', f'\n<script src="{PHONE_HUB_JS_F}"></script>'
 LEAN_READER_F = version_asset('lean-reader.js')[0] if (Path(OUT) / 'lean-reader.js').exists() else None
 
 # ---------- phone: /about/ and /timeline/ (research/plans/mobile-pages/content/about/ and timeline/)
@@ -1748,6 +1748,13 @@ def head(path, title, desc, lds, md=True, img=None):
             f'<meta name="twitter:title" content="{t}">\n<meta name="twitter:description" content="{d}">\n'
             f'<meta name="twitter:image" content="{H(img)}">\n')
 SHARE_RE = re.compile(r'<p class="sharebar" data-share-slot></p>|<span class="gshare" data-share-slot></span>| <span class="report">.*?</span>')
+# the phone-only guide markup is left out of the lastmod hash, so adding or changing it does not move the guides' dates
+PHONE_GUIDE_RE = re.compile(r'<link rel="stylesheet" href="[^"]*phone-guide[^"]*" media="\(max-width: 600px\)">'
+                            r'|<script src="[^"]*phone-guide[^"]*"></script>|<p class="gmeta-m" hidden aria-hidden="true">.*?</p>')
+GFACT_PHONE_RE = re.compile(r'<li data-k="[^"]*"><span class="gfk">(.*?)</span><span class="gfv">(.*?)</span></li>', re.S)
+def phone_lastmod_strip(body):
+    return GFACT_PHONE_RE.sub(r'<li>\1\2</li>', PHONE_GUIDE_RE.sub('', body))
+
 SHARE_SLOT = '<p class="sharebar" data-share-slot></p>'
 G_SHARE_SLOT = '<span class="gshare" data-share-slot></span>'   # guide pages: the Share button in the row of actions
 NEWSLETTER_URL = 'https://replace-with-your-substack.invalid'
@@ -1900,16 +1907,14 @@ def phone_reading_header(path, body):
     if path == '/status/':
         extra_top = '<p class="rp-what" hidden>Where the 2026 Lean proof stands, checked against its sources.</p>'
         summary = summary.replace('">', '"><span class="rp-sa" hidden>Short answer · verified</span>', 1)
-        summary = re.sub(r'</strong>(.+)</p>$', r'</strong><span class="rp-srcs">\1</span></p>', summary, flags=re.S)
+        summary = re.sub(r'</strong>((?:(?!</strong>).)+)</p>$', r'</strong><span class="rp-srcs">\1</span></p>', summary, flags=re.S)
         changed = re.search(r'<h2>What changed</h2>\s*<ul>\s*<li>\s*<p><strong>([^<]*)</strong>', body)
         if changed:
             body = body.replace('<h2>What changed</h2>', '<h2 id="what-changed">What changed</h2>', 1)
             extra_end = f'<a class="rp-button rp-gold" href="#what-changed" hidden>What changed · {_phone_day(changed[1])} ›</a>'
         body = body.replace('<p><em>Last updated', '<p class="rp-lu"><em>Last updated', 1)
     if path == '/timeline/':
-        extra_end = phone_timeline_extras(body)
-        body = re.sub(r'<li>(<strong>[^<]*</strong>(?:(?!<li>).)*</li>\s*</ul>\s*<p>For coverage)',
-                      r'<li id="latest-entry">\1', body, count=1, flags=re.S)
+        extra_end, body = phone_timeline_extras(body)
         body = body.replace('<p>For the current state, see', '<p class="rp-seestatus">For the current state, see', 1)
     by = re.sub(r' · Updated (<time[^>]*>[^<]*</time>)', r'<span class="rp-bydate"> · Updated \1</span>', g['by'] or '', count=1)
     head = (eb + f'<h1>{g["h1"]}</h1>' + extra_top + by + (g['asof'] or '') + (g['share'] or '')
@@ -1917,21 +1922,32 @@ def phone_reading_header(path, body):
     m = PHONE_HEAD_RE.search(body)
     return body[:m.start()] + f'<div class="rp-head">{head}</div>' + body[m.end():]
 
+LATEST_RE = r'<li>(<strong>([^<]*?)\.?</strong>((?:(?!<li>).)*?)</li>\s*</ul>\s*<p>For coverage)'
 def phone_timeline_extras(body):
-    items = re.findall(r'<li><strong>([^<]*)\.</strong>((?:(?!<li>).)*?)</li>', body, re.S)
-    when, text = items[-1]
-    text = re.sub(r'(?:\s*<a [^>]*>[^<]*</a>\s*·?)+\s*$', '', text)   # the trailing source links
-    chips = []
+    """The Latest card, status button and day chips; the Latest card and the latest-entry id come from the same entry."""
+    m = re.search(LATEST_RE, body, re.S)
+    if not m:
+        print('WARNING phone timeline: no latest entry found; leaving out the phone extras')
+        return '', body
+    body = body[:m.start()] + '<li id="latest-entry">' + m[1] + body[m.end():]
+    when, text = _html.unescape(m[2]), m[3]
+    text = _html.unescape(_phone_plain(re.sub(r'(?:\s*<a [^>]*>[^<]*</a>\s*·?)+\s*$', '', text)))   # the trailing source links
+    background, year, days = [], [], []
     for hid, label in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body):
-        if hid in ('share-heading', 'embed-heading', 'cite-heading'):
+        if hid in ('share-heading', 'embed-heading', 'cite-heading', 'what-changed'):
             continue
-        name = 'Background' if hid == 'background' else _phone_day(label) or ('Aug–Nov' if hid == 'before-the-proof' else _phone_plain(label))
-        chips.append(f'<a href="#{hid}">{H(name)}</a>')
-    chips = chips[2:][::-1] + chips[1:2] + chips[:1]   # the days newest first, then the year so far, then Background
+        day = _phone_day(label)
+        if hid == 'background':
+            background.append(f'<a href="#{hid}">Background</a>')
+        elif day:
+            days.append(f'<a href="#{hid}">{H(day)}</a>')
+        else:
+            year.append(f'<a href="#{hid}">{H("Aug–Nov" if hid == "before-the-proof" else _html.unescape(_phone_plain(label)))}</a>')
+    chips = days[::-1] + year + background   # the days newest first, then the year so far, then Background
     return (f'<a class="rp-latest" href="#latest-entry" hidden><span class="rp-when">Latest · {H(when)}</span>'
-            f'<span class="rp-text">{H(_phone_plain(text))}</span></a>'
+            f'<span class="rp-text">{H(text)}</span></a>'
             '<a class="rp-button rp-ok" href="/status/" hidden>✓ Current status ›</a>'
-            f'<div class="rp-jump" role="navigation" aria-label="Jump to a day" hidden><p>Jump to a day</p>{"".join(chips)}</div>')
+            f'<div class="rp-jump" role="navigation" aria-label="Jump to a day" hidden><p>Jump to a day</p>{"".join(chips)}</div>'), body
 
 def press_site_menu():
     # The press pages have no explorer shell: a menu with the edition maps and the site sections (press.js opens it).
@@ -1969,14 +1985,20 @@ def phone_faq(body, styles):
         rows.append((hid, text))
     out.append(body[last:])
     body = ''.join(out)
-    top = [next(r for r in rows if r[1] == t) for t in PHONE_FAQ_TOP]
+    top = []
+    for t in PHONE_FAQ_TOP:
+        r = next((r for r in rows if r[1] == t), None)
+        if r is None:
+            print(f'WARNING /faq/ phone order: no question titled {t!r} (reworded?); leaving it out of the top questions')
+        else:
+            top.append(r)
     order = [rows[0], *top, *(r for r in rows[1:] if r not in top)]
     index = (f'<details class="article-detail pf-index" hidden><summary>All {len(rows)} questions</summary><ol>'
              + ''.join(f'<li><a href="#{hid}">{H(text)}</a></li>' for hid, text in order) + '</ol></details>\n')
     second = body.index(f'<h3 id="{rows[1][0]}">')
     body = body[:second] + index + body[second:]
     body = body.replace('</article>', f'</article><script src="{PHONE_FAQ_JS_F}"></script>', 1)
-    return body, styles + f'\n<link rel="stylesheet" href="{PHONE_FAQ_CSS_F}">'
+    return body, styles + f'\n<link rel="stylesheet" href="{PHONE_FAQ_CSS_F}" media="(max-width: 600px)">'
 # ===== end phone: /faq/ =====
 
 
@@ -2138,7 +2160,7 @@ def page(path, title, desc, route, body, lds=(), priority=.5, md=None, img=None,
             assert fm, msg
             print('WARNING (reviewed page metadata):', msg)
 
-    date = lastmod(path, title, desc, SHARE_RE.sub('', body), mirror=md)
+    date = lastmod(path, title, desc, phone_lastmod_strip(SHARE_RE.sub('', body)), mirror=md)
     body = body.replace('{{UPDATED}}', date)
     # Use the existing content revision date for the byline, sitemap and Article.
     if path in BYLINED_PAGES:
