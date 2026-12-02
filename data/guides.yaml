@@ -1756,6 +1756,7 @@ related_guides:
     ye-yu: Ye Yu’s AI-generated exposition
     bolan: Bolan’s 436-page manuscript on the proof
     tamnd: Tam Nguyen Duc’s earlier written proof of the original archive
+    baiying-liu-sernau: Liu’s written proof on arXiv, without the Lean files
   tamnd:
     grh-lean-handbook: Tam Nguyen Duc’s GRH Lean Handbook for the readable edition
   ye-yu:
@@ -1786,10 +1787,14 @@ related_guides:
     rh-lean-roadmap: The 1,687-page roadmap organized by Jizhou Guo
   jin-compact:
     chojecki-sernau: Chojecki’s exposition of the compact edition
+    baiying-liu-sernau: Liu’s written proof on arXiv, without the Lean files
   chojecki-sernau:
     chojecki: Chojecki’s exposition of the original archive
     jin-compact: Jin’s manuscript from the compact edition
     naskrecki-sernau: Naskręcki’s compact-edition write-up
+  baiying-liu-sernau:
+    jin-compact: Jin’s written proof of the compact edition
+    grh-lean-handbook: The GRH Lean Handbook
   gargava:
     dixit: Dixit’s human-readable account of the theta-lift chain
   dixit:
@@ -2640,3 +2645,65 @@ hub_guides:
       - {title: "Author’s wiki landing page", url: "https://nihargargava.com/wiki/rh_proof.html"}
       - {title: "Background: Weil representation for unitary groups", url: "https://nihargargava.com/wiki/weil_unit.html"}
       - {title: "Author’s home page", url: "https://nihargargava.com/"}
+
+  - id: liu-written-proof
+    slug: baiying-liu-sernau
+    page: true
+    trust_tier: 1
+    tier_note: Associate professor of mathematics at Purdue University (his Purdue home page and faculty profile, read 2 Dec 2026), counted as a university faculty member under tier 1.
+    edition: readable
+    byline: Baiying Liu (Purdue University)
+    author:
+      name: Baiying Liu
+      name_source: https://arxiv.org/abs/2611.38136v1
+      home: https://www.math.purdue.edu/~liu2053/
+      role: Associate professor, Department of Mathematics, Purdue University
+      role_source: https://www.math.purdue.edu/~liu2053/
+      order_group: 1
+    title: On a complete written proof of the Riemann Hypothesis
+    url: https://arxiv.org/abs/2611.38136v1
+    source_label: arXiv v1
+    date: '2026-11-27'
+    retrieved: '2026-12-02'
+    language: English
+    format: pdf
+    status: explains
+    licence: arXiv non-exclusive licence
+    licence_note: The arXiv abstract page links the arXiv.org perpetual, non-exclusive licence to distribute (arxiv.org/licenses/nonexclusive-distrib/1.0/); it is not a Creative Commons licence. The Hexagon record of the same text says CC BY 4.0. Not hosted here.
+    versions:
+      - version: '1'
+        date: '2026-11-27'
+        url: https://arxiv.org/abs/2611.38136v1
+        file_url: https://arxiv.org/pdf/2611.38136v1
+        local: research/guides/sources/liu-written-proof/2611.38136v1.pdf
+        pages: 603
+        sha256: b2a90132ccaeeb8aafae588fdfd5996c6ffc5b6d84170dffca4b37ebc83677a1
+        md5: bc3542b5f2215bcd10b3852fcfedf2b8
+        note: 'arXiv v1, submitted Fri 27 Nov 2026 18:52:49 UTC (721 KB on the abstract page); PDF 3,448,525 bytes, Last-Modified Tue 1 Dec 2026 01:11:15 GMT. The same text is Hexagon 2611.01134v1 with a one-page Hexagon cover (604 pages). arXiv v2 of 1 Dec 2026 18:50:33 UTC is a different file (698 pages, the Dirichlet GRH paper), not read here.'
+    ai_statement:
+      kind: assisted
+      quote: OpenAI Codex (GPT 6.2 Sol, Astra, Medium-Ultra) and Anthropic Claude (Opus 5.5 Medium) assisted with drafting, checking references, reasoning, and auditing.
+      url: https://arxiv.org/pdf/2611.38136v1 (page 12, "Acknowledgments")
+      also:
+        - quote: A mix of human-written and AI-generated text
+          url: https://hexagonmath.org/2611.01134v1 (label on the Hexagon record of the same text)
+        - quote: 'Human understanding: some parts'
+          url: https://hexagonmath.org/2611.01134v1 (label on the Hexagon record of the same text)
+    ai_note: 'kind assisted rests on the author’s own verb, "assisted with drafting, checking references, reasoning, and auditing" (PDF p. 12; the Hexagon "Provenance statement" repeats it). The Hexagon labels are the author’s tags on the record. Searched the whole v1 text: no statement that the author checked the proofs, no share of AI text, no refereeing statement. Re-read 2 Dec 2026 at arxiv.org and hexagonmath.org.'
+    detail: 'A 603-page written account of the proof, by a Purdue mathematician, that follows Sernau’s shorter arrangement and does not use the Lean files. The author lists Codex and Claude as aids for drafting, references, reasoning and auditing, and Hexagon labels the text "A mix of human-written and AI-generated text. Human understanding: some parts." It is an arXiv preprint; no refereeing or checking of the proofs is stated.'
+    reading: |
+      ## Where to start
+
+      Read the introduction (pages 11 to 12) for the route through the six Parts, then Section 3 (pages 20 to 23) for the outline of Parts I to VI. Section 47 completes the proof. The references start on page 599.
+
+      ## Edition and scope
+
+      The paper cites Sernau’s `grh-lean` repository and Alpöge’s original release without a commit and without Lean names. The author wrote on the Polymath forum on 29 November that his versions were built from the readable version of the short Lean proof. The paper itself names no edition, so this page does not link it to the Explorer’s readable groups or its map.
+
+      The Explorer pins arXiv v1 of 27 November (603 pages). On 1 December the author replaced the arXiv file with a 698-page version titled *On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet L-Functions*, whose acknowledgments add: “The author would like to thank Kaiwen Jin for pointing out an error.” We have not read that version beyond its title page and acknowledgments. The author’s [Hexagon deposit of the Dirichlet GRH paper](https://hexagonmath.org/2611.01218v1) (v1 of 28 November, 698 pages) is a separate record. His [188-page paper on totally real and CM fields](https://hexagonmath.org/2611.01371v3) extends the method and is a new result, not a reading of this proof.
+    links:
+      - {title: "arXiv 2611.38136v1 (PDF, 603 pages)", url: "https://arxiv.org/pdf/2611.38136v1"}
+      - {title: "Acknowledgments with the AI statement, page 12", url: "https://arxiv.org/pdf/2611.38136v1#page=12"}
+      - {title: "Hexagon 2611.01134 (same text, 604 pages with cover)", url: "https://hexagonmath.org/2611.01134v1"}
+      - {title: "Hexagon 2611.01218: Dirichlet GRH (698 pages)", url: "https://hexagonmath.org/2611.01218v1"}
+      - {title: "Hexagon 2611.01371v3: totally real and CM fields (188 pages, new result)", url: "https://hexagonmath.org/2611.01371v3"}
