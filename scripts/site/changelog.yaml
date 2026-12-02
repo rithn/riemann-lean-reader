@@ -3,6 +3,14 @@
 # links for the affected dated passage and supporting sources.
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
+- date: 2026-12-02
+  title: A written proof by a Purdue mathematician added to the reading guides
+  items:
+    - "Guides adds Baiying Liu’s 603-page written proof of the Riemann hypothesis (arXiv v1 of 27 November), which follows Sernau’s shorter arrangement without the Lean files. The author lists Codex and Claude as aids for drafting, references, reasoning and auditing, and no refereeing is stated. On 1 December the arXiv file was replaced by a different paper, so the guide pins v1."
+  links:
+    - label: Liu, a written proof
+      url: /guides/#liu-written-proof
+
 - date: 2026-12-01
   title: A compact-edition run, an audit and answers on separate results
   published_at: 2026-12-01T18:27:31Z

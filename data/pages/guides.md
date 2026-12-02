@@ -10,13 +10,13 @@ target_queries:
   - riemann hypothesis lean proof blueprint
   - who verified the riemann hypothesis proof
   - riemann hypothesis lean proof reading guide
-as_of: "1 Dec 2026"
+as_of: "2 Dec 2026"
 fold_sections: [sernau-reading-help]
 ---
 
 # Guides to the Lean proof of the Riemann hypothesis
 
-*As of 1 Dec 2026. Each guide shows the date of the version we read.*
+*As of 2 Dec 2026. Each guide shows the date of the version we read.*
 
 ## Sernau readable {#sernau-readable}
 
@@ -71,3 +71,4 @@ Post to [@SomTheBuilder](https://x.com/SomTheBuilder) on X with the link. We lis
 - **29 Nov 2026, evening.** Added Vincent Liu’s 497-page exposition *The Rhythm of Primes* and Yutian Li’s 660-page exposition, both written from Sernau’s readable edition and listed on every readable group page they link to, and Nihar Gargava’s two-page summary of the proof (snapshot of 29 November). Updated Rubinstein’s outline to version 1.5.1 (with his longer statement on AI use), Naskręcki’s write-up to edition 34, Nelson’s exercise sheets to the 29 November snapshot and the Guo roadmap to the repository’s v46 (1,687 pages; the Zenodo record is still v45). Added Adriazola’s 73-page manuscript as a companion to his readable-edition guide, and Zero to Riemann Zeros and the Riemann proof map under Other tools. Every list of guides now shows the latest version first.
 
 - **1 Dec 2026.** Added Longteng Wang’s monograph, Dabi Wei’s exposition and Artur Flamandzki’s note; updated Jin’s manuscript and Nelson’s exercise sheets and linked Adriazola’s newer manuscript while keeping its earlier map citations. Added Science Markets under Other tools and a Weil-representation background link to Gargava’s guide.
+- **2 Dec 2026.** Added Baiying Liu’s 603-page written proof of the Riemann hypothesis (arXiv v1 of 27 November), which follows Sernau’s shorter arrangement without the Lean files. The author lists Codex and Claude as aids for drafting, references, reasoning and auditing. Its arXiv file was replaced on 1 December by a different paper, so we pin v1.
