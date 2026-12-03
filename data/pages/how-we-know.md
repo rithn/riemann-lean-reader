@@ -11,7 +11,7 @@ target_queries:
   - claude checked claude riemann proof
   - how does lean verify a proof
   - lean kernel soundness
-as_of: "1 Dec 2026"
+as_of: "3 Dec 2026"
 fold_sections:
   - lean-statements
   - checker-implementations
@@ -151,6 +151,8 @@ The formal check shows the proof is valid. Understanding why it holds is the wor
 - Aaronson: mathematicians "won’t be satisfied with 17 million lines of Lean". ([Aaronson](https://scottaaronson.blog/?p=10344))
 
 The joint statement says it looks forward to "all the activity in the mathematical community that will help explain the new ideas in this proof." Alpöge says he intends to write the argument up. See [status](/status/) and [press](/press/).
+
+On 2 December, Polymath organiser Will Sawin called for human-written statements of key intermediate theorems A, B and C, saying it was too early for a human write-up of the whole proof. [Announcement](https://rh-polymath.zulipchat.com/#narrow/channel/658552-announcements/topic/Next.20steps.3A.20Human-written.20statements)
 
 ## What the map adds {#what-the-map-adds}
 
