@@ -27,7 +27,7 @@ fold_sections:
 
 # Frequently asked questions about the Lean proof of the Riemann hypothesis
 
-*As of 1 Dec 2026. Each answer links to its source. For dates and the latest checks, see [status](/status/).*
+*As of 4 Dec 2026. Each answer links to its source. For dates and the latest checks, see [status](/status/).*
 
 ### Has the Riemann hypothesis been solved?
 
@@ -192,9 +192,9 @@ Source: [Carneiro, *The Type Theory of Lean*](https://github.com/digama0/lean-ty
 
 The Clay Mathematics Institute's rules for the Millennium Prizes say a proposed solution must be published in a qualifying outlet. At least two years must pass after publication, and the solution must have received general acceptance in the global mathematics community. Alpöge released his proof on 20 Nov 2026.
 
-The published rules do not mention AI, and under §3 the Institute alone interprets them. On 30 Nov 2026 Clay’s president Martin Bridson said in a Numberphile interview that the rules were drafted “in a pre-AI age” and will still be followed, that “a Lean certificate is not enough because the rules don’t talk about a Lean certificate”, but that a Lean certificate has something to say about correctness, and that how to credit AI-assisted solutions “hasn’t yet been decided”.
+The published rules do not mention AI, and under §3 the Institute alone interprets them. On 30 Nov 2026 Clay’s president Martin Bridson said in a Numberphile interview that the rules were drafted “in a pre-AI age” and will still be followed, that “a Lean certificate is not enough because the rules don’t talk about a Lean certificate”, but that a Lean certificate has something to say about correctness, and that how to credit AI-assisted solutions “hasn’t yet been decided”. In a 2 December BBC interview, Clay president Martin Bridson discussed credit for an AI-assisted solution.
 
-Source: [Clay Mathematics Institute rules](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf), [Numberphile](https://www.youtube.com/watch?v=pPIfPh8VCcI)
+Source: [Clay Mathematics Institute rules](https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf), [Numberphile](https://www.youtube.com/watch?v=pPIfPh8VCcI), [BBC News](https://www.bbc.com/news/articles/c6wy0pe2g1jdo)
 
 ### What does it mean for cryptography?
 
@@ -218,6 +218,7 @@ No. The proof on this site is Alpöge and Claude’s Lean proof of the Riemann h
 
 - **Axiom Math’s extended RH result?** On 29 November 2026, Axiom Math posted a separate Lean development for Dedekind zeta functions of totally real and CM fields, building on Alpöge and Claude’s method. Its Lean theorems assume three cited theorems as axioms; they do not cover all number fields. [Axiom Math’s repository](https://github.com/AxiomMath/erh-totally-real/tree/c578e9b1b80b7d649bde82eb8f0ff02d176ae301)
 - **OpenAI’s Siegel-zero result?** In October 2026, OpenAI posted a separate paper claiming a uniform bound that excludes Landau–Siegel zeros close to 1 for real Dirichlet L-functions. That is a different statement from placing all nontrivial zeros on the critical line. [OpenAI’s paper](https://github.com/openai/math/blob/main/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf)
+- **Olga Holtz’s note?** Olga Holtz's six-page note gives a conditional route to RH from a stated estimate; the paper says the required arithmetic bound is not derived there. [arXiv](https://arxiv.org/html/2612.03144v1)
 - **The abc conjecture?** This is a different number-theory problem about the prime factors of integers in sums such as a + b = c. In June 2026, mathematician Marcelo Viana wrote that Mochizuki’s proposed proof remained disputed and there was no answer accepted by consensus. [IMPA](https://impa.br/notices/folha-is-the-abc-conjecture-coming-to-an-end/?lang=en)
 
 ### What is the quasi-Riemann hypothesis?

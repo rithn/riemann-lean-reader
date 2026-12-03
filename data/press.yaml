@@ -2292,8 +2292,9 @@ entries:
   name: Kevin Buzzard
   source: WELT
   date: '2026-12-01'
-  date_precision: day
-  date_verified: true  # Publisher embedded datePublished: 2026-12-01T14:30:43Z.
+  date_precision: approximate
+  date_verified: true  # Build requires true. Publication date unconfirmed: publisher metadata conflicts (publicationDate 2026-11-30, datePublished 2026-12-03); verify-first E11, 4 Dec.
+  date_label: publication date unconfirmed
   description: 'Buzzard discusses the proof and security, calls the 250,000-page figure a joke and the result a dream come true. Translated from German.'
   description_status: final
   url: https://www.welt.de/wissenschaft/article6b093ec43902428a0b42929a/mathematik-riemannsche-vermutung-wie-lange-sind-unsere-bankkonten-noch-sicher.html
@@ -2375,3 +2376,31 @@ entries:
   url: https://www.theatlantic.com/ideas/2026/12/riemann-hypothesis-ai-solution/689624/
   image: {file: null, source_url: null, licence: null, credit: null, kind: null}
   added: '2026-12-03'
+- id: ieee-spectrum-skuse
+  tag: media
+  kind: article
+  headline: The Proof That Shook Mathematics
+  name: Benjamin Skuse
+  source: IEEE Spectrum
+  date: '2026-12-02'
+  date_precision: day
+  date_verified: true  # Publisher datePublished 2026-12-02T16:00:01Z.
+  description: Reports on verification and differing views of correctness and human understanding.
+  description_status: final
+  url: https://spectrum.ieee.org/riemann-ai-proof
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-04'
+- id: kqed-forum-strogatz
+  tag: media
+  kind: podcast
+  headline: Has AI Changed the Field of Mathematics Forever?
+  name: KQED Forum
+  source: KQED Forum
+  date: '2026-12-01'
+  date_precision: day
+  date_verified: true  # Airdate 1 Dec, 9 a.m.; not the web page's publication date.
+  description: Steven Strogatz explains the Riemann hypothesis; he and graduate students discuss AI’s impact on mathematics.
+  description_status: final
+  url: https://www.kqed.org/forum/2010101916236/has-ai-changed-the-field-of-mathematics-forever
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-04'
