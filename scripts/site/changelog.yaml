@@ -3,6 +3,21 @@
 # links for the affected dated passage and supporting sources.
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
+- date: 2026-12-03
+  title: Separate conditional work, a call for human-written statements and new coverage
+  published_at: 2026-12-03T20:19:08Z
+  items:
+    - "Status notes Liu and Richey’s separate conditional Lean development for Dedekind zeta functions of totally real and CM fields, using two unformalized literature axioms."
+    - "How we know records Polymath organiser Will Sawin’s call for human-written statements of intermediate theorems A, B and C."
+    - "Press adds Science’s report on the community checking effort and essays from Boston Review and The Atlantic."
+  links:
+    - label: Proof status
+      url: /status/
+    - label: Understanding the proof
+      url: /how-we-know/#understanding-the-proof
+    - label: Press and reactions
+      url: /press/
+
 - date: 2026-12-02
   title: A written proof by a Purdue mathematician added to the reading guides
   items:

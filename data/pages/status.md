@@ -10,14 +10,14 @@ target_queries:
   - riemann hypothesis update latest
   - riemann hypothesis solved confirmed
   - riemann hypothesis lean proof verified
-as_of: "1 Dec 2026"
+as_of: "3 Dec 2026"
 ---
 
 # Has the Riemann hypothesis been solved?
 
 **Levent Alpöge released a Lean proof of the Riemann hypothesis on 20 November 2026. On 21 November the Lean FRO and the Mathlib Initiative certified that its statement and proof are correct, and independent checks since then have passed. [No refereed paper has been announced yet](#publication-and-the-clay-prize). On 25 November Luke Sernau released [two shorter rewrites](/shorter-riemann-hypothesis-proof/), readable and compact, which have also [passed independent checks](#shorter-editions).** [Release note](https://alpo.ge/remark.pdf) · [Joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
-*Last updated 1 December 2026.*
+*As of 3 Dec 2026.*
 
 ## What changed
 
@@ -53,6 +53,8 @@ See the [timeline](/timeline/) for the full dated record or [follow updates via 
 - Alpöge is a mathematician at Anthropic and a junior fellow of the Harvard Society of Fellows. ([his site](https://alpo.ge/)) His note says: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." ([note](https://alpo.ge/remark.pdf))
 
 Axiom Math’s separate, conditional Lean proof for totally real and CM fields (29 Nov) is a different result and is not covered here. [How does it compare?](/faq/#other-results)
+
+Liu and Richey report a separate conditional Lean development for Dedekind zeta functions of totally real and CM fields, using two unformalized literature axioms; it is a different result and is not covered here. [Pinned README](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/tree/3f71ab605565308bf9434b48fa0ca38173072cf0)
 
 ## What was verified
 

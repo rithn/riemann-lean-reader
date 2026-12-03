@@ -2332,3 +2332,46 @@ entries:
   url: https://news.sbs.co.kr/news/endPage.do?news_id=N1008867019
   image: {file: null, source_url: null, licence: null, credit: null, kind: null}
   added: '2026-12-01'
+
+- id: science-savitsky
+  tag: media
+  kind: article
+  headline: Inside the global effort to make sense of AI’s massive Riemann proof
+  name: Zack Savitsky
+  source: Science
+  date: '2026-11-30'
+  date_precision: day
+  date_verified: true
+  description: Reports on the community effort to check and shorten the Lean proof, and the role of Anthropic’s shorter edition.
+  description_status: final
+  url: https://www.science.org/content/article/inside-global-effort-make-sense-ai-s-massive-riemann-proof
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-03'
+- id: boston-review-cooper-hartley
+  tag: reaction
+  kind: editorial
+  headline: What Are Authors For?
+  name: Simon Cooper and Alexander Hartley
+  source: Boston Review
+  date: '2026-12-02'
+  date_precision: day
+  date_verified: true
+  description: An essay on mathematical authorship, responsibility and understanding after the Alpöge–Claude proof.
+  description_status: final
+  url: https://www.bostonreview.net/articles/what-are-authors-for/
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-03'
+- id: atlantic-kahloon
+  tag: reaction
+  kind: editorial
+  headline: Humanity Has Reached Its Upper Bound in Math
+  name: Idrees Kahloon
+  source: The Atlantic
+  date: '2026-12-03'
+  date_precision: day
+  date_verified: true
+  description: An opinion essay on AI, mathematical understanding and the human role.
+  description_status: final
+  url: https://www.theatlantic.com/ideas/2026/12/riemann-hypothesis-ai-solution/689624/
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-03'
