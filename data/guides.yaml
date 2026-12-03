@@ -450,7 +450,7 @@ guides:
     companion_reading:
       title: The condensed Lean proof of RH and GRH
       url: https://riemannhypothesissolved.com/guides/naskrecki-sernau/
-      description: Naskręcki’s compact-edition write-up (edition 34, 28 November) comes with source concordances. He marks the earlier atlas, guide, 25 November note, book and blueprint as superseded by this write-up.
+      description: Naskręcki’s compact-edition write-up (edition 35, 2 December) comes with source concordances. He marks the earlier atlas, guide, 25 November note, book and blueprint as superseded by this write-up.
     page: true
     order: 3
     author:
@@ -1837,7 +1837,7 @@ hub_guides:
     readable_files:
       unit: a place in the sheets that names the file or one of its declarations
     clusters: [k0173, k0244, k0248, k0403, k0437, k0463, k0466, k0630, k0648, k0650, k0685, k0695, k0701, k0760, k0762, k0768, k0770, k0774, k0779, k0791, k0793, k0798, k0876, k0896, k0903, k0971, k1057, k1087, k1102, k1110, k1112, k1114, k1116, k1117, k1119, k1138, k1141, k1143, k1148, k1165, k1169, k1176, k1183, k1186, k1188, k1193, k1198, k1362, k1363, k1381, k1625, k1628, k1630, k1633, k1636, k1638, k1640, k1642, k1651, k1655, k1660, k1681, k1691, k1703, k1705, k1841, k1896, k1907, k1917, k2273, k2282, k2404, k2440, k2461, k2463, k2467, k2503, k2545, k2571, k2572]
-    clusters_basis: 'Exact declaration names in the frozen original-route sheets (identical through cf9a7f5b: the git tree listing of original-route/ has the same tree SHA d6abb677e05d9a9d9aea954215805adcac2807ed at 6a72e6a1 and cf9a7f5b); evidence: research/guides/n-1127/nelson-original-map.tsv (re-run at aee295e4: research/guides/staging/nelson-exercises/nelson-original-map.tsv).'
+    clusters_basis: 'Exact declaration names in the frozen original-route sheets (identical through 3677b6f4: the git tree listing of original-route/ has the same tree SHA d6abb677e05d9a9d9aea954215805adcac2807ed at 6a72e6a1, cf9a7f5b and 3677b6f4); evidence: research/guides/n-1127/nelson-original-map.tsv (re-run at aee295e4: research/guides/staging/nelson-exercises/nelson-original-map.tsv).'
     slug: nelson-exercises
     page: true
     edition: readable
@@ -1853,17 +1853,22 @@ hub_guides:
       photo_url: https://avatars.githubusercontent.com/u/63298781?v=4
       photo_note: "GitHub profile avatar of the account ultronozm, 420 x 420 px PNG, downloaded 29 Nov 2026 (round 5, owner decision: use GitHub avatars for authors with no photo). It is GitHub's auto-generated identicon, not a picture the user set."
     title: GRH via exercises
-    url: https://github.com/ultronozm/grh-workbook/tree/cf9a7f5b91964855ec27bdaf25eedcea633261af
+    url: https://github.com/ultronozm/grh-workbook/tree/3677b6f4cdb9aa82200e0a45fe0f3736951a4c8f
     date: '2026-11-25'
-    snapshot_date: '2026-12-01'
+    snapshot_date: '2026-12-03'
     language: English
     licence: CC BY 4.0
     status: explains
     ai_statement:
       kind: written
       quote: The sheets are drafts written and refereed by AI agents.
-      url: https://raw.githubusercontent.com/ultronozm/grh-workbook/cf9a7f5b91964855ec27bdaf25eedcea633261af/20261125T012000--grh-workbook__guide.org
+      url: https://raw.githubusercontent.com/ultronozm/grh-workbook/3677b6f4cdb9aa82200e0a45fe0f3736951a4c8f/20261125T012000--grh-workbook__guide.org
     versions:
+      - version: commit 3677b6f4
+        date: '2026-12-03'
+        url: https://github.com/ultronozm/grh-workbook/tree/3677b6f4cdb9aa82200e0a45fe0f3736951a4c8f
+        commit: 3677b6f4cdb9aa82200e0a45fe0f3736951a4c8f
+        note: Head at 3 December 2026 16:53:12 UTC, 280 commits after cf9a7f5b. 116 sheets; the status file reports chapter splits, about seventy results newly numbered as theorems, moved theorem and equation numbers, and declaration names and file names now linked to the Lean source at 72fead1. The readable-file citations were recounted at this commit (data/sernau/guide-files/nelson-exercises.tsv). The original-route tree is unchanged (tree SHA d6abb677), so the original-archive map citations are unchanged. The AI sentence in the guide file is unchanged.
       - version: commit cf9a7f5b
         date: '2026-12-01'
         url: https://github.com/ultronozm/grh-workbook/tree/cf9a7f5b91964855ec27bdaf25eedcea633261af
@@ -1892,10 +1897,10 @@ hub_guides:
 
       ## Edition and scope
 
-      The 1 December snapshot is in English. It follows Sernau’s readable edition at `72fead10`, and cites Rubinstein’s outline among its sources. Parts VI–IX present the whole proof, according to the status file. The earlier route through the original archive is preserved as a frozen snapshot, and the nodes listed on the map come from that snapshot. The workbook explains the proof; it is not an independent verification.
+      The 3 December snapshot is in English. It follows Sernau’s readable edition at `72fead10`, and cites Rubinstein’s outline among its sources. Parts VI–IX present the whole proof, according to the status file. The earlier route through the original archive is preserved as a frozen snapshot, and the nodes listed on the map come from that snapshot. The workbook explains the proof; it is not an independent verification.
     links:
       - {title: "Workbook website", url: "https://ultronozm.github.io/grh-workbook/"}
-      - {title: "Pinned status", url: "https://raw.githubusercontent.com/ultronozm/grh-workbook/cf9a7f5b91964855ec27bdaf25eedcea633261af/STATUS.md"}
+      - {title: "Pinned status", url: "https://raw.githubusercontent.com/ultronozm/grh-workbook/3677b6f4cdb9aa82200e0a45fe0f3736951a4c8f/STATUS.md"}
       - {title: "Original-route snapshot (frozen, source of the map)", url: "https://ultronozm.github.io/grh-workbook/original-route/index.html"}
 
 
@@ -2063,7 +2068,7 @@ hub_guides:
       role_source: https://bnaskrecki.faculty.wmi.amu.edu.pl
     portrait_from: naskrecki
     title: "The condensed Lean proof of RH and GRH: a reading"
-    url: https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/handout.pdf
+    url: https://github.com/nasqret/riemann-rev/blob/653d25a258057d1ca4a2e6a035b44002a0aa5421/writeup/handout.pdf
     date: '2026-11-28'
     versions:
       - version: '11'
@@ -2085,25 +2090,36 @@ hub_guides:
         md5: dffa04775c21d7cff9a734ebd0ec5f65
         pages: 1374
         note: Edition 34, commit 9b3e7d16 (28 Nov 2026, 20:12 UTC). Light reading edition 1,155 pages, sha256 2e2bc53a5a1da4432509bcf980bd67801f32cd7fdd50be71751910fe477d2852, md5 0c0bc154b1a585da21d9398c60466562. Edition 34 adds forward pointers in notes that use a symbol set in a later note; edition 33 renamed 205 symbols and changed page numbers.
+      - version: '35'
+        date: '2026-12-02'
+        url: https://github.com/nasqret/riemann-rev/blob/653d25a258057d1ca4a2e6a035b44002a0aa5421/writeup/handout.pdf
+        commit: 653d25a258057d1ca4a2e6a035b44002a0aa5421
+        sha256: a8adc342fa2cf6aecb12ea70134542851302a14fb56080c94604e769096678e2
+        md5: d16b5aebb0ed1a045d88551dad500f64
+        pages: 1374
+        note: Edition 35, commit 653d25a2 (2 Dec 2026, 19:08 UTC). Against edition 34 the text differs only in the title-page date and five proof-line counts (pages 422, 810, 1093); the hyperlinks are identical page by page, so the compact-file citations are unchanged. The light reading edition, the final-theorem concordance and the README are the same files as at edition 34. Later repository editions (to 39) change the interactive write-up, not the handout PDF.
     licence: 0BSD (text)
     status: explains
     ai_statement:
       kind: written
       quote: 'Readers: Claude agents (dossiers and structured proofs, checked by rb.py check). Writer: Claude (notes). Second reader: an independent AI reader.'
-      url: https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/handout.pdf (handout page 1, title page)
-    ai_note: Read on the saved edition 34 handout (research/guides/sources/naskrecki-compact-writeup/handout-e34.pdf, sha256 66339c2428a0d235206eb3ce8f441d5c01fa4b61d27897fdd21012a2a3a6a908); the sentence is the same on the title page of edition 33. The repository README at 9b3e7d16 (byte-identical to the one at 94466c30) says "Notes (AI writers, Claude Fable 5.2)", "Structured proofs (AI readers, Claude Opus 5.5)" and "not yet refereed by a human".
-    detail: Edition 34 is a 1,374-page working draft with a 1,155-page light reading edition that has no Lean links. Its 47 notes cover 24 units of the compact edition at 72fead10 and come with source concordances. The project credits Claude agents for the writing and reports program checks. Human refereeing is pending.
+      url: https://github.com/nasqret/riemann-rev/blob/653d25a258057d1ca4a2e6a035b44002a0aa5421/writeup/handout.pdf (handout page 1, title page)
+    ai_note: Read on the saved edition 34 handout (research/guides/sources/naskrecki-compact-writeup/handout-e34.pdf, sha256 66339c2428a0d235206eb3ce8f441d5c01fa4b61d27897fdd21012a2a3a6a908); the sentence is the same on the title page of edition 33, and of edition 35 (handout-e35.pdf, checked 4 Dec 2026). The repository README at 9b3e7d16 (byte-identical to the one at 94466c30) says "Notes (AI writers, Claude Fable 5.2)", "Structured proofs (AI readers, Claude Opus 5.5)" and "not yet refereed by a human".
+    detail: Edition 35 is a 1,374-page working draft with a 1,155-page light reading edition that has no Lean links. Its 47 notes cover 24 units of the compact edition at 72fead10 and come with source concordances. The project credits Claude agents for the writing and reports program checks. Human refereeing is pending.
     reading: |
       ## Where to start
 
-      Begin with the five final theorems (section 0.1, handout page 24), then use the notes to follow their ingredients into the [pinned compact Lean source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact). A separate [concordance for the final theorems](https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/notes/final-theorems/concordance.json) names their files and lines. The [light reading edition](https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/reading/reading-handout.pdf) has the same mathematics without the Lean links.
+      Begin with the five final theorems (section 0.1, handout page 24), then use the notes to follow their ingredients into the [pinned compact Lean source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact). A separate [concordance for the final theorems](https://github.com/nasqret/riemann-rev/blob/653d25a258057d1ca4a2e6a035b44002a0aa5421/writeup/notes/final-theorems/concordance.json) names their files and lines. The [light reading edition](https://github.com/nasqret/riemann-rev/blob/653d25a258057d1ca4a2e6a035b44002a0aa5421/writeup/reading/reading-handout.pdf) has the same mathematics without the Lean links.
 
       ## Edition and scope
 
       The methods describe automated checks of Lean citations and a separate AI reading of the prose. Naskręcki marks his earlier atlas, guide, 25 November note, book and blueprint as superseded by this write-up. The Explorer’s entry for the [earlier atlas of Alpöge’s original archive](/guides/naskrecki/) keeps its original-archive citations. Earlier editions stay at their commits, for example [edition 11](https://github.com/nasqret/riemann-rev/blob/a2d6c1fa0400fd8b15271d4947a1299d07e4bd1f/writeup/handout.pdf) (1,352 pages).
+
+      Naskręcki's working draft also offers a [layered browser](https://nasqret.github.io/riemann-rev/writeup/browse/layers/) that opens results cited by a proof alongside it; it reads the compact Sernau edition at `72fead1` and does not itself settle correctness.
     links:
-      - {title: "Methods and credits", url: "https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/README.md"}
-      - {title: "Light reading edition without Lean links (1,155 pages)", url: "https://github.com/nasqret/riemann-rev/blob/9b3e7d1681761a36a22cb9bea3ff701f06a8728d/writeup/reading/reading-handout.pdf"}
+      - {title: "Methods and credits", url: "https://github.com/nasqret/riemann-rev/blob/653d25a258057d1ca4a2e6a035b44002a0aa5421/writeup/README.md"}
+      - {title: "Light reading edition without Lean links (1,155 pages)", url: "https://github.com/nasqret/riemann-rev/blob/653d25a258057d1ca4a2e6a035b44002a0aa5421/writeup/reading/reading-handout.pdf"}
+      - {title: "Layered browser (working draft)", url: "https://nasqret.github.io/riemann-rev/writeup/browse/layers/"}
 
 
   - id: ye-yu-grh
@@ -2195,14 +2211,20 @@ hub_guides:
       photo_url: https://avatars.githubusercontent.com/u/92569362?v=4
       photo_note: "GitHub profile avatar of the owner of the guide's repository (yuiyuiui, profile name 'yui'; the author's home link here), 460 x 460 px, an illustration, not a photograph. Added 29 Nov 2026 (round 3)."
     title: A Proof of the Generalized Riemann Hypothesis for Dirichlet L-Functions
-    url: https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/6aef966fdad559c5bc53141cf3820cbfb8985e44/proof-of-GRH.pdf
+    url: https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/ff4c5ac1ad0365e83f3628c3b091d7c3676f9fe3/proof-of-GRH.pdf
     date: '2026-11-26'
-    retrieved: '2026-11-29'
+    retrieved: '2026-12-04'
     language: English
     status: explains
     licence: none stated
     source_label: Pinned repository and manuscript
     versions:
+      - pages: 337
+        date: '2026-12-03'
+        commit: ff4c5ac1ad0365e83f3628c3b091d7c3676f9fe3
+        md5: 1155cacf46ee8bcb2f58862ec421917e
+        sha256: 918bb9fd408cff6f6162e2dc298722355c361b136236811cd3e107ee1a2a740f
+        note: Commit ff4c5ac1 (3 Dec 2026, 01:09:36 UTC), the direct child of 6aef966f. Only the introduction (PDF page 4) changed, correcting the reversed remainder scales; sections, theorem and equation numbers and page breaks are unchanged. The README adds thanks to @rongyulin.
       - pages: 337
         date: '2026-11-30'
         commit: 6aef966fdad559c5bc53141cf3820cbfb8985e44
@@ -2233,11 +2255,11 @@ hub_guides:
 
       ## Attribution and errata
 
-      The repository and PDF do not say whether AI helped write the text; Jin's own post says he used Gemini and GPT. Jin also says he ran an audit with his "Yui" natural-language auditing system; we have found no outside review of the manuscript. On 28 November, Jin revised the manuscript from 322 to 331 pages and added an errata section to the README. It lists corrections to the determinant multiplier in Section 11.11, the final branching count, equation (119), the proof of equation (67), the first-descent argument, Appendices B, D and E.3, the Selmer and auxiliary-prime arguments in Section 9, and the theta exchange in Section 11. The [earlier README](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/4ea3ce7ca4e48c3408f410def6fb268158d5fbca/README.md) says the equation numbers refer to the 322-page edition at `163ad1f1`. The Section 11.11 error was reported by two readers (@RayzorYv and @cyjin-yl) and is [issue 4](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/issues/4). Page numbers in the earlier errata refer to the 322-page edition.
+      The repository and PDF do not say whether AI helped write the text; Jin's own post says he used Gemini and GPT. Jin also says he ran an audit with his "Yui" natural-language auditing system; we have found no outside review of the manuscript. On 28 November, Jin revised the manuscript from 322 to 331 pages and added an errata section to the README. It lists corrections to the determinant multiplier in Section 11.11, the final branching count, equation (119), the proof of equation (67), the first-descent argument, Appendices B, D and E.3, the Selmer and auxiliary-prime arguments in Section 9, and the theta exchange in Section 11. The [earlier README](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/4ea3ce7ca4e48c3408f410def6fb268158d5fbca/README.md) says the equation numbers refer to the 322-page edition at `163ad1f1`. The Section 11.11 error was reported by two readers (@RayzorYv and @cyjin-yl) and is [issue 4](https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/issues/4). Page numbers in the earlier errata refer to the 322-page edition. On 3 December, Jin corrected the introduction, where the two remainder scales had been reversed; the README credits @rongyulin with the report.
     links:
-      - {title: Repository at the pinned commit, url: "https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/tree/6aef966fdad559c5bc53141cf3820cbfb8985e44"}
-      - {title: "Download pinned manuscript (PDF, 337 pages)", url: "https://raw.githubusercontent.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/6aef966fdad559c5bc53141cf3820cbfb8985e44/proof-of-GRH.pdf"}
-      - {title: Revision history, url: "https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/6aef966fdad559c5bc53141cf3820cbfb8985e44/CHANGELOG.md"}
+      - {title: Repository at the pinned commit, url: "https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/tree/ff4c5ac1ad0365e83f3628c3b091d7c3676f9fe3"}
+      - {title: "Download pinned manuscript (PDF, 337 pages)", url: "https://raw.githubusercontent.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/ff4c5ac1ad0365e83f3628c3b091d7c3676f9fe3/proof-of-GRH.pdf"}
+      - {title: Revision history, url: "https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/ff4c5ac1ad0365e83f3628c3b091d7c3676f9fe3/CHANGELOG.md"}
       - {title: Errata issue 4 (Section 11.11), url: "https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/issues/4"}
       - {title: "Author's announcement (MathHelm)", url: "https://mathhelm.org/t/402"}
       - {title: Pinned compact Lean source, url: "https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact"}
