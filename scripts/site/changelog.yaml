@@ -3,6 +3,21 @@
 # links for the affected dated passage and supporting sources.
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
+- date: 2026-12-04
+  title: Three reading guides moved to their newest versions
+  published_at: 2026-12-03T20:31:56Z
+  items:
+    - "Guides updates Kaiwen Jin’s compact-edition manuscript to the 3 December version, which corrects the introduction’s account of the two remainder scales; page and equation numbers are unchanged."
+    - "Guides updates Bartosz Naskręcki’s compact-edition handout to edition 35 and links his layered browser, which reads the compact Sernau edition at 72fead1 and does not itself settle correctness."
+    - "Guides updates Paul Nelson’s exercise sheets to the 3 December snapshot and recounts the readable-edition files they cite; the map citations from the frozen original-route sheets are unchanged."
+  links:
+    - label: Jin’s manuscript
+      url: /guides/#jin-grh-manuscript
+    - label: Naskręcki’s compact-edition write-up
+      url: /guides/#naskrecki-compact-writeup
+    - label: Nelson’s exercise sheets
+      url: /guides/#nelson-grh-exercises
+
 - date: 2026-12-03
   title: Separate conditional work, a call for human-written statements and new coverage
   published_at: 2026-12-03T20:19:08Z
