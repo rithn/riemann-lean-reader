@@ -116,6 +116,6 @@ For the current state, see [/status/](/status/).
 
 ## 1 Dec 2026 · Cambridge talk {#dec-1}
 
-- **1 December.** Jack Thorne is scheduled to give a Cambridge talk, ‘The Riemann Hypothesis,’ on the announced proof and its status. [Cambridge DPMMS listing](https://www.dpmms.cam.ac.uk/talk/274363)
+- **1 December.** Jack Thorne is scheduled to give a Cambridge talk, ‘The Riemann Hypothesis,’ on the announced proof and its status. [Cambridge talk listing](https://talks.cam.ac.uk/talk/index/274363)
 
 For coverage and expert reactions, see [press](/press/). For the numbers, see [the proof in numbers](/proof-in-numbers/).
