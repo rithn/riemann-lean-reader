@@ -4,6 +4,23 @@
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
 - date: 2026-12-04
+  title: A Cambridge talk, Clay on credit, a conditional note and new coverage
+  published_at: 2026-12-03T20:39:46Z
+  items:
+    - "Timeline adds Jack Thorne’s scheduled 1 December Cambridge talk on the announced proof and its status."
+    - "The FAQ adds Clay president Martin Bridson’s 2 December BBC interview on credit for an AI-assisted solution, and Olga Holtz’s conditional note among the other results."
+    - "Press adds IEEE Spectrum’s report and KQED Forum’s 1 December programme; the WELT interview’s publication date is now marked unconfirmed."
+  links:
+    - label: Timeline, 1 December
+      url: /timeline/#dec-1
+    - label: Clay prize
+      url: /faq/
+    - label: Other results
+      url: /faq/#other-results
+    - label: Press and reactions
+      url: /press/
+
+- date: 2026-12-04
   title: Three reading guides moved to their newest versions
   published_at: 2026-12-03T20:31:56Z
   items:

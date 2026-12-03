@@ -13,7 +13,7 @@ as_of: "1 Dec 2026"
 
 # Timeline of the Riemann hypothesis
 
-*As of 1 Dec 2026. Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
+*As of 4 Dec 2026. Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
 
 **Riemann stated the hypothesis in 1859. Levent Alpöge released a Lean proof on 20 Nov 2026, and the Lean FRO and the Mathlib Initiative certified it on 21 Nov.**
 
@@ -113,5 +113,9 @@ For the current state, see [/status/](/status/).
 ## 30 Nov 2026 · Clay prize rules {#nov-30}
 
 - **30 November.** Clay’s president Martin Bridson says in a [Numberphile interview](https://www.youtube.com/watch?v=pPIfPh8VCcI) that Clay will follow its rules, that a Lean certificate alone is not enough under them, and that credit for AI-assisted solutions is undecided.
+
+## 1 Dec 2026 · Cambridge talk {#dec-1}
+
+- **1 December.** Jack Thorne is scheduled to give a Cambridge talk, ‘The Riemann Hypothesis,’ on the announced proof and its status. [Cambridge DPMMS listing](https://www.dpmms.cam.ac.uk/talk/274363)
 
 For coverage and expert reactions, see [press](/press/). For the numbers, see [the proof in numbers](/proof-in-numbers/).
