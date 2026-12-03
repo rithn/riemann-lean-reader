@@ -385,6 +385,10 @@ guides:
       ## Newer manuscript
 
       The author's [293-page manuscript at commit ab28e823](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/ab28e8239624fc2fc90ad51d4e6d4cf327f13041/manuscript/main.pdf) (1 Dec 2026) is newer than the 297-page manuscript this page maps and hosts. We have not remapped it: the map citations and our copy stay on the 297-page manuscript.
+
+      ## Reported error
+
+      Jesús Vilela [reports](https://mathhelm.org/t/398/levent-alp-ge-s-proof-of-the-riemann-hypothesis-with-claude-in-lean#67) a character-counting error in Proposition 17.21; the same argument appears in the 297-page version listed here. The repository's later manuscript replaces it with a multiplicity argument ([PR #12](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/12)). This concerns the reconstruction, not the Lean proof.
     versions:
     - version: RH_Route_Notes (66 pages)
       date: '2026-11-21'

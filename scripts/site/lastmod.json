@@ -28,7 +28,7 @@
 "2026-11-30"
 ],
 "/changelog/":[
-"95f6bc80e969",
+"bef2ee9c59b7",
 "2026-12-03"
 ],
 "/cluster/k0001-gaussian-sums-over-lattices-and-height-kernels/":[
@@ -10794,10 +10794,10 @@
 "b8eb0266a4b5"
 ],
 "/guides/":[
-"8faaf79cc1f8",
+"e04d24fe7239",
 "2026-12-03",
-"6d65615fc0e2",
-"ff7cb633c376"
+"b175f162ac79",
+"a5f8cf136b0e"
 ],
 "/guides/aaronson/":[
 "3253cebfd6d3",
@@ -10812,10 +10812,10 @@
 "09990ae77b69"
 ],
 "/guides/adriazola/":[
-"5025e6bf4cfb",
-"2026-12-01",
-"ef6b4962113a",
-"8bf0729e19e7"
+"7ec02edfc10e",
+"2026-12-03",
+"ed7d372eb1da",
+"1aef316ae7b2"
 ],
 "/guides/antieau/":[
 "3ea6a3a586a9",
