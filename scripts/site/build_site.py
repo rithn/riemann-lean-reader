@@ -3819,7 +3819,7 @@ original_map = map_overview(
           + ''.join(overview_theme(t) for t in sorted(TH, key=lambda t: -sum(fcount[k] for k in TH[t]['clusters']))) + '</div>'
           + f'<h2>Explore the proof</h2><ul class="rows"><li><a href="{original_main["href"]}">Read the Lean declaration</a></li>'
           '<li><a href="/list/">Browse clusters</a></li><li><a href="/route/">Follow the original route</a></li>'
-          '<li><a href="/status/">Status of the proof</a></li><li><a href="/how-we-know/">How we know the proof is correct</a></li>'
+          '<li><a href="/status/">Status of the proof</a></li><li><a href="/how-we-know/">How the proof was checked</a></li>'
           f'<li><a href="/core/">{H(CORE_NAV)}</a></li><li><a href="/proof-in-numbers/">{H(NUMBERS_NAV)}</a></li>'
           '<li><a href="/shorter-riemann-hypothesis-proof/">Compare the proof editions</a></li></ul>'),
 )
