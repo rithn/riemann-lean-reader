@@ -2002,7 +2002,19 @@ def phone_faq(body, styles):
 # ===== end phone: /faq/ =====
 
 
-def mobile_map_markup(status):
+def mobile_map_markup(status, *, home_overview=None):
+    if home_overview is not None:
+        # A separate, native phone disclosure: the existing phone map hides #panel.
+        overview = re.sub(r'<!--phone-overview-->.*?<!--/phone-overview-->', '', home_overview, flags=re.S)
+        overview = overview.replace('id="map-detail"', 'id="home-phone-overview"').replace('class="hero dk"', 'class="hero"').replace('id="groups-title"', 'id="home-phone-groups-title"')
+        return f'''<nav id="map-chips" class="map-phone" aria-label="Source groups"></nav>
+<section id="map-phone-panel" class="map-phone" aria-label="Proof map information">
+  <details class="map-phone-peek home-overview-sheet">
+    <summary aria-label="Expand or collapse the home overview">RH map · machine-checked · no peer review yet ›</summary>
+    {overview}
+  </details>
+  <div id="map-phone-selection" hidden></div>
+</section>'''
     theorem = next(t for t in sernau_data['theorems'] if t['name'] == 'riemannHypothesis')
     return f'''<nav id="map-chips" class="map-phone" aria-label="Source groups"></nav>
 <section id="map-phone-panel" class="map-phone" aria-label="Proof map information">
@@ -2082,6 +2094,20 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
         body, styles = phone_faq(body, styles)
     if overlay:
         body = switch + body
+    if path == '/':
+        # Home-only rules: paragraphs flow inside the actual phone sheet, not above the graph.
+        page_head += '''<style id="home-overview-layout">
+@media (max-width: 600px) and (scripting: enabled) {
+  #map-phone-panel details.home-overview-sheet:not([hidden]) { display: block; }
+  #map-phone-panel details.home-overview-sheet > summary { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 48px; white-space: nowrap; cursor: pointer; list-style: none; }
+  #map-phone-panel details.home-overview-sheet > summary::-webkit-details-marker { display: none; }
+  #home-phone-overview { padding: 12px 6px; white-space: normal; }
+  #home-phone-overview p { position: static; display: block; }
+  #home-phone-overview a { display: inline; min-height: 0; }
+  #home-phone-overview .btn { display: inline-flex; min-height: 44px; }
+  #home-phone-overview .hero { font-size: 22px; }
+}
+</style>'''
     phone_about_head, phone_about_tail = phone_about_assets(path)
     page_head += phone_about_head
     body += phone_about_tail
@@ -2094,7 +2120,7 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
     if view == 'doc':
         return press_doc(path, title, desc, body, page_head, styles, status_html, footer, map_url)
     menu_button, site_menu = site_menu_markup(readable, list_url, route_url, edition)
-    mobile_map = (mobile_map_markup(status) if readable and view == 'map' else '') + site_menu
+    mobile_map = (mobile_map_markup(status, home_overview=body if path == '/' else None) if readable and view == 'map' else '') + site_menu
     alpoge_phone = engine == 'alpoge' and view in ('map', 'cluster', 'theme', 'list')
     if alpoge_phone:
         mobile_map = alpoge_phone_markup() + mobile_map
@@ -2128,14 +2154,8 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
     styles += hub_css
     if overlay:
         body += hub_js
-    template = TPL.replace('  @PANEL_HEADING@\n', '') if view == 'read' else TPL
-    if path == '/':
-        intro = re.search(r'<!--home-intro-->(.*?)<!--/home-intro-->', body, re.S)
-        assert intro
-        body = body.replace(intro.group(0), '')
-        template = template.replace('@MAP@', intro.group(1) + '@MAP@', 1)
     t = fill_slots(
-        template,
+        TPL.replace('  @PANEL_HEADING@\n', '') if view == 'read' else TPL,
         title=H(title, quote=False), description=HA(desc), head=page_head, styles=styles,
         body_attributes=body_attributes, shell_script=f'<script src="{SHELL_F}" defer></script>',
         skip_target='#pagebody' if overlay else list_url,

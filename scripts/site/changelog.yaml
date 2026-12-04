@@ -5,7 +5,7 @@
 
 - date: 2026-12-04
   title: Direct answers and proof-check wording
-  published_at: 2026-12-04T17:06:02Z
+  published_at: 2026-12-04T17:23:47Z
   items:
     - "Pages now open with a direct answer, /status/ gains a dated verdict and status table, and wording about the checks now says what was checked rather than calling the proof correct. New FAQ: could a bug in Lean's checker make the proof wrong?"
   links:

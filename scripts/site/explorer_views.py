@@ -48,13 +48,14 @@ def stats_row(items):
 
 
 def map_overview(*, edition, title, lede, stats, peek_actions, desktop_actions, verification,
-                 body, peek_extra='', stats_extra='', id='map-overview'):
+                 body, peek_extra='', stats_extra='', id='map-overview', opening=None):
+    desktop_opening = f'<div class="dk">{opening}</div>' if opening else f'<p class="lede">{lede}</p>'
     return f'''<div id="{id}">
 <!--phone-overview--><div class="mpeek">
-  <h1 class="hero">{title}</h1>{peek_actions}{verification}{peek_extra}
+  <h1 class="hero">{title}</h1>{opening or ""}{peek_actions}{verification}{peek_extra}
 </div><!--/phone-overview-->
 <div class="eyebrow dk">{escape(edition)} · Interactive map · Lean 4</div>
-<h1 class="hero dk">{title}</h1><p class="lede">{lede}</p>
+<h1 class="hero dk">{title}</h1>{desktop_opening}
 <section class="glance" aria-label="The proof at a glance"><dl class="stat-row">{stats_row(stats)}</dl>{stats_extra}</section>
 {desktop_actions}{body}
 </div>'''
