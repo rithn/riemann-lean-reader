@@ -2,10 +2,10 @@
 "submitted":"2026-12-04",
 "note":"3 of 3 URLs accepted",
 "urls":{
-"/":"216fc22f88ad",
-"/about/":"8b391541b486",
+"/":"b2df736f6a39",
+"/about/":"d3d9b682f628",
 "/alpoge/":"9cf3d83de357",
-"/changelog/":"bef2ee9c59b7",
+"/changelog/":"7ffcd313e45a",
 "/cluster/k0001-gaussian-sums-over-lattices-and-height-kernels/":"eb5ebbea3793",
 "/cluster/k0002-prime-sums-remainder-term-bounds-and-trivial-example-checks/":"4656cd17b7ac",
 "/cluster/k0003-symmetric-polynomials-with-block-structure-flags/":"fcd764110405",
