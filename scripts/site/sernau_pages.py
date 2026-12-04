@@ -109,7 +109,8 @@ def overview_content(data, *, home=False):
   <p class="meta">{link(readme, "Pinned readable README")} · {link(guide, "Upstream reading guide")}</p>
   <h2 id="groups-title">Source groups</h2><ul class="rows">{"".join(group_row(g) for g in groups)}</ul>
 """
-    return map_overview(edition='Sernau readable', title=title, lede=introduction, stats=stats,
+    home_intro = ('<div class="home-intro"><p>As of 4 Dec 2026, Alpöge\'s Lean proof of the Riemann hypothesis has been <a href="/how-we-know/">machine-checked and independently re-checked</a> (assuming the Lean kernel and checkers are free of bugs); no peer-reviewed paper has been announced, and Clay still lists the problem as <a href="https://www.claymath.org/millennium/riemann-hypothesis/">"Active"</a>. <a href="/status/">Proof status →</a></p><p>The Riemann hypothesis is a claim about where a famous function, the Riemann zeta function, equals zero. It says that every "non-trivial" zero lies on one straight line. <a href="/what-is-the-riemann-hypothesis/#simple">Riemann hypothesis explained simply →</a></p></div>' if home else '')
+    return ('<!--home-intro-->' + home_intro + '<!--/home-intro-->' if home else '') + map_overview(edition='Sernau readable' , title=title, lede=introduction, stats=stats,
                         peek_actions=actions, desktop_actions=f'<div class="dk">{actions}</div>',
                         verification=f'<a class="mstatus" href="{MIT}"><i></i>Comparator passed <span>· verification ›</span></a>',
                         body=body, id='map-detail')

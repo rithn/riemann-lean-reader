@@ -1,6 +1,6 @@
 ---
 title: "Riemann hypothesis timeline: 1748 to the 2026 Lean proof"
-description: "Dated events from Euler and Riemann through Alpöge’s Lean release, its certification and the checks of Luke Sernau’s two shorter editions."
+description: "Dated events from Euler and Riemann through Alpöge’s Lean release, its formal checks and the checks of Luke Sernau’s two shorter editions."
 h1: "Timeline of the Riemann hypothesis"
 path: /timeline/
 target_queries:
@@ -13,9 +13,9 @@ as_of: "1 Dec 2026"
 
 # Timeline of the Riemann hypothesis
 
-*As of 4 Dec 2026. Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
+Riemann stated the hypothesis in 1859. Levent Alpöge released a Lean proof on 20 November 2026; by 21 November its main theorem had been matched to Mathlib's statement of RH and the proof accepted by Lean's kernel and independent checkers.
 
-**Riemann stated the hypothesis in 1859. Levent Alpöge released a Lean proof on 20 Nov 2026, and the Lean FRO and the Mathlib Initiative certified it on 21 Nov.**
+*Times are UTC where a source gives UTC. Other clock times carry no stated time zone.*
 
 For the current state, see [/status/](/status/).
 

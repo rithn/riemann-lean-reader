@@ -20,7 +20,7 @@ fold_sections:
 
 # How do we know the Riemann hypothesis proof is correct?
 
-Independent programs accepted the exported Lean proof. Separate checks matched its main theorem to Mathlib’s definition of the Riemann hypothesis. [Joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
+The theorem in Alpöge's archive was matched to RH as Mathlib states it, and the proof was accepted by Lean's kernel and independently written checkers. This is strong evidence, but it relies on trusting those checkers; it is not a proof that they are bug-free.
 
 A Lean proof that passes the checks can still be wrong in only three ways: the statement may not say what we mean, the proof may rely on a non-standard axiom, or the kernel that checks it may have a bug. The checks below address each one: the statement in [sections 1 and 3](#statement), the axioms in [What you have to trust](#what-you-have-to-trust) and the kernel in [section 4](#independent-checks).
 
@@ -96,7 +96,7 @@ The checks ran on an "inert export of the proof, out of reach of hypothetical ma
 
 Buzzard wrote on 12 Nov: "There may in theory be more soundness bugs in Lean’s kernel. However, this does not matter." His reason is that there are many independent kernels. Aaronson says Lean "still has issues, from kernel bugs ... to uncertain soundness of the underlying type theory". He adds: "I see zero indications that that’s happening right now."
 
-## What you have to trust {#what-you-have-to-trust}
+## What must we still trust? {#what-you-have-to-trust}
 
 - **Lean's kernel, cross-checked by independently implemented kernels.** Independent implementations reduce "the risk of bugs that affect soundness" ([Lean reference manual](https://lean-lang.org/doc/reference/latest/)). Each of these accepted the proof ([Sutherland](https://math.mit.edu/~drew/grh/)).
 - **The three standard axioms.** The five theorems depend only on `propext`, `Classical.choice` and `Quot.sound`. The reference manual calls them "standard axioms of Lean's logic, and benign." ([Sutherland](https://math.mit.edu/~drew/grh/), [Lean reference manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/))
@@ -144,7 +144,7 @@ The MIT logs show the build, statement match, axiom check and each kernel result
 
 ## Understanding the proof {#understanding-the-proof}
 
-The formal check shows the proof is valid. Understanding why it holds is the work ahead.
+The formal check shows the proof is valid, assuming the checkers are sound. Understanding why it holds is the work ahead.
 
 - Sutherland: "There is much work to be done to understand the mathematical details of the proof." ([Scientific American](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/))
 - Maksym Radziwiłł, whom Alpöge's note thanks by name: "The object of mathematics as the rest of science is really the question ‘why?’ and this doesn’t answer it at all." ([Quanta](https://www.quantamagazine.org/updates/transformation/))

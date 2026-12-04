@@ -16,7 +16,9 @@ fold_sections: [sernau-reading-help]
 
 # Guides to the Lean proof of the Riemann hypothesis
 
-*As of 4 Dec 2026. Each guide shows the date of the version we read.*
+New to the Riemann hypothesis? Start with the [plain-English introduction](/what-is-the-riemann-hypothesis/#simple). To follow Sernau's readable Lean proof, begin with the five statements in Main.lean, then trace classical RH back to the L-function result it uses ([route](/sernau/route/)).
+
+*Each guide shows the date of the version we read.*
 
 ## Sernau readable {#sernau-readable}
 

@@ -14,6 +14,8 @@ as_of: "25 Nov 2026"
 
 # The core of the proof
 
+In Alpöge's original archive, Main.lean derives RH from a result about Dirichlet L-functions not vanishing to the right of ½. This page follows the 16 core clusters outward from Main.lean, with names checked against the source.
+
 *As of 25 Nov 2026.*
 
 **The original map groups Alpöge’s archive into 2,647 clusters. This page covers 16 core clusters, from the cluster that holds `Main.lean` outwards. The name of each was checked against the original Lean code.** The readable rewrite has a separate route from the same classical RH statement to its nonvanishing input. [Sernau readable source route](/sernau/route/)

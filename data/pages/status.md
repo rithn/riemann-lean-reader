@@ -1,6 +1,6 @@
 ---
 title: "Has the Riemann hypothesis been solved? Proof status"
-description: "Levent Alpöge’s Lean proof of the Riemann hypothesis was certified on 21 November 2026. See the proof status and independent verification results."
+description: "Status of Levent Alpöge’s Lean proof of the Riemann hypothesis as of 4 Dec 2026: what was checked, by whom, and what is still open (peer review, Clay)."
 h1: "Has the Riemann hypothesis been solved?"
 path: /status/
 target_queries:
@@ -15,9 +15,19 @@ as_of: "3 Dec 2026"
 
 # Has the Riemann hypothesis been solved?
 
-**Levent Alpöge released a Lean proof of the Riemann hypothesis on 20 November 2026. On 21 November the Lean FRO and the Mathlib Initiative certified that its statement and proof are correct, and independent checks since then have passed. [No refereed paper has been announced yet](#publication-and-the-clay-prize). On 25 November Luke Sernau released [two shorter rewrites](/shorter-riemann-hypothesis-proof/), readable and compact, which have also [passed independent checks](#shorter-editions).** [Release note](https://alpo.ge/remark.pdf) · [Joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+As of 4 Dec 2026, Alpöge's Lean proof of the Riemann hypothesis has been [machine-checked and independently re-checked](/how-we-know/) (assuming the Lean kernel and checkers are free of bugs); no peer-reviewed paper has been announced, and Clay still lists the problem as ["Active"](https://www.claymath.org/millennium/riemann-hypothesis/).
 
-*As of 3 Dec 2026.*
+| Question | Status | Source |
+|---|---|---|
+| Does the theorem state the Riemann hypothesis? | Matched to Mathlib's statement, 21 Nov | [Joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) |
+| Was the proof checked? | Accepted by Lean's kernel and independent checkers (MIT, Waterloo) | [MIT](https://math.mit.edu/~drew/grh/) · [Waterloo](https://mrubinst.github.io/grh-lean-verification/) |
+| Could a checker bug make it wrong? | Not ruled out; independently written checkers agree | [How we know → What you have to trust](/how-we-know/#what-you-have-to-trust) |
+| Peer-reviewed paper? | None announced (checked 4 Dec) | [Alpöge's note](https://alpo.ge/remark.pdf) |
+| Clay Millennium Prize? | Problem listed "Active" (checked 4 Dec) | [Clay problem page](https://www.claymath.org/millennium/riemann-hypothesis/) · [Prize rules](https://www.claymath.org/millennium-problems/rules/) |
+| Sernau's shorter versions? | Both accepted by MIT's checks | [MIT shortgrh](https://math.mit.edu/~drew/shortgrh/) |
+| Masullo's separate claim? | Gaps recorded | [Formalization README](https://github.com/mccorvie/riemann-masullo/blob/9c791d74a81f1191d900e6d96f1270acee9b033e/README.md) · [/press/#masullo-gaps](/press/#masullo-gaps) |
+
+“No paper announced” is our page’s search finding, not a claim established by Alpöge’s note alone. The prize row reports Clay’s problem label, not a prize decision. Masullo’s row concerns his separate manuscript, not Alpöge’s proof; see [our account](/press/#masullo-gaps).
 
 ## What changed
 

@@ -358,7 +358,7 @@ def mdtext(h):   # links and code only, which is all the status HTML uses
     return _html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'</?code>', '`', h)))
 # short form: footers, meta, the app's home lede
 ST_CERT = (f'On 21 Nov 2026 a <a href="{STMT}">joint statement</a> by the Lean FRO and the Mathlib Initiative '
-           'certified the Lean statement and proof.')   # byline as changed on the blog on 23 Nov 2026
+           'confirmed the Lean statement matches RH and that the proof passed independent checks.')   # byline as changed on the blog on 23 Nov 2026
 ST_MORE = f'More independent checks: <a href="{DREW}">math.mit.edu/~drew/grh</a>.'
 ST_SHORT = f'{ST_CERT} {ST_MORE}'
 ST_META = plain(ST_CERT)
@@ -2128,8 +2128,14 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
     styles += hub_css
     if overlay:
         body += hub_js
+    template = TPL.replace('  @PANEL_HEADING@\n', '') if view == 'read' else TPL
+    if path == '/':
+        intro = re.search(r'<!--home-intro-->(.*?)<!--/home-intro-->', body, re.S)
+        assert intro
+        body = body.replace(intro.group(0), '')
+        template = template.replace('@MAP@', intro.group(1) + '@MAP@', 1)
     t = fill_slots(
-        TPL.replace('  @PANEL_HEADING@\n', '') if view == 'read' else TPL,
+        template,
         title=H(title, quote=False), description=HA(desc), head=page_head, styles=styles,
         body_attributes=body_attributes, shell_script=f'<script src="{SHELL_F}" defer></script>',
         skip_target='#pagebody' if overlay else list_url,
@@ -2360,7 +2366,7 @@ def route_glyph(d, color):
             + shapes + '</svg></span>')
 def steps_txt(d):
     return 'The main theorem' if d == 0 else f'{d} import step{"" if d == 1 else "s"} to the main theorem'
-STATUS = (f'<p class="meta">Proof status as of {AS_OF_TXT}: {ST_SHORT[0].lower()}{ST_SHORT[1:]} Names and descriptions on this map '
+STATUS = ('<p class="meta"><a href="/how-we-know/">As of 4 Dec 2026, the original archive\'s theorem has been matched to RH as Mathlib states it, and its proof accepted by Lean\'s kernel and independently written checkers (assuming they are free of bugs).</a> Names and descriptions on this map '
           'are written by Claude from samples of the code and may be wrong.</p>')
 # checked clusters (data/core-names.yaml) say so instead, with a badge that links to the evidence on the same page
 STATUS_CK = STATUS.replace('Names and descriptions on this map are written', "This cluster's name and description were checked "
@@ -2801,8 +2807,7 @@ LEARN_D = ('Learn the Lean proof of the Riemann hypothesis through six paths for
            'and the dependency tree for Alpöge’s original proof.')
 learn = (breadcrumbs([('Home', '/'), ('Learning path', '')]) + '<div class="eyebrow">Learning path</div>'
          '<h1>The Riemann hypothesis proof, step by step</h1>' + SHARE_SLOT
-         + '<p class="lede">Follow the six parts of Sernau’s compact proof or explore the '
-         '<a href="/learn/#alpoge-learning-tree">Alpöge original learning tree</a>.</p>'
+         + '<p class="lede">Start with the six paths through Sernau\'s compact edition, which put prerequisites before the ideas that use them. For Alpöge\'s original archive, the learning tree works back from the main theorem to school and first-year university maths.</p>'
          + concept_map.overview()
          + '<div class="evidence-article"><h2 id="alpoge-learning-tree">Alpöge original learning tree</h2>'
          '<p>From the Riemann hypothesis down to school maths, '
@@ -2852,7 +2857,7 @@ def route_branch(k):
 
 route_body = ('<div id="original-route">' + route_intro(
     'Alpöge original', 'Route', 'The route to the main theorem',
-    'The main theorem ★ sits at the centre. Each ring holds the clusters that many import steps away, and its width shows how many there are. Hover or tap a ring to count it, and activate it to list those clusters.')
+    'The original proof map groups 175,027 of Alpöge\'s 175,187 Lean files into 2,647 clusters, arranged by import distance from the main theorem, which sits at the centre.') + '<p>Hover or tap a ring to count it, and activate it to list those clusters.</p>'
     + f'{STATUS}<div data-route-graphic></div><div data-route-fallback>'
     '<h2>Clusters by depth</h2><p>Rings around the main theorem, from the centre out:</p><ul>'
     + ''.join(f'<li><a href="/list/?depth={d}">{"Depth 0 (the main theorem)" if d == 0 else "Depth " + str(d)}</a>: {_plural(DEPTHS[d], "cluster")}</li>' for d in sorted(DEPTHS))

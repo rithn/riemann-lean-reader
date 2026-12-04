@@ -15,7 +15,7 @@ target_queries:
 
 # Luke Sernau’s shorter Lean proof of the Riemann hypothesis
 
-On 25 November 2026, Luke Sernau published two shorter Lean reworkings of the proof Levent Alpöge developed with Claude. Both establish the same five theorems as the original, covering classical RH and GRH for Dirichlet L-functions. Andrew Sutherland independently verified both shorter editions at commit `72fead10`. [Pinned release](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207) · [MIT verification](https://math.mit.edu/~drew/shortgrh/)
+On 25 November 2026, Luke Sernau published two shorter Lean reworkings of the proof Levent Alpöge developed with Claude. Both state the same five theorems as the original, and both were accepted by independent checkers, covering classical RH and GRH for Dirichlet L-functions. Andrew Sutherland independently verified both shorter editions at commit `72fead10`. [Pinned release](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207) · [MIT verification](https://math.mit.edu/~drew/shortgrh/)
 
 ## Which edition should I open? {#which-edition}
 
