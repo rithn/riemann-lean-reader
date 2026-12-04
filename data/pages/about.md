@@ -73,7 +73,7 @@ Updates are posted on X by [@RiemannMap](https://x.com/RiemannMap). The [changel
 
 Everything this site made (page text, cluster and theme names and descriptions, the map layout, images and the JSON files) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean source and upstream documentation keep their own licences. The readable source and guide are Apache 2.0, copyright Anthropic, PBC, with project-specific notice and attribution. [Apache licence](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/LICENSE) · [Readable notice](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/NOTICE) · [Upstream attribution](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/ATTRIBUTION.md)
 
-## Corrections we've made
+## Corrections we've made {#corrections}
 
 Dated changes that fixed something this site had wrong or unclear. The [changelog](/changelog/) lists every change.
 

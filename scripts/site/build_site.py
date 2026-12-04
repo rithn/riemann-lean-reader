@@ -60,7 +60,7 @@ TH = {t['id']: t for t in M['themes']}
 # asset versions (?v=…, data-v="…") and anything the caller strips (the Share bar). scripts/site/indexnow.py reads the
 # same hashes to submit only the pages that changed since its last submission.
 import hashlib
-today = datetime.date.today().isoformat()
+today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date().isoformat()
 STATE_F = os.path.join(STAGE_STATE, 'lastmod.json')
 STATE = json.load(open(STATE_F)) if os.path.exists(STATE_F) else {}
 NEW_STATE = {}
@@ -1886,14 +1886,14 @@ def _phone_day(text):
 def _phone_plain(html):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html)).strip()
 
-def phone_reading_header(path, body):
+def phone_reading_header(path, body, revision):
     m = PHONE_HEAD_RE.search(body)
     if not m:
         print(f'WARNING phone header: no header pattern on {path}')
         return body
     g = m.groupdict()
     tm = re.search(r'datetime="(\d{4}-\d\d-\d\d)"', g['by'] or '')
-    day = (datetime.date.fromisoformat(tm[1]).strftime('%-d %b') if tm else _phone_day(_phone_plain(g['asof'] or '')))
+    day = datetime.date.fromisoformat(revision).strftime('%-d %b') if tm or g['asof'] else ''
     upd = f'<span class="rp-upd" hidden> · updated {day}</span>' if day else ''
     if g['eb']:
         eb = g['eb'].replace('</div>', upd + '</div>')
@@ -1911,7 +1911,7 @@ def phone_reading_header(path, body):
         changed = re.search(r'<h2>What changed</h2>\s*<ul>\s*<li>\s*<p><strong>([^<]*)</strong>', body)
         if changed:
             body = body.replace('<h2>What changed</h2>', '<h2 id="what-changed">What changed</h2>', 1)
-            extra_end = f'<a class="rp-button rp-gold" href="#what-changed" hidden>What changed · {_phone_day(changed[1])} ›</a>'
+            extra_end = f'<a class="rp-button rp-gold" href="#what-changed" hidden>What changed ›</a>'
         body = body.replace('<p><em>Last updated', '<p class="rp-lu"><em>Last updated', 1)
     if path == '/timeline/':
         extra_end, body = phone_timeline_extras(body)
@@ -1993,7 +1993,7 @@ def phone_faq(body, styles):
         else:
             top.append(r)
     order = [rows[0], *top, *(r for r in rows[1:] if r not in top)]
-    index = (f'<details class="article-detail pf-index" hidden><summary>All {len(rows)} questions</summary><ol>'
+    index = (f'<details class="article-detail pf-index" hidden><summary>{len(rows)} main questions</summary><ol>'
              + ''.join(f'<li><a href="#{hid}">{H(text)}</a></li>' for hid, text in order) + '</ol></details>\n')
     second = body.index(f'<h3 id="{rows[1][0]}">')
     body = body[:second] + index + body[second:]
@@ -2031,7 +2031,7 @@ def alpoge_phone_markup():
 '''
 
 
-def shell(path, title, desc, route, body, page_head, *, edition='', view=None, embed_target=None):
+def shell(path, title, desc, route, body, page_head, *, edition='', view=None, embed_target=None, revision=None):
     view = view or route.split('/')[0] or 'map'
     readable = edition == 'sernau'
     engine = edition or 'alpoge'
@@ -2077,7 +2077,7 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
     switch = edition_switch(edition, view) if edition else ''
     panel_heading = switch if not overlay else ''
     if overlay and path in PHONE_READING:
-        body = phone_reading_header(path, body)
+        body = phone_reading_header(path, body, revision)
     if overlay and path == '/faq/':
         body, styles = phone_faq(body, styles)
     if overlay:
@@ -2160,7 +2160,10 @@ def page(path, title, desc, route, body, lds=(), priority=.5, md=None, img=None,
             assert fm, msg
             print('WARNING (reviewed page metadata):', msg)
 
-    date = lastmod(path, title, desc, phone_lastmod_strip(SHARE_RE.sub('', body)), mirror=md)
+    revision_parts = [title, desc, phone_lastmod_strip(SHARE_RE.sub('', body))]
+    if path == '/':
+        revision_parts.append(DATA_DATE)
+    date = lastmod(path, *revision_parts, mirror=md)
     body = body.replace('{{UPDATED}}', date)
     # Use the existing content revision date for the byline, sitemap and Article.
     if path in BYLINED_PAGES:
@@ -2187,7 +2190,7 @@ def page(path, title, desc, route, body, lds=(), priority=.5, md=None, img=None,
             page_head = page_head.replace(f'<link rel="canonical" href="{H(SITE + path)}">\n', '<meta name="robots" content="noindex">\n')
         elif noindex:
             page_head += '<meta name="robots" content="noindex, follow">\n'
-    text = shell(path, title, desc, route, body, page_head.replace('{{UPDATED}}', date), edition=edition, view=view)
+    text = shell(path, title, desc, route, body, page_head.replace('{{UPDATED}}', date), edition=edition, view=view, revision=date)
     if is404:
         (Path(OUT) / path.strip('/')).write_text(text, encoding='utf-8')
         return
@@ -3253,6 +3256,10 @@ for f, fm, t, crumb, eb, pr in DRAFTS:
     if fm.get('structured_data') == 'FAQPage':
         pairs = faq_pairs(t)
         assert len(pairs) >= 10, f'{f}: FAQPage with only {len(pairs)} questions'
+        if path == '/faq/':
+            described_count = re.search(r'\b(\d+) common questions\b', fm['description'])
+            assert described_count and int(described_count[1]) == len(pairs), (
+                f'{f}: description question count does not match FAQPage count {len(pairs)}')
         lds.insert(1, faq_ld(pairs))
     page(path, fm['title'], fm['description'], 'page', body, lds, pr, fm=True, view='doc' if doc else None,
          md=md_abs(figures_md(f'# {h1}\n\n{t}' + (
@@ -3732,6 +3739,7 @@ def change_html(e):
     return body
 clog = (breadcrumbs([('Home', '/'), ('Changelog', '')]) + '<div class="eyebrow">Changelog</div>'
         '<h1>What changed on this site</h1><p class="lede">Dated changes to the map, its pages and the proof status it reports. '
+        'Corrections to earlier pages are listed on <a href="/about/#corrections">About</a>. '
         'Follow along with the <a href="/changelog/feed.xml">RSS feed</a> or <a href="' + X_SITE + '">@RiemannMap on X</a>.</p>'
         + NEWSLETTER_HTML
         + ''.join(f'<h2 id="{e["anchor"]}">{H(e["title"])} <small>{datetime.date.fromisoformat(str(e["date"])).strftime("%-d %b %Y")}</small></h2>'
@@ -3874,12 +3882,24 @@ build_sernau_pages(sernau_data, render_readable, share_slot=SHARE_SLOT,
 # Embed shells are static. The selected view and filters live in the query string.
 for normal, embed_path in EMBED_PATHS.items():
     edition = 'alpoge' if normal == ALPOGE_MAP else 'sernau'
-    title = 'Alpöge original map' if edition == 'alpoge' else 'Sernau readable map'
+    title = 'Home map' if normal == '/' else ('Alpöge original map' if edition == 'alpoge' else 'Sernau readable map')
     folder = Path(OUT) / embed_path.strip('/')
     folder.mkdir(parents=True, exist_ok=True)
     (folder / 'index.html').write_text(shell(
         embed_path, f'{title} · RH Lean Explorer', 'Interactive map of the Lean proof of the Riemann hypothesis.',
         '', '', '', edition=edition, embed_target=normal), encoding='utf-8')
+
+# Legacy beginner URL: a utility handoff, excluded from page state and discovery lists.
+simple_folder = Path(OUT) / 'what-is-the-riemann-hypothesis' / 'simple'
+simple_folder.mkdir(parents=True, exist_ok=True)
+(simple_folder / 'index.html').write_text(
+    '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
+    '<title>Riemann hypothesis explained simply · RH Lean Explorer</title>\n'
+    '<meta http-equiv="refresh" content="0; url=/what-is-the-riemann-hypothesis/#simple">\n'
+    '<link rel="canonical" href="https://riemannhypothesissolved.com/what-is-the-riemann-hypothesis/">\n'
+    '<meta name="robots" content="noindex, follow">\n'
+    '</head><body><p><a href="/what-is-the-riemann-hypothesis/#simple">'
+    'Read the simple explanation of the Riemann hypothesis</a>.</p></body></html>\n', encoding='utf-8')
 
 # ---------- /api/: small JSON files for machines (short cache; /data/ is the app's own versioned format)
 os.makedirs(os.path.join(OUT, 'api'), exist_ok=True)
@@ -4020,7 +4040,7 @@ page('/api/', f'API · {SITE_NAME}', API_INDEX['description'], 'page', API_BODY,
 llms = (f'# {SITE_NAME}\n\n> {HOME_LONG}\n\n'
         f'The Alpöge map charts {FILES_TXT} in {len(CL):,} clusters and {len(TH)} themes. '
         f'Names and descriptions are written by Claude from samples of the code and may be wrong, except the {len(CHECKED)} core clusters marked "Checked against the code". Every page has a Markdown copy at <page>index.md, except the Sernau file readings and the API, embedded-map and Lean source reader pages.\n\n'
-        f'## Status (as of {STATUS_VERIFICATION_AS_OF})\n\n'
+        f'## Status (page updated {NEW_STATE["/status/"][1]}; latest verification report {STATUS_VERIFICATION_AS_OF})\n\n'
         + ''.join(f'- {e["date"]}: {e["event"]} Source: {e["source"]}\n' for e in STATUS_FACTS)
         + f'- {plain(ST_QUOTE)}\n- Verified: {mdtext(ST_VERIFIED)}\n- The joint statement certifies four criteria:\n'
         + ''.join(f'  {i}. {mdtext(x)}\n' for i, x in enumerate(ST_CHECKS, 1))

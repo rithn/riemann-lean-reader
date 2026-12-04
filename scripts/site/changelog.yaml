@@ -4,6 +4,15 @@
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
 - date: 2026-12-04
+  title: Consistent page dates, labels and corrections links
+  published_at: 2026-12-04T11:39:25Z
+  items:
+    - "Page dates and labels are made consistent, and a dead beginner URL now redirects to the simple explanation. Corrections to earlier pages are linked from the changelog."
+  links:
+    - label: Corrections
+      url: /about/#corrections
+
+- date: 2026-12-04
   title: A reported error in Adriazola's reconstruction
   items:
     - "Guides notes Jesús Vilela's report of a character-counting error in Proposition 17.21 of Jimmie Adriazola's 297-page reconstruction; the repository's later manuscript replaces that argument with a multiplicity argument. This concerns the reconstruction, not the Lean proof."
