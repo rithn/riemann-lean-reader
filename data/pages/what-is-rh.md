@@ -17,9 +17,9 @@ as_of: "29 Nov 2026"
 
 # What is the Riemann hypothesis?
 
-*As of 29 Nov 2026. Pick the level that suits you: [Simple](#simple) · [Student](#student) · [Expert](#expert).*
+The Riemann hypothesis says that every non-trivial zero of the Riemann zeta function has real part ½. It is equivalent to a precise bound on how far the count of primes can stray from its smooth estimate.
 
-**The Riemann hypothesis is a claim about where a famous function, the Riemann zeta function, equals zero. It says that every "non-trivial" zero lies on one straight line.** A Lean-checked proof was released on 20 Nov 2026. See [status](/status/) for what was checked.
+Pick the level that suits you: [Simple](#simple) · [Student](#student) · [Expert](#expert).
 
 Alpöge’s original release includes Lean code and a four-page note. Sernau’s two shorter rewrites prove the same statements. [How the proof was checked](/how-we-know/) · [Compare the editions](/shorter-riemann-hypothesis-proof/)
 

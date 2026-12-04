@@ -4,6 +4,17 @@
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
 - date: 2026-12-04
+  title: Direct answers and proof-check wording
+  published_at: 2026-12-04T17:23:47Z
+  items:
+    - "Pages now open with a direct answer, /status/ gains a dated verdict and status table, and wording about the checks now says what was checked rather than calling the proof correct. New FAQ: could a bug in Lean's checker make the proof wrong?"
+  links:
+    - label: Status
+      url: /status/
+    - label: FAQ
+      url: /faq/
+
+- date: 2026-12-04
   title: Consistent page dates, labels and corrections links
   published_at: 2026-12-04T11:42:30Z
   items:

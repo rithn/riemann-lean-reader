@@ -358,7 +358,7 @@ def mdtext(h):   # links and code only, which is all the status HTML uses
     return _html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'</?code>', '`', h)))
 # short form: footers, meta, the app's home lede
 ST_CERT = (f'On 21 Nov 2026 a <a href="{STMT}">joint statement</a> by the Lean FRO and the Mathlib Initiative '
-           'certified the Lean statement and proof.')   # byline as changed on the blog on 23 Nov 2026
+           'confirmed the Lean statement matches RH and that the proof passed independent checks.')   # byline as changed on the blog on 23 Nov 2026
 ST_MORE = f'More independent checks: <a href="{DREW}">math.mit.edu/~drew/grh</a>.'
 ST_SHORT = f'{ST_CERT} {ST_MORE}'
 ST_META = plain(ST_CERT)
@@ -2002,7 +2002,19 @@ def phone_faq(body, styles):
 # ===== end phone: /faq/ =====
 
 
-def mobile_map_markup(status):
+def mobile_map_markup(status, *, home_overview=None):
+    if home_overview is not None:
+        # A separate, native phone disclosure: the existing phone map hides #panel.
+        overview = re.sub(r'<!--phone-overview-->.*?<!--/phone-overview-->', '', home_overview, flags=re.S)
+        overview = overview.replace('id="map-detail"', 'id="home-phone-overview"').replace('class="hero dk"', 'class="hero"').replace('id="groups-title"', 'id="home-phone-groups-title"')
+        return f'''<nav id="map-chips" class="map-phone" aria-label="Source groups"></nav>
+<section id="map-phone-panel" class="map-phone" aria-label="Proof map information">
+  <details class="map-phone-peek home-overview-sheet">
+    <summary aria-label="Expand or collapse the home overview">RH map · machine-checked · no peer review yet ›</summary>
+    {overview}
+  </details>
+  <div id="map-phone-selection" hidden></div>
+</section>'''
     theorem = next(t for t in sernau_data['theorems'] if t['name'] == 'riemannHypothesis')
     return f'''<nav id="map-chips" class="map-phone" aria-label="Source groups"></nav>
 <section id="map-phone-panel" class="map-phone" aria-label="Proof map information">
@@ -2082,6 +2094,20 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
         body, styles = phone_faq(body, styles)
     if overlay:
         body = switch + body
+    if path == '/':
+        # Home-only rules: paragraphs flow inside the actual phone sheet, not above the graph.
+        page_head += '''<style id="home-overview-layout">
+@media (max-width: 600px) and (scripting: enabled) {
+  #map-phone-panel details.home-overview-sheet:not([hidden]) { display: block; }
+  #map-phone-panel details.home-overview-sheet > summary { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 48px; white-space: nowrap; cursor: pointer; list-style: none; }
+  #map-phone-panel details.home-overview-sheet > summary::-webkit-details-marker { display: none; }
+  #home-phone-overview { padding: 12px 6px; white-space: normal; }
+  #home-phone-overview p { position: static; display: block; }
+  #home-phone-overview a { display: inline; min-height: 0; }
+  #home-phone-overview .btn { display: inline-flex; min-height: 44px; }
+  #home-phone-overview .hero { font-size: 22px; }
+}
+</style>'''
     phone_about_head, phone_about_tail = phone_about_assets(path)
     page_head += phone_about_head
     body += phone_about_tail
@@ -2094,7 +2120,7 @@ def shell(path, title, desc, route, body, page_head, *, edition='', view=None, e
     if view == 'doc':
         return press_doc(path, title, desc, body, page_head, styles, status_html, footer, map_url)
     menu_button, site_menu = site_menu_markup(readable, list_url, route_url, edition)
-    mobile_map = (mobile_map_markup(status) if readable and view == 'map' else '') + site_menu
+    mobile_map = (mobile_map_markup(status, home_overview=body if path == '/' else None) if readable and view == 'map' else '') + site_menu
     alpoge_phone = engine == 'alpoge' and view in ('map', 'cluster', 'theme', 'list')
     if alpoge_phone:
         mobile_map = alpoge_phone_markup() + mobile_map
@@ -2360,7 +2386,7 @@ def route_glyph(d, color):
             + shapes + '</svg></span>')
 def steps_txt(d):
     return 'The main theorem' if d == 0 else f'{d} import step{"" if d == 1 else "s"} to the main theorem'
-STATUS = (f'<p class="meta">Proof status as of {AS_OF_TXT}: {ST_SHORT[0].lower()}{ST_SHORT[1:]} Names and descriptions on this map '
+STATUS = ('<p class="meta"><a href="/how-we-know/">As of 4 Dec 2026, the original archive\'s theorem has been matched to RH as Mathlib states it, and its proof accepted by Lean\'s kernel and independently written checkers (assuming they are free of bugs).</a> Names and descriptions on this map '
           'are written by Claude from samples of the code and may be wrong.</p>')
 # checked clusters (data/core-names.yaml) say so instead, with a badge that links to the evidence on the same page
 STATUS_CK = STATUS.replace('Names and descriptions on this map are written', "This cluster's name and description were checked "
@@ -2801,8 +2827,7 @@ LEARN_D = ('Learn the Lean proof of the Riemann hypothesis through six paths for
            'and the dependency tree for Alpöge’s original proof.')
 learn = (breadcrumbs([('Home', '/'), ('Learning path', '')]) + '<div class="eyebrow">Learning path</div>'
          '<h1>The Riemann hypothesis proof, step by step</h1>' + SHARE_SLOT
-         + '<p class="lede">Follow the six parts of Sernau’s compact proof or explore the '
-         '<a href="/learn/#alpoge-learning-tree">Alpöge original learning tree</a>.</p>'
+         + '<p class="lede">Start with the six paths through Sernau\'s compact edition, which put prerequisites before the ideas that use them. For Alpöge\'s original archive, the learning tree works back from the main theorem to school and first-year university maths.</p>'
          + concept_map.overview()
          + '<div class="evidence-article"><h2 id="alpoge-learning-tree">Alpöge original learning tree</h2>'
          '<p>From the Riemann hypothesis down to school maths, '
@@ -2852,7 +2877,7 @@ def route_branch(k):
 
 route_body = ('<div id="original-route">' + route_intro(
     'Alpöge original', 'Route', 'The route to the main theorem',
-    'The main theorem ★ sits at the centre. Each ring holds the clusters that many import steps away, and its width shows how many there are. Hover or tap a ring to count it, and activate it to list those clusters.')
+    'The original proof map groups 175,027 of Alpöge\'s 175,187 Lean files into 2,647 clusters, arranged by import distance from the main theorem, which sits at the centre.') + '<p>Hover or tap a ring to count it, and activate it to list those clusters.</p>'
     + f'{STATUS}<div data-route-graphic></div><div data-route-fallback>'
     '<h2>Clusters by depth</h2><p>Rings around the main theorem, from the centre out:</p><ul>'
     + ''.join(f'<li><a href="/list/?depth={d}">{"Depth 0 (the main theorem)" if d == 0 else "Depth " + str(d)}</a>: {_plural(DEPTHS[d], "cluster")}</li>' for d in sorted(DEPTHS))
@@ -3814,7 +3839,7 @@ original_map = map_overview(
           + ''.join(overview_theme(t) for t in sorted(TH, key=lambda t: -sum(fcount[k] for k in TH[t]['clusters']))) + '</div>'
           + f'<h2>Explore the proof</h2><ul class="rows"><li><a href="{original_main["href"]}">Read the Lean declaration</a></li>'
           '<li><a href="/list/">Browse clusters</a></li><li><a href="/route/">Follow the original route</a></li>'
-          '<li><a href="/status/">Status of the proof</a></li><li><a href="/how-we-know/">How we know the proof is correct</a></li>'
+          '<li><a href="/status/">Status of the proof</a></li><li><a href="/how-we-know/">How the proof was checked</a></li>'
           f'<li><a href="/core/">{H(CORE_NAV)}</a></li><li><a href="/proof-in-numbers/">{H(NUMBERS_NAV)}</a></li>'
           '<li><a href="/shorter-riemann-hypothesis-proof/">Compare the proof editions</a></li></ul>'),
 )

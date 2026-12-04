@@ -15,7 +15,7 @@ layout: doc
 
 # Press and reactions
 
-News coverage and what mathematicians have said about the Lean proof of the Riemann hypothesis, newest first.
+This page collects news coverage and mathematicians' reactions to Alpöge's Lean proof. It also tracks Alessandro Masullo's [separate manuscript](/press/#masullo-gaps), whose formalization project records a counterexample to one printed bound and an unproved cancellation of zeros; those findings do not concern Alpöge's proof.
 
 {{press_feed}}
 

@@ -1,6 +1,6 @@
 ---
 title: "Riemann hypothesis proof FAQ: Claude, Lean, prize, crypto"
-description: "Short, sourced answers to 34 common questions on the Lean proof of the Riemann hypothesis: who, how it was checked, how long, the prize and cryptography."
+description: "Short, sourced answers to 35 common questions on the Lean proof of the Riemann hypothesis: who, how it was checked, how long, the prize and cryptography."
 h1: "Frequently asked questions about the Lean proof of the Riemann hypothesis"
 path: /faq/
 target_queries:
@@ -27,11 +27,11 @@ fold_sections:
 
 # Frequently asked questions about the Lean proof of the Riemann hypothesis
 
-*As of 4 Dec 2026. Each answer links to its source. For dates and the latest checks, see [status](/status/).*
+As of 4 Dec 2026, Alpöge's Lean proof of the Riemann hypothesis has been [machine-checked and independently re-checked](/how-we-know/) (assuming the Lean kernel and checkers are free of bugs); no peer-reviewed paper has been announced, and Clay still lists the problem as ["Active"](https://www.claymath.org/millennium/riemann-hypothesis/).
 
 ### Has the Riemann hypothesis been solved?
 
-Levent Alpöge released a Lean proof of the Riemann hypothesis on 20 Nov 2026. On 21 Nov the Lean FRO and the Mathlib Initiative certified that the statement and the proof are correct. Independent checkers compiled all 175,187 modules and replayed the proof through several kernels. Alpöge says he intends to write the argument up later.
+Levent Alpöge released a Lean proof of the Riemann hypothesis on 20 Nov 2026. On 21 Nov the statement was matched to RH as Mathlib states it, and the proof was accepted by Lean's kernel and independent checkers, assuming they are free of bugs. Independent checkers compiled all 175,187 modules and replayed the proof through several kernels. Alpöge says he intends to write the argument up later.
 
 Source: [Joint statement by the Lean FRO and the Mathlib Initiative](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
@@ -83,7 +83,7 @@ For the original archive, experts vetted Mathlib’s statement, the library comp
 
 ### Do mathematicians still need to confirm that the Lean code proves the real Riemann hypothesis? {#real-riemann-hypothesis}
 
-No. On 21 Nov 2026 the Lean FRO and the Mathlib Initiative certified that the formal statement is the Riemann hypothesis as Mathlib states it. Two independent tools confirmed that the theorem proved in the Lean archive matches that statement. The [joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) records those checks, and [How we know](/how-we-know/) explains how they were carried out.
+The statement check is done: experts vetted Mathlib's definition of RH, and separate tools matched the archive's theorem to it. Accepting the proof still relies on trusting the checkers; understanding why it works is a further task.
 
 What remains is to understand why the proof works. A readable mathematical account would explain the ideas in the argument and how they fit together. See [Publication and the Clay prize](/status/#publication-and-the-clay-prize) for the status of the write-up.
 
@@ -147,6 +147,12 @@ Source: [Sutherland's verification page](https://math.mit.edu/~drew/grh/)
 Yes, and a public list exists. D. J. Bernstein’s page “False computer-checked proofs” (version 20261125) links to reports of soundness bugs, which at least potentially let false statements pass, in several proof checkers. For Lean 3 and Lean 4 in default usage, excluding the nanoda checker and `native_decide`, it counts 23 reports, the latest dated 20 Sep 2026. Its counts for other systems include 20 for Isabelle and 111 for Coq/Rocq. The page advises that running a proof through several checkers can help, though “sometimes bugs are shared by multiple checkers”. It does not mention the Riemann hypothesis or this proof, and it lists reports of bugs, not false results that were published. The Lean proof here was accepted by several independently implemented kernels, and its statement was compared with Mathlib’s, not just compiled. See [how we know](/how-we-know/).
 
 Source: [Bernstein, “False computer-checked proofs”](https://cr.yp.to/proofs/falseccp.html)
+
+### Could a bug in Lean's checker make the proof wrong?
+
+In principle, yes: a bug could make a checker accept an invalid proof. Lean keeps its trusted core to a small kernel, and the same proof was also accepted by separately written checkers (nanoda, con-leche, con-ron).
+
+For a bug to matter, the invalid step would have to get past all of them, or some assumption they share would have to fail. The cross-checks make that unlikely, but they don't prove every checker is bug-free. [Independent checks](/how-we-know/#independent-checks) · [What you have to trust](/how-we-know/#what-you-have-to-trust)
 
 ### How long is the proof?
 

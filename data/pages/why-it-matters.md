@@ -16,9 +16,9 @@ as_of: "29 Nov 2026"
 
 # Why does the Riemann hypothesis matter?
 
-*As of 29 Nov 2026. The proof's status is on the [status page](/status/).*
+The Riemann hypothesis gives the best possible bound on the error in counting primes. Proving it does not by itself break RSA or Diffie–Hellman encryption.
 
-**With the proof certified in Lean, the Riemann hypothesis is a theorem. Results that were stated "assuming the Riemann hypothesis" no longer need the assumption.**
+**With the proof machine-checked in Lean (assuming the Lean kernel and checkers are free of bugs), the Riemann hypothesis is a theorem. Results that were stated "assuming the Riemann hypothesis" no longer need the assumption.**
 
 For the claim itself, see [what is the Riemann hypothesis](/what-is-the-riemann-hypothesis/).
 
