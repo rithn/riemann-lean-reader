@@ -3,6 +3,14 @@
 # links for the affected dated passage and supporting sources.
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
+- date: 2026-12-05
+  title: FAQ wording on the proof checks
+  items:
+    - "The FAQ question \"How do we know the proof is correct?\" is now \"How was the proof checked?\" and links to the question on checker bugs. The answers on whether RH is solved and on the statement check now name the assumption that the Lean checkers are free of bugs."
+  links:
+    - label: FAQ
+      url: /faq/
+
 - date: 2026-12-04
   title: Direct answers and proof-check wording
   published_at: 2026-12-04T17:23:47Z
