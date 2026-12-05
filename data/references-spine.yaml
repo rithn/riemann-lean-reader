@@ -796,7 +796,7 @@ clusters:
     - cluster summary mentions "a Dirac-operator inequality"; I identified the Parthasarathy paper by topic. Not named in the blueprint.
     note: My suggestion; not read, not matched to a Lean statement.
 - id: k1091
-  title: Bernoulli numbers for Dirichlet characters, plus the final step from GRH to RH
+  title: Bernoulli numbers for Dirichlet characters, plus the final step from Dirichlet L-functions to the Riemann hypothesis
   depth: 4
   current_book_reference: Washington, Introduction to Cyclotomic Fields, ch. 4
   current_book_verdict: ok

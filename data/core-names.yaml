@@ -101,7 +101,7 @@ k2463:
     feed conditional lemmas, some discharged by proved theorems'
 k1091:
   verdict: minor fix
-  title: Bernoulli numbers for Dirichlet characters, plus the final step from GRH to RH
+  title: Bernoulli numbers for Dirichlet characters, plus the final step from Dirichlet L-functions to the Riemann hypothesis
   plain: 'Most of these files are a proved library on generalised Bernoulli numbers attached to Dirichlet characters: how
     they relate to L-values at negative integers, their denominators, their size, and how they change when the modulus changes.
     A few small files carry the last step of the project. They take "no Dirichlet L-function vanishes right of the line Re

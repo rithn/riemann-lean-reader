@@ -435,7 +435,7 @@
 "k0434": ["global-frames-and-strong-approximation-for-stabilisers"],
 "k0435": ["terms-orbits-and-heights-for-self-dual-local-lattices"],
 "k0436": ["finiteness-and-mass-of-unitary-lattice-classes"],
-"k0437": ["chain-size-windows-and-a-bridge-to-a-growth-bound-with-rh"],
+"k0437": ["chain-size-windows-and-a-bridge-to-a-growth-bound-with-rh", "chain-size-windows-and-a-bridge-to-a-growth-bound-tied-to"],
 "k0438": ["mean-height-descent-divisor-inequalities-and-hook-log-bounds"],
 "k0439": ["basic-facts-about-hermitian-terms-and-frame-moves"],
 "k0440": ["root-discriminant-regulator-and-dedekind-zeta-size-bounds"],
