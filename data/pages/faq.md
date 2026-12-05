@@ -31,7 +31,7 @@ As of 4 Dec 2026, Alpöge's Lean proof of the Riemann hypothesis has been [machi
 
 ### Has the Riemann hypothesis been solved?
 
-Levent Alpöge released a Lean proof of the Riemann hypothesis on 20 Nov 2026. On 21 Nov the proof statement was matched to RH as Mathlib states it, and the proof was accepted by Lean's kernel and independent checkers. So the RH can be considered solved, assuming the Lean checkers are free of bugs. Independent checkers compiled all 175,187 modules and replayed the proof through several kernels. Alpöge says he intends to write the argument up later.
+Levent Alpöge released a Lean proof of the Riemann hypothesis on 20 Nov 2026. On 21 Nov the proof statement was matched to the Riemann hypothesis as Mathlib states it, and the proof was accepted by Lean's kernel and independent checkers. So the Riemann hypothesis can be considered solved, assuming the Lean checkers are free of bugs. Independent checkers compiled all 175,187 modules and replayed the proof through several kernels. Alpöge says he intends to write the argument up later.
 
 Source: [Joint statement by the Lean FRO and the Mathlib Initiative](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
@@ -83,7 +83,7 @@ For the original archive, experts vetted Mathlib’s statement, the library comp
 
 ### Do mathematicians still need to confirm that the Lean code proves the real Riemann hypothesis? {#real-riemann-hypothesis}
 
-The statement check is done: experts vetted Mathlib's definition of RH, and separate tools matched the archive's theorem to it. Accepting the proof still relies on trusting the Lean checker; understanding why it works is a further task.
+The statement check is done: experts vetted Mathlib's definition of the Riemann hypothesis, and separate tools matched the archive's theorem to it. Accepting the proof still relies on trusting the Lean checker; understanding why it works is a further task.
 
 A readable mathematical account would explain the ideas in the argument and how they fit together. See [Publication and the Clay prize](/status/#publication-and-the-clay-prize) for the status of the write-up.
 
