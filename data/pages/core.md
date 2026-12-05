@@ -86,7 +86,7 @@ Proves results about lattices over the integers of a number field that carry a H
 - `genusCovol` in `Formalism.HermitianLattices.HermitianLatticesProofs.GenusCovol`
 - `autFinite` in `Formalism.HermitianLattices.HermitianLatticesProofs.AutFinite`
 
-### 6. k1091: Bernoulli numbers for Dirichlet characters, plus the final step from GRH to RH
+### 6. k1091: Bernoulli numbers for Dirichlet characters, plus the final step from Dirichlet L-functions to the Riemann hypothesis
 
 [Cluster page](/cluster/k1091-bernoulli-numbers-and-dirichlet-characters/) · distance 4 · 45 files
 
