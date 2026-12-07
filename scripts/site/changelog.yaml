@@ -3,6 +3,17 @@
 # links for the affected dated passage and supporting sources.
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
+- date: 2026-12-08
+  title: Clay statement, Tau Ceti checks and new coverage
+  published_at: 2026-12-07T19:01:05Z
+  items:
+    - "The FAQ adds Clay's 4 December statement and updates Tau Ceti's reported checks and plans."
+    - "Timeline adds Lior Silberman's scheduled UBC seminar; press adds Le Monde, The Week and The Decoder."
+  links:
+    - {label: FAQ, url: /faq/}
+    - {label: Timeline, url: /timeline/}
+    - {label: Press, url: /press/}
+
 - date: 2026-12-05
   title: FAQ wording on the proof checks
   items:

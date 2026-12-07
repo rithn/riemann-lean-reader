@@ -2404,3 +2404,45 @@ entries:
   url: https://www.kqed.org/forum/2010101916236/has-ai-changed-the-field-of-mathematics-forever
   image: {file: null, source_url: null, licence: null, credit: null, kind: null}
   added: '2026-12-04'
+
+- id: le-monde-villani
+  tag: reaction
+  kind: editorial
+  headline: "Cédric Villani, Fields Medal laureate: In the face of AI, ‘we must restore the great mathematical edifice’"
+  name: Cédric Villani
+  source: Le Monde
+  date: '2026-12-05'
+  date_precision: day
+  date_verified: true
+  description: The mathematician reflects on understanding, education and open tools after recent AI-assisted results. English translation.
+  description_status: final
+  url: https://www.lemonde.fr/en/opinion/article/2026/12/05/cedric-villani-fields-medal-laureate-in-the-face-of-ai-we-must-restore-the-great-mathematical-edifice_6795835_23.html
+  added: '2026-12-08'
+- id: the-week-forshaw
+  tag: media
+  kind: article
+  headline: What does AI's proof of the Riemann hypothesis mean for mathematics?
+  name: Irenie Forshaw
+  source: The Week
+  date: '2026-12-04'
+  date_precision: day
+  date_verified: true
+  description: A roundup of published reactions on AI, mathematical understanding and the Clay prize question.
+  description_status: final
+  url: https://theweek.com/tech/what-does-ais-proof-of-the-riemann-hypothesis-mean-for-mathematics
+  added: '2026-12-08'
+- id: decoder-bastian
+  tag: media
+  kind: article
+  headline: "The AI Riemann proof is a moment of enormous historical significance, but humans must understand it"
+  original_headline: "Der KI-Riemann-Beweis ist ein Moment enormer historischer Signifikanz, aber Menschen müssen ihn verstehen"
+  language: de
+  name: Matthias Bastian
+  source: The Decoder
+  date: '2026-12-06'
+  date_precision: day
+  date_verified: true
+  description: Reports Clay's statement on the announcement and the role of human understanding.
+  description_status: final
+  url: https://the-decoder.de/der-ki-riemann-beweis-ist-ein-moment-enormer-historischer-signifikanz-aber-menschen-muessen-ihn-verstehen/
+  added: '2026-12-08'
