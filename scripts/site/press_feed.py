@@ -114,10 +114,13 @@ def press_feed_html(entries, initials, pictures):
             avatar = f'<div class="press-avatar {shape}" aria-hidden="true">{escape(wordmark if outlet else initials(entry["name"]))}</div>'
         query = fold(' '.join(entry.get(key) or '' for key in SEARCH_FIELDS))
         verb = 'Watch' if entry['kind'] == 'video' else 'Listen' if entry['kind'] == 'podcast' else 'Read'
+        label = entry.get('date_label') if entry['date_precision'] == 'approximate' else None
+        date_html = (f'<span>{escape(label)}</span>' if label else
+                     f'<time datetime="{entry["date"]}">{escape(press_date(entry))}</time>')
         tiles.append(
             f'<li><article class="press-tile" id="{id_}" data-q="{escape(query)}">'
             f'<div class="press-who">{avatar}<div><div class="press-name">{escape(entry["name"])}</div>'
-            f'<div class="press-source">{escape(source)} · <time datetime="{entry["date"]}">{escape(press_date(entry))}</time></div>'
+            f'<div class="press-source">{escape(source)} · {date_html}</div>'
             f'</div></div><div class="press-story"><h2>{escape(entry["headline"])}</h2>'
             f'<p>{escape(entry["description"])}</p><a class="btn" href="{escape(entry["url"])}">'
             f'{verb} on {escape(source)}</a></div></article></li>')
