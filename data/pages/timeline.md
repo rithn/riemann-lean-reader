@@ -8,7 +8,7 @@ target_queries:
   - riemann hypothesis timeline
   - when was the riemann hypothesis proved
   - riemann hypothesis proof date
-as_of: "1 Dec 2026"
+as_of: "8 Dec 2026"
 ---
 
 # Timeline of the Riemann hypothesis
@@ -117,5 +117,9 @@ For the current state, see [/status/](/status/).
 ## 1 Dec 2026 · Cambridge talk {#dec-1}
 
 - **1 December.** Jack Thorne is scheduled to give a Cambridge talk, ‘The Riemann Hypothesis,’ on the announced proof and its status. [Cambridge talk listing](https://talks.cam.ac.uk/talk/index/274363)
+
+## 4 Dec 2026 · UBC seminar {#dec-4}
+
+- **4 December.** Lior Silberman was scheduled to give a UBC seminar on the Riemann Hypothesis; its abstract describes the Lean proof and the effort to understand it. [UBC listing](https://www.math.ubc.ca/node/4056)
 
 For coverage and expert reactions, see [press](/press/). For the numbers, see [the proof in numbers](/proof-in-numbers/).
