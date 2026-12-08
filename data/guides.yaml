@@ -1733,6 +1733,10 @@ guides:
 # Related site pages for guide entries, keyed by guide slug. A card without a page (tamnd) may be a key and a target:
 # its card carries the links, and a link to it goes to its card on /guides/.
 related_guides:
+  eto:
+    eto-sernau: Eto’s companion to the readable edition
+  eto-sernau:
+    eto: Eto’s exposition of the original proof
   lean-statement:
     sutherland: Sutherland’s independent checks at MIT
     rubinstein-check: Rubinstein’s independent checks at Waterloo
@@ -1836,6 +1840,140 @@ readable_group_guides:
 # Reading guides share the catalogue and page layout. Their source links are
 # editorial references. Original archive map citations stay in the guides above.
 hub_guides:
+  - id: simkin-sernau
+    slug: simkin-sernau
+    page: true
+    trust_tier: 2
+    tier_note: Independent researcher, as stated in the pinned README.
+    edition: readable
+    author:
+      name: Michael Simkin
+      name_source: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/README.md
+      home: https://github.com/simsim314
+      role: Independent researcher
+      role_source: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/README.md
+      order_group: 2
+    title: A Full Prosification of Lean proof of GRH
+    url: https://github.com/simsim314/GRH-Prose-Sernau/tree/03e571822792df13e578e83987240b2e6bdeaadf
+    source_label: Pinned repository
+    date: '2026-12-02'
+    retrieved: '2026-12-08'
+    language: English
+    format: pdf
+    status: explains
+    licence: MIT
+    versions:
+      - version: 'v480-rc4 Tome A'
+        date: '2026-12-02'
+        url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_A.pdf
+        file_url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_A.pdf
+        local: research/guides/sources/simkin-sernau/Tome_A.pdf
+        pages: 278
+        sha256: e3991a0d756bb1ead509debdc39be4892c4c82bd371826043e163b52ed6f473e
+        md5: 8a27d56661316fd2d124a77f63ab76c4
+      - version: 'v480-rc4 Tome B'
+        date: '2026-12-02'
+        url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_B.pdf
+        file_url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_B.pdf
+        local: research/guides/sources/simkin-sernau/Tome_B.pdf
+        pages: 892
+        sha256: 37b7f345d714b5dd4171ae60789ba675ba92d8456564280537b0dc3f61a95cbb
+        md5: a77d6be5f1e863415140debf31957fa3
+      - version: 'v480-rc4 Tome C'
+        date: '2026-12-02'
+        url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_C.pdf
+        file_url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_C.pdf
+        local: research/guides/sources/simkin-sernau/Tome_C.pdf
+        pages: 794
+        sha256: 184cee81b964918fdc48c9521f9d578bf2ddc7f37856b467a6d4e2a010cbd27c
+        md5: ec3d00e70118cddc5dc0745a3d595a95
+      - version: 'v480-rc4 Tome D'
+        date: '2026-12-02'
+        url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_D.pdf
+        file_url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_D.pdf
+        local: research/guides/sources/simkin-sernau/Tome_D.pdf
+        pages: 341
+        sha256: 816927a0af1e22c5ecbf9f0a0e1d1f388b5c1e1b396b17acde3f152bc623876f
+        md5: f6e048c7c00b232cf8767de2a0cd510f
+      - version: 'v480-rc4 Tome E'
+        date: '2026-12-02'
+        url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_E.pdf
+        file_url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_E.pdf
+        local: research/guides/sources/simkin-sernau/Tome_E.pdf
+        pages: 387
+        sha256: 955bea5fd4aa3dfd9098eb12b0a153943d0fb0c5815cae2e827f9b4acadf8049
+        md5: 7e197954d345fb324d55e059e8a0aca7
+    ai_statement:
+      kind: assisted
+      quote: AI assisted with drafting and organization
+      url: https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/README.md
+    detail: 'Michael Simkin’s five-tome prose exposition has 2,692 pages. The author reports AI assistance with drafting and organization and says independent review of the prose and its source correspondence is ongoing.'
+    reading: |
+      ## Where to start
+
+      Start with the 25-page roadmap at the beginning of Tome A. Its sections 1–3 explain the analytic objective and comparison theorems; sections 4–8 guide readers through Tomes A–E; sections 9–11 cover the analytic conclusion, alternative reading paths and comparisons. Then follow the manuscripts relevant to the argument you want to examine.
+
+      ## Edition and scope
+
+      The work names Sernau’s readable edition at `72fead10` but cites no Lean files or declarations, so this page does not link it to the Explorer’s readable groups. The author says independent review of the prose and its source correspondence is ongoing; machine checks of the Lean source do not certify the prose.
+    links:
+      - {title: "Tome A (278 pages)", url: "https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_A.pdf"}
+      - {title: "Tome B (892 pages)", url: "https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_B.pdf"}
+      - {title: "Tome C (794 pages)", url: "https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_C.pdf"}
+      - {title: "Tome D (341 pages)", url: "https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_D.pdf"}
+      - {title: "Tome E (387 pages)", url: "https://github.com/simsim314/GRH-Prose-Sernau/blob/03e571822792df13e578e83987240b2e6bdeaadf/pdf/Tome_E.pdf"}
+
+  - id: eto-sernau
+    slug: eto-sernau
+    page: true
+    trust_tier: 2
+    edition: readable
+    portrait_from: eto
+    author:
+      name: Tokuhiro Eto
+      name_source: https://hexagonmath.org/2612.00107v1
+      home: null
+      order_group: 2
+    title: 'The Shortened Lean Proof of the Riemann Hypothesis: An Introduction for Non-Specialists'
+    url: https://hexagonmath.org/2612.00107v1
+    source_label: Hexagon v1
+    date: '2026-12-01'
+    retrieved: '2026-12-08'
+    language: English
+    format: pdf
+    status: explains
+    licence: CC BY 4.0
+    versions:
+      - version: '1'
+        date: '2026-12-01'
+        url: https://hexagonmath.org/2612.00107v1
+        file_url: https://hexagonmath.org/pdf/2612.00107v1
+        local: research/guides/sources/eto-sernau/2612.00107v1.pdf
+        pages: 25
+        sha256: af0b02bbaaf3ed00bc7f22ed199b874d8527389e465051b060b18e30a7f99b40
+        md5: 490b57c3ed89d688ef2d67f6c9fb6703
+    ai_statement:
+      kind: written
+      quote: Primarily AI-generated text
+      url: https://hexagonmath.org/2612.00107v1 (record label)
+      also:
+        - quote: 'Human understanding: some parts'
+          url: https://hexagonmath.org/2612.00107v1 (record label)
+        - quote: 'The reading of the Lean development, the literature searches and the drafting of this paper were carried out with AI agents'
+          url: https://hexagonmath.org/2612.00107v1 (Provenance statement)
+    detail: 'A 25-page illustrated introduction for mathematicians outside number theory. Hexagon labels the text “Primarily AI-generated text” and “Human understanding: some parts”. The author says he did not verify the Lean source independently of the agents.'
+    reading: |
+      ## Where to start
+
+      Begin with the introduction on pages 1–2, which frames the proof around divisibility, amplification and cost control. The paper uses examples and diagrams and can be read independently of the author’s earlier exposition of the original proof.
+
+      ## Edition and scope
+
+      The work names Sernau’s readable edition at `72fead10` but cites no Lean files or declarations, so this page does not link it to the Explorer’s readable groups. The author says he read and revised the manuscript but did not verify the Lean source independently of the agents.
+    links:
+      - {title: "Hexagon v1 PDF (25 pages)", url: "https://hexagonmath.org/pdf/2612.00107v1"}
+      - {title: "Provenance statement", url: "https://hexagonmath.org/2612.00107v1#files"}
+
   - id: nelson-grh-exercises
     trust_tier: 1
     readable_files:

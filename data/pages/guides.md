@@ -10,7 +10,7 @@ target_queries:
   - riemann hypothesis lean proof blueprint
   - who verified the riemann hypothesis proof
   - riemann hypothesis lean proof reading guide
-as_of: "4 Dec 2026"
+as_of: "8 Dec 2026"
 fold_sections: [sernau-reading-help]
 ---
 
@@ -75,3 +75,5 @@ Post to [@SomTheBuilder](https://x.com/SomTheBuilder) on X with the link. We lis
 - **1 Dec 2026.** Added Longteng Wang’s monograph, Dabi Wei’s exposition and Artur Flamandzki’s note; updated Jin’s manuscript and Nelson’s exercise sheets and linked Adriazola’s newer manuscript while keeping its earlier map citations. Added Science Markets under Other tools and a Weil-representation background link to Gargava’s guide.
 - **2 Dec 2026.** Added Baiying Liu’s 603-page written proof of the Riemann hypothesis (arXiv v1 of 27 November), which follows Sernau’s shorter arrangement without the Lean files. The author lists Codex and Claude as aids for drafting, references, reasoning and auditing. Its arXiv file was replaced on 1 December by a different paper, so we pin v1.
 - **4 Dec 2026.** Updated Jin’s manuscript (a corrected introduction), Naskręcki’s compact-edition handout (edition 35) and Nelson’s exercise sheets (3 December snapshot, with recounted readable-edition citations); linked Naskręcki’s layered browser. Noted Jesús Vilela’s report of a character-counting error in Proposition 17.21 of Adriazola’s 297-page reconstruction, which the repository’s later manuscript replaces with a multiplicity argument; this concerns the reconstruction, not the Lean proof.
+
+- **8 Dec 2026.** Added Simkin’s five-tome exposition and Eto’s illustrated companion to Sernau’s readable edition. Neither cites Lean files or declarations.
