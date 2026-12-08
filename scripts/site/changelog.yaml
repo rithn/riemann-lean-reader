@@ -4,6 +4,20 @@
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
 - date: 2026-12-08
+  title: Updates to four guides
+  published_at: 2026-12-08T05:02:10Z
+  items:
+    - "Nelson’s workbook is now pinned to its 7 December version; its links to readable-edition files were recounted."
+    - "Naskręcki’s compact-edition guide links his 62-page tour, “Below the three theorems”, a Claude-written, unrefereed draft."
+    - "Wei’s exposition links his statements-only edition and outline."
+    - "O’Desky’s catalogue entry records the 5 December changes; three citations were corrected."
+  links:
+    - {label: Nelson guide, url: /guides/nelson-exercises/}
+    - {label: Naskręcki guide, url: /guides/naskrecki-sernau/}
+    - {label: Wei guide, url: /guides/wei-compact-exposition/}
+    - {label: O’Desky guide, url: /guides/odesky/}
+
+- date: 2026-12-08
   title: Two readable-edition guides
   published_at: 2026-12-08T04:30:12Z
   items:
