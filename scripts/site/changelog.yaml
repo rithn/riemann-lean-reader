@@ -4,6 +4,15 @@
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
 - date: 2026-12-08
+  title: Two readable-edition guides
+  published_at: 2026-12-08T04:30:12Z
+  items:
+    - "Added Michael Simkin’s five-tome exposition and Tokuhiro Eto’s illustrated companion to Sernau’s readable edition."
+  links:
+    - {label: Simkin guide, url: /guides/#simkin-sernau}
+    - {label: Eto guide, url: /guides/#eto-sernau}
+
+- date: 2026-12-08
   title: Clay statement, Tau Ceti checks and new coverage
   published_at: 2026-12-07T19:01:05Z
   items:
