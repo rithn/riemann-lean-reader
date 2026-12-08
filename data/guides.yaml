@@ -1245,15 +1245,22 @@ guides:
     licence: none stated
     licence_note: No licence text on the pages read.
     host_copy: false
+    url: https://andrewodesky.com/rh/index.html
+    mapped_version: live site (growing catalogue)
     versions:
     - version: live site (growing catalogue)
       date: '2026-11-24'
       url: https://andrewodesky.com/rh/index.html
       note: 'HTTP Last-Modified 24 Nov 2026 15:20 GMT for index, overview and selection pages. Counters on 24 Nov: 1,723 Lean theorems stated; Tier 1 proofs 7 / 24; reviews recorded 1,387; proofs written 17. The pages change often: pin by hash only when mapping. The outline page says ''version of 21 November 2026''.'
+    - version: live site (5 December observation)
+      date: '2026-12-05'
+      url: https://andrewodesky.com/rh/index.html
+      note: 'Observed 8 December: 1,776 Lean theorems stated; the change log lists 102 pages on 5 December and no later date. This is a live observation, not an immutable snapshot. The existing mapping was checked against those changes: two split-definition citations were retargeted and one citation whose declaration name is no longer present was removed.'
+    mapping_note: 'Coverage remains based on the saved 24 November catalogue, with three citation corrections checked on 8 December: the FamilyUnif and PELUnif rows now link to their dedicated definition pages, and the IsCycWt citation was removed. The resulting map has 1,001 rows and 1,412 declaration citations. All retained declarations at the 14 mapped destinations revised on 5 December were rechecked; this is not a complete mapping of the expanded catalogue. Links lead to live pages and can change.'
     status: explains
     status_quote: Theorems marked as Tier 1 were judged by LLMs to be significant for the proof, and the list is subject to change.
     status_quote_url: https://andrewodesky.com/rh/index.html
-    status_note: The live catalogue stated 1,740 Lean theorems on 26 November, up from 1,723 in the mapped 24 November snapshot.
+    status_note: The live catalogue stated 1,776 Lean theorems in the 5 December state observed on 8 December, up from 1,723 in the mapped 24 November snapshot.
     ai_statement:
       kind: written
       quote: Written by agents from the Lean and from the catalogue, and read against both by other agents; version of 21 November 2026.
@@ -1977,9 +1984,10 @@ hub_guides:
   - id: nelson-grh-exercises
     trust_tier: 1
     readable_files:
-      unit: a place in the sheets that names the file or one of its declarations
+      unit: a source note, sheet line, or per-statement Lean link that names the file or one of its declarations
     clusters: [k0173, k0244, k0248, k0403, k0437, k0463, k0466, k0630, k0648, k0650, k0685, k0695, k0701, k0760, k0762, k0768, k0770, k0774, k0779, k0791, k0793, k0798, k0876, k0896, k0903, k0971, k1057, k1087, k1102, k1110, k1112, k1114, k1116, k1117, k1119, k1138, k1141, k1143, k1148, k1165, k1169, k1176, k1183, k1186, k1188, k1193, k1198, k1362, k1363, k1381, k1625, k1628, k1630, k1633, k1636, k1638, k1640, k1642, k1651, k1655, k1660, k1681, k1691, k1703, k1705, k1841, k1896, k1907, k1917, k2273, k2282, k2404, k2440, k2461, k2463, k2467, k2503, k2545, k2571, k2572]
-    clusters_basis: 'Exact declaration names in the frozen original-route sheets (identical through 3677b6f4: the git tree listing of original-route/ has the same tree SHA d6abb677e05d9a9d9aea954215805adcac2807ed at 6a72e6a1, cf9a7f5b and 3677b6f4); evidence: research/guides/n-1127/nelson-original-map.tsv (re-run at aee295e4: research/guides/staging/nelson-exercises/nelson-original-map.tsv).'
+    clusters_basis: 'Exact declaration names in the frozen original-route sheets (identical through 522438fa: the git tree listing of original-route/ has the same tree SHA d6abb677e05d9a9d9aea954215805adcac2807ed at 6a72e6a1, cf9a7f5b, 3677b6f4 and 522438fa); evidence: research/guides/n-1127/nelson-original-map.tsv (re-run at aee295e4: research/guides/staging/nelson-exercises/nelson-original-map.tsv).'
+    mapping_note: 'The original-archive map keeps its 114 references at cf9a7f5b in the frozen original-route snapshot, whose Git tree is identical through 522438fa (d6abb677e05d9a9d9aea954215805adcac2807ed). The readable-file citations were recounted separately at 522438fa, including the per-statement Lean links.'
     slug: nelson-exercises
     page: true
     edition: readable
@@ -1995,17 +2003,22 @@ hub_guides:
       photo_url: https://avatars.githubusercontent.com/u/63298781?v=4
       photo_note: "GitHub profile avatar of the account ultronozm, 420 x 420 px PNG, downloaded 29 Nov 2026 (round 5, owner decision: use GitHub avatars for authors with no photo). It is GitHub's auto-generated identicon, not a picture the user set."
     title: GRH via exercises
-    url: https://github.com/ultronozm/grh-workbook/tree/3677b6f4cdb9aa82200e0a45fe0f3736951a4c8f
+    url: https://github.com/ultronozm/grh-workbook/tree/522438fa348da3ce2f36e14237997befd7ae05b5
     date: '2026-11-25'
-    snapshot_date: '2026-12-03'
+    snapshot_date: '2026-12-07'
     language: English
     licence: CC BY 4.0
     status: explains
     ai_statement:
       kind: written
       quote: The sheets are drafts written and refereed by AI agents.
-      url: https://raw.githubusercontent.com/ultronozm/grh-workbook/3677b6f4cdb9aa82200e0a45fe0f3736951a4c8f/20261125T012000--grh-workbook__guide.org
+      url: https://raw.githubusercontent.com/ultronozm/grh-workbook/522438fa348da3ce2f36e14237997befd7ae05b5/20261125T012000--grh-workbook__guide.org
     versions:
+      - version: commit 522438fa
+        date: '2026-12-07'
+        url: https://github.com/ultronozm/grh-workbook/tree/522438fa348da3ce2f36e14237997befd7ae05b5
+        commit: 522438fa348da3ce2f36e14237997befd7ae05b5
+        note: 'Commit 7 December 2026 20:07:52 UTC, 55 commits after 3677b6f4. Readable-file citations recounted from the sheets and lean-statements.tsv: 2,061 cited locations across 353 modules, including 446 per-statement Lean links. Sample of 20 cited locations (seed 1208): no failures. The frozen original-route tree is unchanged, so its 114 original-archive references remain at cf9a7f5b. The AI disclosure is unchanged.'
       - version: commit 3677b6f4
         date: '2026-12-03'
         url: https://github.com/ultronozm/grh-workbook/tree/3677b6f4cdb9aa82200e0a45fe0f3736951a4c8f
@@ -2039,10 +2052,10 @@ hub_guides:
 
       ## Edition and scope
 
-      The 3 December snapshot is in English. It follows Sernau’s readable edition at `72fead10`, and cites Rubinstein’s outline among its sources. Parts VI–IX present the whole proof, according to the status file. The earlier route through the original archive is preserved as a frozen snapshot, and the nodes listed on the map come from that snapshot. The workbook explains the proof; it is not an independent verification.
+      The 7 December snapshot is in English. It follows Sernau’s readable edition at `72fead10`, and cites Rubinstein’s outline among its sources. Parts VI–IX present the whole proof, according to the status file. The earlier route through the original archive is preserved as a frozen snapshot, and the nodes listed on the map come from that snapshot. The workbook explains the proof; it is not an independent verification.
     links:
       - {title: "Workbook website", url: "https://ultronozm.github.io/grh-workbook/"}
-      - {title: "Pinned status", url: "https://raw.githubusercontent.com/ultronozm/grh-workbook/3677b6f4cdb9aa82200e0a45fe0f3736951a4c8f/STATUS.md"}
+      - {title: "Pinned status", url: "https://raw.githubusercontent.com/ultronozm/grh-workbook/522438fa348da3ce2f36e14237997befd7ae05b5/STATUS.md"}
       - {title: "Original-route snapshot (frozen, source of the map)", url: "https://ultronozm.github.io/grh-workbook/original-route/index.html"}
 
 
@@ -2257,10 +2270,13 @@ hub_guides:
 
       The methods describe automated checks of Lean citations and a separate AI reading of the prose. Naskręcki marks his earlier atlas, guide, 25 November note, book and blueprint as superseded by this write-up. The Explorer’s entry for the [earlier atlas of Alpöge’s original archive](/guides/naskrecki/) keeps its original-archive citations. Earlier editions stay at their commits, for example [edition 11](https://github.com/nasqret/riemann-rev/blob/a2d6c1fa0400fd8b15271d4947a1299d07e4bd1f/writeup/handout.pdf) (1,352 pages).
 
+      A separate [62-page tour, “Below the three theorems”](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf), surveys layers 6–16 of the compact route and describes ideas without giving proofs. Its title page says it was written by Claude and is an unrefereed working draft.
+
       Naskręcki's working draft also offers a [layered browser](https://nasqret.github.io/riemann-rev/writeup/browse/layers/) that opens results cited by a proof alongside it; it reads the compact Sernau edition at `72fead1` and does not itself settle correctness.
     links:
       - {title: "Methods and credits", url: "https://github.com/nasqret/riemann-rev/blob/653d25a258057d1ca4a2e6a035b44002a0aa5421/writeup/README.md"}
       - {title: "Light reading edition without Lean links (1,155 pages)", url: "https://github.com/nasqret/riemann-rev/blob/653d25a258057d1ca4a2e6a035b44002a0aa5421/writeup/reading/reading-handout.pdf"}
+      - {title: "Below the three theorems (62-page tour, 5 December)", url: "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf"}
       - {title: "Layered browser (working draft)", url: "https://nasqret.github.io/riemann-rev/writeup/browse/layers/"}
 
 
@@ -2714,6 +2730,8 @@ hub_guides:
     detail: A 211-page exposition of the compact Lean edition, with a declaration index. The author says it has not been reviewed by another mathematician.
     reading: |
       The exposition follows Sernau’s [compact edition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact) at `72fead10`. The author says about 110 bibliography entries have not been checked against the original publications.
+
+      Wei also offers a [statements-only edition](https://github.com/dabiwei-maker/alpoge-claude-grh-exposition/blob/3ad09783ca081c3c6803c25f6cd4e8d0ff818c2f/exposition_en_statements-only_a4-narrow.pdf) and an [outline](https://github.com/dabiwei-maker/alpoge-claude-grh-exposition/blob/3ad09783ca081c3c6803c25f6cd4e8d0ff818c2f/outline_en_a4.pdf). The outline records 252 known gaps, in 236 proofs, in eleven written papers that are still in preparation: places where a step the written proof needs is neither cited nor argued. These concern the written papers, not the Lean code.
     ai_statement:
       kind: assisted
       quote: The exposition was prepared by the author with the assistance of Claude (Anthropic), working from the Lean source of the compact edition.
@@ -2725,6 +2743,10 @@ hub_guides:
         pages: 211
         sha256: 594e08d0cf394b397c36d8c567e26d64f7dfbb58e32015e7572f69de437ba4f6
         md5: 7cbc5b2bfe94fc8d60be390adcbb7769
+
+    links:
+      - {title: "Statements-only edition (169 pages)", url: "https://github.com/dabiwei-maker/alpoge-claude-grh-exposition/blob/3ad09783ca081c3c6803c25f6cd4e8d0ff818c2f/exposition_en_statements-only_a4-narrow.pdf"}
+      - {title: "Outline (38 pages)", url: "https://github.com/dabiwei-maker/alpoge-claude-grh-exposition/blob/3ad09783ca081c3c6803c25f6cd4e8d0ff818c2f/outline_en_a4.pdf"}
 
   - id: flamandzki-one-half
     slug: flamandzki-one-half
