@@ -4,6 +4,14 @@
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
 - date: 2026-12-15
+  title: Stable guide links
+  items:
+    - "Guo's and Rubinstein's guide links now open the exact versions the map references were made from."
+  links:
+    - {label: Guo guide, url: /guides/rh-lean-roadmap/}
+    - {label: Rubinstein outline, url: /guides/rubinstein-sernau/}
+
+- date: 2026-12-15
   title: Separate ERH developments, checks and coverage
   published_at: 2026-12-15T05:05:41Z
   items:
