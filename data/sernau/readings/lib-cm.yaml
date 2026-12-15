@@ -79,6 +79,7 @@ overview:
     line: 2
   - module: Main
   outsideReadings:
+  - rubinstein-sernau
   - liu-rhythm-of-primes
   - yutian-li
 files:

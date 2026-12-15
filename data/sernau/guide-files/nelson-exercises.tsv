@@ -1,16 +1,15 @@
-# Source: exercise sheets and lean-statements.tsv at 522438fa (7 December 2026; recounted 8 December 2026)
-# count = cited locations (source notes, sheet lines, or per-statement Lean links)
+# Count = cited locations: source macros, explicit names and per-statement links
 module	count
 New.UpperBound.Objects.Columns	40
 New.Spanning.Unfolding.Setup	33
 New.Reduction.Lattices.TwistedLattice	32
-New.Reduction.Data.AdmissibleData	30
-New.Determinant.Twist.FitTwists	28
+New.Determinant.Twist.FitTwists	27
 New.Spanning.Unfolding.Moments	27
 New.UpperBound.Size.ShortColumns	27
-New.Derivatives.Divisibility.Count	26
-New.OneLift.LiftVolumeHeight	26
+New.Reduction.Data.AdmissibleData	26
+New.Derivatives.Divisibility.Count	25
 New.UpperBound.Objects.Rows	25
+New.OneLift.LiftVolumeHeight	24
 New.Congruences.FirstOrder.DenominatorBound	22
 New.Spanning.Unfolding.Climbing	22
 New.OneLift.HeckeValues.CharacterLiftNorm	21
@@ -27,26 +26,27 @@ New.UpperBound.Seesaw.SeesawIdentity	17
 New.UpperBound.Seesaw.UnfoldingStages	17
 New.Reduction.OneSidedBound	16
 New.Reduction.ShortAndEnough	16
-New.UpperBound.Size.ArchimedeanSize	16
 New.Spanning.RemainingTerms.Sum	15
+New.UpperBound.Size.ArchimedeanSize	15
 Lib.Cyclotomic.OddSha	14
 New.Determinant.AuxiliaryForms.Turns	14
 New.OneLift.TestedForms	14
 New.Reduction.Data.FieldsAndPlaces	14
 Lib.Adelic.AutomorphicForms.PAdicGauge	13
 Lib.GLn.SchurModule.Basic	13
-New.Congruences.FitTwistsExist	13
 New.Derivatives.Field.ChosenPlaces	13
 New.Determinant.Chain.NormOfChain	13
 New.OneLift.ComparisonOperator.GluingMaps	13
 New.UpperBound.Divisibility.ChainValuation	13
 Lib.Weil.Periods.ConstantTerm	12
+New.Congruences.FitTwistsExist	12
 New.Congruences.Selmer.Line	12
 New.Reduction.Data.LevelAndTwists	12
 New.Spanning.Frames.RealBandLimits	12
 New.UpperBound.Divisibility.ValuationAtLevel	12
 New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	12
 New.Congruences.LocalLoss.Basic	11
+New.Derivatives.Vacuum.IntegralVacuum	11
 New.OneLift.HeckeValues.AlgebraicPartSize	11
 New.Spanning.MainTerm.EnergyEstimate	11
 New.Spanning.Multiplicities.EqualMultiplicities	11
@@ -54,7 +54,6 @@ New.UpperBound.Seesaw.EdgePairEvaluation	11
 New.Congruences.FirstOrder.TraceRelations	10
 New.Congruences.Selmer.LValueSystems	10
 New.Derivatives.Sharpness.BoundAttained	10
-New.Derivatives.Vacuum.IntegralVacuum	10
 New.OneLift.HeckeValues.TwistedRatio	10
 New.Reduction.Data.Existence	10
 New.Spanning.Frames.Levels	10
@@ -68,7 +67,6 @@ New.Derivatives.Vacuum.Divisibility	9
 New.Spanning.RemainingTerms.Data	9
 New.Spanning.RemainingTerms.Size	9
 New.Spanning.Unfolding.SquareExpansion	9
-New.UpperBound.Size.Estimates	9
 Lib.Adelic.Unitary.Defs	8
 Lib.LocalGL.SphericalChainLemma	8
 Lib.Weil.DualPair.Defs	8
@@ -77,6 +75,7 @@ New.Congruences.FirstOrder.TiedTraces	8
 New.Congruences.Selmer.ClassSums	8
 New.Congruences.Selmer.RootsOfUnity	8
 New.Congruences.Selmer.TwistingTheorem	8
+New.Derivatives.Field.WeilData	8
 New.Determinant.AuxiliaryForms.SpanningForms	8
 New.Determinant.Chain.ChainNorms	8
 New.Spanning.Bessel.FillingData	8
@@ -88,13 +87,13 @@ New.Spanning.RemainingTerms.LatticesOfCorank	8
 New.UpperBound.Divisibility.ChainDatumExpansion	8
 New.UpperBound.Objects.AuxiliaryPair	8
 New.UpperBound.Objects.LiftChains	8
+New.UpperBound.Size.Estimates	8
 Lib.Analytic.Landau	7
 Lib.PadicHodge.Crystalline.Basic	7
 Lib.Weil.Periods.PointLattice	7
 Lib.Weil.Periods.Unfolding	7
 New.Congruences.Selmer.Descent	7
 New.Congruences.Selmer.GeneralTheorem	7
-New.Derivatives.Field.WeilData	7
 New.Reduction.Lattices.Heights	7
 New.Reduction.Zeros.PrimeNumberTheorem	7
 New.Spanning.Frames.Densities	7
@@ -114,6 +113,7 @@ Lib.Cyclotomic.Kolyvagin.ReciprocityComponentBounds	6
 Lib.DiscreteSeries.FlenstedJensen.Defs	6
 Lib.SiegelWeil.RallisInner.Doubling	6
 Lib.SiegelWeil.Tower.FiniteTateIntegral	6
+Lib.Weil.Construction.AdelicRepresentation	6
 Lib.Weil.Periods.BesselIntegral	6
 New.Derivatives.Divisibility.NormalForm	6
 New.Derivatives.Field.PrimeDecomposition	6
@@ -121,7 +121,6 @@ New.Derivatives.FormalGroup.ThetaProducts	6
 New.Determinant.Chain.Moduli	6
 New.Reduction.IntegralTargetForms	6
 New.Reduction.MainInequality	6
-New.Reduction.PrimeSums	6
 New.Spanning.Bessel.Basic	6
 New.Spanning.Frames.TopFloor	6
 New.Spanning.MainTerm.GlobalToLocal	6
@@ -145,6 +144,7 @@ New.Determinant.AuxiliaryForms.LastPath	5
 New.OneLift.ComparisonOperator.ProductsSpan	5
 New.OneLift.ComparisonOperator.ThreeExchanges	5
 New.OneLift.HeckeValues.AlgebraicPartIntegrality	5
+New.Reduction.PrimeSums	5
 New.Spanning.Bessel.CutTailBound	5
 New.Spanning.Frames.Depth	5
 New.Spanning.Frames.RealPlaceGauge	5
@@ -255,7 +255,6 @@ Lib.SiegelWeil.OneVector.FinitePlaceDensity	2
 Lib.SiegelWeil.RallisInner.SharpData	2
 Lib.SiegelWeil.SingularForms.UnimodularCoefficients	2
 Lib.SiegelWeil.Tower.LargeSideConstantTerm	2
-Lib.Weil.Construction.AdelicRepresentation	2
 Lib.Weil.Construction.FourierInversion	2
 Lib.Weil.Construction.ThetaJets	2
 Lib.Weil.DualPair.Flip	2
@@ -319,11 +318,13 @@ Lib.SiegelWeil.Reproduction	1
 Lib.SiegelWeil.Tower.FunctionalEquation	1
 Lib.SiegelWeil.UnramifiedSeries.RallisSeries	1
 Lib.Weil.CompactLift.DefiniteThetaLift	1
+Lib.Weil.Construction.CanonicalTheta	1
 Lib.Weil.Construction.FiniteMultiplier	1
 Lib.Weil.Construction.HeisenbergModel	1
 Lib.Weil.MixedModel.ZeroTerm	1
 Lib.Weil.Periods.GradedLattice	1
 Lib.Weil.Periods.LatticeBounds	1
+Main	1
 New.Appendix.DiscreteSeries.Periods	1
 New.Appendix.DiscreteSeries.Positions	1
 New.Congruences.FirstOrder.RibetMatrices	1
@@ -354,3 +355,4 @@ New.Spanning.Unfolding.AmplitudeSums	1
 New.Spanning.Unfolding.Link	1
 New.Spanning.Unfolding.Packing	1
 New.UpperBound.Seesaw.GluedLevel	1
+Statements	1
