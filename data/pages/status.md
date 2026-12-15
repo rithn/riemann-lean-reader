@@ -10,7 +10,7 @@ target_queries:
   - riemann hypothesis update latest
   - riemann hypothesis solved confirmed
   - riemann hypothesis lean proof verified
-as_of: "3 Dec 2026"
+as_of: "15 Dec 2026"
 ---
 
 # Has the Riemann hypothesis been solved?
@@ -64,7 +64,11 @@ See the [timeline](/timeline/) for the full dated record or [follow updates via 
 
 Axiom Math’s separate, conditional Lean proof for totally real and CM fields (29 Nov) is a different result and is not covered here. [How does it compare?](/faq/#other-results)
 
-Liu and Richey report a separate conditional Lean development for Dedekind zeta functions of totally real and CM fields, using two unformalized literature axioms; it is a different result and is not covered here. [Pinned README](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/tree/3f71ab605565308bf9434b48fa0ca38173072cf0)
+Liu and Richey report a separate Lean development for Dedekind zeta functions of totally real and CM fields. On 10 December 2026, their merged revision formalized the two remaining literature inputs; its README reports that the target theorems depend only on Lean's three standard axioms. [Merge PR #12](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/pull/12) [Historical pinned README](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/tree/3f71ab605565308bf9434b48fa0ca38173072cf0)
+
+On 12 December 2026, OpenAI released a separate Lean development and preprint claiming the extended Riemann hypothesis for Dedekind zeta functions of every number field. Andrew Sutherland and Michael Rubinstein report successful checks of specified formal statements at commit `0a7d702`; whether those statements express the papers' claims is a separate question. [Release](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1) · [Challenge](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean) · [Sutherland](https://math.mit.edu/~drew/erh/) · [Rubinstein](https://github.com/mrubinst/openai-erh-lean-check/blob/d6688059aef3c856f3b6b372d318e895600049f2/index.html)
+
+In early December, Levent Alpöge announced further claims with an anonymous co-author and released Lean statements. Lean files for a separate batch appeared on Andrew Sutherland's MIT page on 14 December. For its extended-RH target, Sutherland reports a sandboxed build, statement comparison and checker runs; whether the formal statements say what was intended remains a separate question. [Announcement](https://x.com/__alpoge__/status/2130080183470411888) · [MIT report](https://math.mit.edu/~drew/alpoge-anon-claude/) · [Target](https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html) · [Bridges](https://math.mit.edu/~drew/alpoge-anon-claude/bridges/)
 
 ## What was verified
 
