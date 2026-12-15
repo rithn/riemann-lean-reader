@@ -4,6 +4,18 @@
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
 - date: 2026-12-15
+  title: Guides updated to their latest versions
+  published_at: 2026-12-15T06:33:48Z
+  items:
+    - "Updated Guo’s roadmap to v47, Li’s exposition to 8 December, Nelson’s workbook, Rubinstein’s zeta guide and Rubinstein’s outline to 1.5.15."
+  links:
+    - {label: Guo roadmap, url: /guides/rh-lean-roadmap/}
+    - {label: Li exposition, url: /guides/yutian-li/}
+    - {label: Nelson workbook, url: /guides/nelson-exercises/}
+    - {label: Rubinstein zeta guide, url: /guides/rubinstein-zeta/}
+    - {label: Rubinstein outline, url: /guides/rubinstein-sernau/}
+
+- date: 2026-12-15
   title: Stable guide links
   published_at: 2026-12-15T05:19:16Z
   items:

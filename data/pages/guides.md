@@ -10,7 +10,7 @@ target_queries:
   - riemann hypothesis lean proof blueprint
   - who verified the riemann hypothesis proof
   - riemann hypothesis lean proof reading guide
-as_of: "8 Dec 2026"
+as_of: "15 Dec 2026"
 fold_sections: [sernau-reading-help]
 ---
 
@@ -18,7 +18,7 @@ fold_sections: [sernau-reading-help]
 
 New to the Riemann hypothesis? Start with the [plain-English introduction](/what-is-the-riemann-hypothesis/#simple). To follow Sernau's readable Lean proof, begin with the five statements in Main.lean, then trace classical RH back to the L-function result it uses ([route](/sernau/route/)).
 
-*Each guide shows the date of the version we read.*
+*As of 15 Dec 2026. Each guide shows the date of the version we read.*
 
 ## Sernau readable {#sernau-readable}
 
@@ -77,3 +77,5 @@ Post to [@SomTheBuilder](https://x.com/SomTheBuilder) on X with the link. We lis
 - **4 Dec 2026.** Updated Jin’s manuscript (a corrected introduction), Naskręcki’s compact-edition handout (edition 35) and Nelson’s exercise sheets (3 December snapshot, with recounted readable-edition citations); linked Naskręcki’s layered browser. Noted Jesús Vilela’s report of a character-counting error in Proposition 17.21 of Adriazola’s 297-page reconstruction, which the repository’s later manuscript replaces with a multiplicity argument; this concerns the reconstruction, not the Lean proof.
 
 - **8 Dec 2026.** Added Simkin’s five-tome exposition and Eto’s illustrated companion to Sernau’s readable edition. Neither cites Lean files or declarations.
+
+- **15 Dec 2026.** Updated Guo’s roadmap to v47, Li’s exposition to 8 December, Nelson’s workbook, Rubinstein’s zeta guide and Rubinstein’s outline to 1.5.15.
