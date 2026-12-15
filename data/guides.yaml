@@ -2531,7 +2531,6 @@ hub_guides:
     links:
       - {title: "Author’s current outline PDF", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"}
       - {title: "Version 1.5.15 PDF (61 pages)", url: "https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/e4a017dc6b81284e986f83268dda7c60298c2df8/rh-outline.pdf"}
-      - {title: "Version 1.5.7 PDF (49 pages)", url: "https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/e4a017dc6b81284e986f83268dda7c60298c2df8/outline_versions/rh-outline-v1.5.7.pdf"}
       - {title: "LaTeX source", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.tex"}
       - {title: "Repository at the pinned commit", url: "https://github.com/mrubinst/alpoge-claude-rh-explained/tree/e4a017dc6b81284e986f83268dda7c60298c2df8"}
       - {title: "Hexagon 2611.01258v1, fixed copy of version 1.5 (28 Nov)", url: "https://hexagonmath.org/2611.01258v1"}
