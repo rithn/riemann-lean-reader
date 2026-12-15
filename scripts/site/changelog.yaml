@@ -3,6 +3,19 @@
 # links for the affected dated passage and supporting sources.
 # Seeded from the git log of the site repo (rithn/rh-lean-explorer).
 
+- date: 2026-12-15
+  title: Separate ERH developments, checks and coverage
+  items:
+    - "Status and timeline report the separate OpenAI and Alpöge–anonymous developments and the limits of reported checks."
+    - "Status and FAQ update Liu and Richey's revision; the FAQ records Tau Ceti's recent jobs and conditional roadmap."
+    - "How we know adds Kyle Pratt's overview; press adds Quanta, Vox and Anadolu coverage."
+  links:
+    - {label: Status, url: /status/}
+    - {label: Timeline, url: /timeline/}
+    - {label: FAQ, url: /faq/}
+    - {label: How we know, url: /how-we-know/}
+    - {label: Press, url: /press/}
+
 - date: 2026-12-08
   title: Updates to four guides
   published_at: 2026-12-08T05:02:10Z

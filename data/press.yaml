@@ -2446,3 +2446,50 @@ entries:
   description_status: final
   url: https://the-decoder.de/der-ki-riemann-beweis-ist-ein-moment-enormer-historischer-signifikanz-aber-menschen-muessen-ihn-verstehen/
   added: '2026-12-08'
+
+- id: quanta-ai-avalanche
+  tag: media
+  kind: article
+  headline: The AI Avalanche Continues to Sweep Over Math
+  name: Konstantin Kakaes
+  source: Quanta Magazine
+  date: '2026-12-11'
+  date_precision: day
+  date_verified: true
+  description: Surveys recent AI-assisted mathematical claims, including Alpöge's further announcements; a 14 December editor's note mentions OpenAI's separate extended-RH claim.
+  description_status: final
+  url: https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-15'
+
+- id: vox-unexplainable-howlett
+  tag: media
+  kind: podcast
+  headline: Math’s most famous problem, solved with AI. Now what?
+  name: Unexplainable
+  source: Vox
+  date: '2026-12-07'
+  date_precision: day
+  date_verified: true
+  description: Unexplainable talks with Scientific American reporter Joseph Howlett about the Riemann hypothesis and what comes next for mathematics.
+  description_status: final
+  url: https://podcasts.apple.com/it/podcast/maths-most-famous-problem-solved-with-ai-now-what/id1554578197?i=1000806138710
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-15'
+
+- id: anadolu-delialioglu-demirtas
+  tag: media
+  kind: article
+  headline: Turkish mathematician Alpöge’s AI-assisted claims draw worldwide attention
+  original_headline: Türk matematikçi Alpöge'nin yapay zeka yardımıyla çözdüğünü söylediği sorular dünyanın gündeminde
+  language: tr
+  name: Damla Delialioğlu Demirtaş
+  source: Anadolu Agency
+  date: '2026-12-10'
+  date_precision: day
+  date_verified: true
+  description: Turkish report on Alpöge’s Riemann hypothesis work and subsequent number-theory claims; it notes that the later files then contained statements without proofs.
+  description_status: final
+  url: https://www.aa.com.tr/tr/bilim-teknoloji/turk-matematikci-alpogenin-yapay-zeka-yardimiyla-cozdugunu-soyledigi-sorular-dunyanin-gundeminde/4154436
+  image: {file: null, source_url: null, licence: null, credit: null, kind: null}
+  added: '2026-12-15'
