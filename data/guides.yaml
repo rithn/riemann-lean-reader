@@ -1688,7 +1688,7 @@ guides:
     posted_at:
       url: https://github.com/rh-lean-roadmap/rh-lean-roadmap
       date: '2026-11-21'
-      note: The repository's first commit (21 Nov 07:28 UTC) added a reading guide and roadmap; the first book commit (9f7c45ed) followed at 20:15 UTC. The book in the repository, and the PDF on the author's site, is still v46 (28 Nov 21:02 UTC). Zenodo has v46.1 of 30 Nov, an editorial revision of v46; the homepage and README (last modified 28 Nov) still cite v45.
+      note: The repository's first commit (21 Nov 07:28 UTC) added a reading guide and roadmap; the first book commit (9f7c45ed) followed at 20:15 UTC. The book in the repository and the PDF on the author's site were v46 on 29 Nov. Zenodo has v46.1 of 30 Nov, an editorial revision of v46; the homepage and README (last modified 28 Nov) still cite v45.
     licence: CC BY 4.0
     licence_note: 'README: "Text, web pages and video (docs/, paper/, web/, video/, index.html, this README): CC BY 4.0." The Zenodo records (v45, v46.1) say CC BY 4.0. Not hosted here; the page links to the book PDF on Zenodo (v46.1).'
     host_copy: false
@@ -1722,7 +1722,7 @@ guides:
       md5: 92a80df1aa37dfd46c1bf9c8880a8e3a
       sha256: 81fc52069349022bdf5d798f79bcf8ddb32a1da10361986bcf73f41c2207836a
       pages: 1687
-      note: 'Zenodo version v46.1, published 30 Nov 2026 (record 24670844, concept 10.5281/zenodo.24562450), 12,174,707 bytes, PDF built 30 Nov 04:51 UTC. Its notes say it incorporates GitHub v46 (base source: commit 50ebae81) and is an editorial revision of 30 Nov that "shortens the authorship note and rewrites 36 repeated proof transitions", with formulas, labels and citations unchanged. Same 1,687 pages; 42 pages differ from v46 in wording only (we compared the page texts: every Lean declaration name on every page is identical, so the page numbers of our citation rows hold). The "About this text" paragraph (page 7) loses two sentences: "The text has not been reviewed by a human expert." and "This project is independent of Alpöge and Anthropic." (now: "The exposition is an independent project based on Alpöge’s archive."); a search of the whole text finds none of "human expert", "reviewed by a human", "not been reviewed" or "human review". v46 is still the PDF on the author’s site and in the repository (md5 1de234fc); the book is not yet in the repository at v46.1. Index of Lean declarations from page 1566, bibliography from page 1677.'
+      note: 'Zenodo version v46.1, published 30 Nov 2026 (record 24670844, concept 10.5281/zenodo.24562450), 12,174,707 bytes, PDF built 30 Nov 04:51 UTC. Its notes say it incorporates GitHub v46 (base source: commit 50ebae81) and is an editorial revision of 30 Nov that "shortens the authorship note and rewrites 36 repeated proof transitions", with formulas, labels and citations unchanged. Same 1,687 pages; 42 pages differ from v46 in wording only (we compared the page texts: every Lean declaration name on every page is identical, so the page numbers of our citation rows hold). The "About this text" paragraph (page 7) loses two sentences: "The text has not been reviewed by a human expert." and "This project is independent of Alpöge and Anthropic." (now: "The exposition is an independent project based on Alpöge’s archive."); a search of the whole text finds none of "human expert", "reviewed by a human", "not been reviewed" or "human review". At the time of this comparison v46 was the PDF on the author’s site and in the repository (md5 1de234fc); v46.1 was not yet in the repository. Index of Lean declarations from page 1566, bibliography from page 1677.'
     status: explains
     status_note: 'Version 46 said on page 7: "The text has not been reviewed by a human expert." (sha256 0d8804eb...). Version 46.1 no longer says it and states nothing about human review, so the Explorer shows no status quote. The book runs no check of the archive. Its source index is the author’s own means of checking the exposition against the archive; it is not a verification of the proof.'
     hub_detail: Several AI models wrote the 1,687-page book from the Lean source and cross-checked it. Version 46 said no human expert had reviewed the text; version 46.1 omits that sentence.
@@ -1733,8 +1733,8 @@ guides:
     ai_note: 'The AI sentence is the same in v46 and v46.1 (page 7). The README and homepage never said "No human expert has reviewed the text"; v46 page 7 said "The text has not been reviewed by a human expert.", and v46.1 omits it. Commit messages mention blind reviews "by three model families" (5509c842), i.e. model reviews, not human ones.'
     parts_covered: The whole argument of the original archive in mathematical prose, from the five final statements down to the three inputs (window bound, Green, the HypsAlt witness). 500 pages of main text, a 1,065-page appendix of longer proofs and an index from each numbered statement to the Lean declarations that prove it, with modules and source lines. 55 proofs are given in outline.
     clusters_basis: Exact Lean declaration names (3,248 rows) and module names (11 rows) found on pages of the pinned v46 PDF, validated against the archive's declaration list. 1,878 rows come from the appendix, 1,381 from the pages of the index of Lean declarations. Page numbers are physical PDF pages.
-    mapping_note: Rows come from the appendix and the index (physical pages 503 to 1676). Main-text pages cite declarations only through the index at the end, so a row's page is the page where the declaration is named, not the numbered statement that it proves.
-    edition_citation: 'Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap). Version of 30 Nov 2026. Version read: [46.1](https://zenodo.org/records/24670844/files/rh-lean-roadmap-book-v46.1.pdf) ([10.5281/zenodo.24670844](https://doi.org/10.5281/zenodo.24670844)). The author’s site and repository still hold version 46, with the same page numbers. Licence: CC BY 4.0.'
+    mapping_note: The map references point to version 46.1, the version used for this mapping. The author's site now offers version 47 (1,871 pages); its page numbers differ. Rows come from the appendix and the index (physical pages 503 to 1676). Main-text pages cite declarations only through the index at the end, so a row's page is the page where the declaration is named, not the numbered statement that it proves.
+    edition_citation: 'Originally posted at [github.com](https://github.com/rh-lean-roadmap/rh-lean-roadmap). Version of 30 Nov 2026. Version read: [46.1](https://zenodo.org/records/24670844/files/rh-lean-roadmap-book-v46.1.pdf) ([10.5281/zenodo.24670844](https://doi.org/10.5281/zenodo.24670844)). The map references point to version 46.1, the version used for this mapping. The author''s site now offers version 47 (1,871 pages); its page numbers differ. Licence: CC BY 4.0.'
     retrieved: '2026-11-30'
 
 # Related site pages for guide entries, keyed by guide slug. A card without a page (tamnd) may be a key and a target:
@@ -2431,12 +2431,12 @@ hub_guides:
     edition: readable
     author:
       name: Michael Rubinstein
-      name_source: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
+      name_source: https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/e4a017dc6b81284e986f83268dda7c60298c2df8/outline_versions/rh-outline-v1.5.7.pdf
       home: https://www.math.uwaterloo.ca/~mrubinst/
     portrait_from: rubinstein-zeta
     title: An outline of the shortened proof of the Riemann Hypothesis
-    url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
-    source_label: Version 1.5.7 PDF (overwritten in place)
+    url: https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/e4a017dc6b81284e986f83268dda7c60298c2df8/outline_versions/rh-outline-v1.5.7.pdf
+    source_label: Version 1.5.7 PDF
     date: '2026-11-27'
     language: English
     status: explains
@@ -2445,7 +2445,7 @@ hub_guides:
     ai_statement:
       kind: written
       quote: The outline was extracted from the formal proof with the help of the AI models Claude Fable 5.2 and Claude Opus 5.5, Codex Astra 6.2 and Codex Sol 6.1, and Gemini Carbon, and they did most of the writing for this document, though I reshaped it and coaxed them to flesh out or simplify certain parts, with the goal of creating a study guide to understand the proof in the language of classical analytic number theory wherever possible, and to make the various steps as concrete as possible.
-      url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf (Background and status, page 6 of version 1.5.7)
+      url: https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/e4a017dc6b81284e986f83268dda7c60298c2df8/outline_versions/rh-outline-v1.5.7.pdf#page=6 (Background and status, page 6 of version 1.5.7)
       also:
         - quote: Primarily AI-generated text
           url: https://hexagonmath.org/2611.01258v1 (Hexagon's label on the deposit of version 1.5)
@@ -2454,7 +2454,7 @@ hub_guides:
     versions:
       - version: '1.5'
         date: '2026-11-27'
-        url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
+        url: https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/bed3af51d896201df057f40d9b458c5b7f471410/rh-outline.pdf
         pages: 45
         sha256: 61e10b6c63a00b5f6d2cc4390c2b91a8948991b451970658b935edb8f11073e9
         md5: 6ba6fed11a1e06128bf9fc9a06014b5a
@@ -2463,7 +2463,7 @@ hub_guides:
         raw: https://github.com/mrubinst/alpoge-claude-rh-explained/blob/bed3af51d896201df057f40d9b458c5b7f471410/rh-outline.pdf
       - version: 1.5.1
         date: '2026-11-28'
-        url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
+        url: https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/9b802f387cdc678209c16d504ab11c6066188e43/rh-outline.pdf
         pages: 45
         sha256: b0d67b60d9a360aec7b76cf4bf0cc7a8a4a85ae118a0a633f2d4fca73c9f3049
         md5: d9504381e1c1f4e0d99fe7ff7c7b7cd3
@@ -2471,7 +2471,7 @@ hub_guides:
         note: 'Title page: "Version 1.5.1, 27 November 2026". File last-modified 28 Nov 2026 20:56:09 GMT (PDF built 28 Nov 19:56 UTC), 670,606 bytes. Repository commit 9b802f38 (28 Nov 20:58:19 UTC, "Outline v1.5.1: revised acknowledgement of AI assistance") holds identical bytes (git blob a4653bad486ae37c9e32d16161a010f10d64e09a). Against 1.5 the text differs in two places only: the version stamp, and the AI paragraph on page 3 (adds "and they did most of the writing for this document, though I reshaped it and coaxed them to flesh out or simplify certain parts"). The author’s index page still reads "version 1.5".'
       - version: 1.5.6
         date: '2026-11-29'
-        url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
+        url: https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/c98a7f8c2eeccfb97b1f7f54a5d58bf28078e7a6/rh-outline.pdf
         pages: 48
         sha256: d500109b1132ff31610dbec3944e6dff0a8a72f1f9b9f558402b253ab0cc8b69
         md5: b69982c2a32a9898a2cca87ca5ffce15
@@ -2479,7 +2479,7 @@ hub_guides:
         note: 'Title page: "Version 1.5.6, 29 November 2026". Repository commit c98a7f8 (29 Nov 16:32 UTC, "Outline v1.5.6: argument in brief, theta definition, per-lift costs"). Hexagon 2611.01258v2 (record dated 29 Nov, CC BY 4.0) is a deposit of this text: 48 pages, sha256 db1f9fa83760716a9b9243a7f770fb2337f91711f2cebe487d0b3faa7fbf9cfc, md5 441c8022600b1761bb514d8c98700436, one page differs from the repository PDF (the Hexagon stamp). No commits for versions 1.5.2 to 1.5.5 exist in the repository.'
       - version: 1.5.7
         date: '2026-11-29'
-        url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf
+        url: https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/e4a017dc6b81284e986f83268dda7c60298c2df8/outline_versions/rh-outline-v1.5.7.pdf
         pages: 49
         sha256: b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14
         md5: be3719b38f0c313c9f6e640d4ba4ecff
@@ -2493,9 +2493,10 @@ hub_guides:
 
       ## Edition and scope
 
-      The paper follows Sernau’s shortened proof (`lsernau/grh-lean`) and states no commit. Its one file path, `Lib/Analytic/QuadraticTwist.lean`, is in the readable `grh/` project at `72fead10`; the paper also says the author rebuilt both the readable and the compact editions. It is not an independent verification: it takes the three theorems from the formal proof. For Rubinstein’s machine checks of the Lean proofs, see [Rubinstein’s independent checks at Waterloo](/guides/rubinstein-check/) and [verification of the shorter editions](/status/#shorter-editions). His longer guide to the original archive for the zeta function is [here](/guides/rubinstein-zeta/). The PDF is overwritten in place; this page records version 1.5.7 (title page dated 29 November 2026, 49 pages). Version 1.5.1 (28 November) added the longer statement about the use of AI. Versions 1.5.6 and 1.5.7 (29 November) add the section “The argument in brief”, a definition of the theta function and per-lift costs, and correct Section 8 on single lifts and L-values (the author’s commit messages). The Hexagon deposits are fixed copies: [2611.01258v1](https://hexagonmath.org/2611.01258v1) of 28 November is version 1.5 (45 pages, the shorter AI statement) and [2611.01258v2](https://hexagonmath.org/2611.01258v2) of 29 November is version 1.5.6 (48 pages).
+      The paper follows Sernau’s shortened proof (`lsernau/grh-lean`) and states no commit. Its one file path, `Lib/Analytic/QuadraticTwist.lean`, is in the readable `grh/` project at `72fead10`; the paper also says the author rebuilt both the readable and the compact editions. It is not an independent verification: it takes the three theorems from the formal proof. For Rubinstein’s machine checks of the Lean proofs, see [Rubinstein’s independent checks at Waterloo](/guides/rubinstein-check/) and [verification of the shorter editions](/status/#shorter-editions). His longer guide to the original archive for the zeta function is [here](/guides/rubinstein-zeta/). The map's file citation refers to version 1.5.7 (29 November 2026, 49 pages). The author has since published version 1.5.15; the Waterloo PDF is updated in place. Version 1.5.1 (28 November) added the longer statement about the use of AI. Versions 1.5.6 and 1.5.7 (29 November) add the section “The argument in brief”, a definition of the theta function and per-lift costs, and correct Section 8 on single lifts and L-values (the author’s commit messages). The Hexagon deposits are fixed copies: [2611.01258v1](https://hexagonmath.org/2611.01258v1) of 28 November is version 1.5 (45 pages, the shorter AI statement) and [2611.01258v2](https://hexagonmath.org/2611.01258v2) of 29 November is version 1.5.6 (48 pages).
     links:
-      - {title: "Version 1.5.7 PDF (49 pages)", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"}
+      - {title: "Author’s current outline PDF", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"}
+      - {title: "Version 1.5.7 PDF (49 pages)", url: "https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/e4a017dc6b81284e986f83268dda7c60298c2df8/outline_versions/rh-outline-v1.5.7.pdf"}
       - {title: "LaTeX source", url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.tex"}
       - {title: "Repository at the pinned commit", url: "https://github.com/mrubinst/alpoge-claude-rh-explained/tree/524b1d1d9d95a0e4b74055a0fff79d0b4d817edd"}
       - {title: "Hexagon 2611.01258v1, fixed copy of version 1.5 (28 Nov)", url: "https://hexagonmath.org/2611.01258v1"}
