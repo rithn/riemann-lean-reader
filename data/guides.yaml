@@ -1682,7 +1682,6 @@ guides:
       photo_note: "The portrait on Jizhou Guo's own home page ('Jizhou Guo - Homepage'), 1400 x 1400 px JPEG, saved 29 Nov 2026 (research/guides/sources/guo-photo-r7/, sha256 76b487be4d828f036723cf8e61e580433cd5d4a7d40b533842f3bef2fdabb7c9), shown at 420 px. The link to the roadmap: the GitHub account aster2024 is the repository's only contributor (2 commits, authored 'Jizhou Guo'), its profile name is 'Jizhou Guo' and its blog field is that home page, and the home page links the X account @TheOsmanthus, the account he replied from on 28 Nov."
     title: 'The Riemann hypothesis and GRH for Dirichlet L-functions: a readable account of the Lean proof in Alpöge’s archive'
     url: https://rh-lean-roadmap.github.io/rh-lean-roadmap/
-    mapped_version: v46.1
     type: Book (1,687 pages)
     language: en
     format: pdf
